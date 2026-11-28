@@ -1,0 +1,456 @@
+{
+  "pipeline_mode": "url11",
+  "feature_count": 11,
+  "feature_names": [
+    "having_IP_Address",
+    "URL_Length",
+    "Shortining_Service",
+    "having_At_Symbol",
+    "double_slash_redirecting",
+    "Prefix_Suffix",
+    "having_Sub_Domain",
+    "SSLfinal_State",
+    "port",
+    "HTTPS_token",
+    "Abnormal_URL"
+  ],
+  "selection_criterion": "5-fold Stratified CV on X_train (cv_acc, tie-broken by cv_auc)",
+  "best_model": "Random Forest",
+  "train_samples": 8844,
+  "test_samples": 2211,
+  "total_samples": 11055,
+  "label_mapping": {
+    "0": "Phishing",
+    "1": "Legitimate"
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "short": "RF",
+      "weight": "Moderate",
+      "cv_acc": 0.905585,
+      "cv_auc": 0.956533,
+      "test_acc": 0.908639,
+      "test_auc": 0.962436,
+      "brier_score": 0.070916,
+      "precision": 0.921909,
+      "recall": 0.867347,
+      "f1_score": 0.893796,
+      "train_time": 4.221,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0382,
+          "true_frac": 0.032
+        },
+        {
+          "pred_mean": 0.1374,
+          "true_frac": 0.048
+        },
+        {
+          "pred_mean": 0.2397,
+          "true_frac": 0.2151
+        },
+        {
+          "pred_mean": 0.3607,
+          "true_frac": 0.4444
+        },
+        {
+          "pred_mean": 0.4092,
+          "true_frac": 0.5778
+        },
+        {
+          "pred_mean": 0.5525,
+          "true_frac": 0.5
+        },
+        {
+          "pred_mean": 0.6681,
+          "true_frac": 0.7727
+        },
+        {
+          "pred_mean": 0.7595,
+          "true_frac": 0.7273
+        },
+        {
+          "pred_mean": 0.8348,
+          "true_frac": 0.8296
+        },
+        {
+          "pred_mean": 0.9518,
+          "true_frac": 0.9719
+        }
+      ],
+      "is_best": true,
+      "is_stack": false
+    },
+    {
+      "name": "XGBoost",
+      "short": "XGB",
+      "weight": "Heavy",
+      "cv_acc": 0.905585,
+      "cv_auc": 0.957833,
+      "test_acc": 0.909091,
+      "test_auc": 0.961474,
+      "brier_score": 0.070333,
+      "precision": 0.921993,
+      "recall": 0.868367,
+      "f1_score": 0.894377,
+      "train_time": 8.422,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0324,
+          "true_frac": 0.0387
+        },
+        {
+          "pred_mean": 0.149,
+          "true_frac": 0.092
+        },
+        {
+          "pred_mean": 0.2374,
+          "true_frac": 0.2143
+        },
+        {
+          "pred_mean": 0.3383,
+          "true_frac": 0.25
+        },
+        {
+          "pred_mean": 0.4489,
+          "true_frac": 0.56
+        },
+        {
+          "pred_mean": 0.5662,
+          "true_frac": 0.5714
+        },
+        {
+          "pred_mean": 0.6276,
+          "true_frac": 0.6923
+        },
+        {
+          "pred_mean": 0.7685,
+          "true_frac": 0.7286
+        },
+        {
+          "pred_mean": 0.816,
+          "true_frac": 0.8049
+        },
+        {
+          "pred_mean": 0.969,
+          "true_frac": 0.973
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "LightGBM",
+      "short": "LGB",
+      "weight": "Heavy",
+      "cv_acc": 0.903889,
+      "cv_auc": 0.957123,
+      "test_acc": 0.909091,
+      "test_auc": 0.961535,
+      "brier_score": 0.070497,
+      "precision": 0.924755,
+      "recall": 0.865306,
+      "f1_score": 0.894043,
+      "train_time": 2.21,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.035,
+          "true_frac": 0.0352
+        },
+        {
+          "pred_mean": 0.1532,
+          "true_frac": 0.1341
+        },
+        {
+          "pred_mean": 0.2405,
+          "true_frac": 0.2124
+        },
+        {
+          "pred_mean": 0.3602,
+          "true_frac": 0.2353
+        },
+        {
+          "pred_mean": 0.4386,
+          "true_frac": 0.5636
+        },
+        {
+          "pred_mean": 0.5833,
+          "true_frac": 0.5833
+        },
+        {
+          "pred_mean": 0.6176,
+          "true_frac": 0.7333
+        },
+        {
+          "pred_mean": 0.7577,
+          "true_frac": 0.7703
+        },
+        {
+          "pred_mean": 0.8206,
+          "true_frac": 0.8154
+        },
+        {
+          "pred_mean": 0.9688,
+          "true_frac": 0.9723
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "Decision Tree",
+      "short": "DT",
+      "weight": "Light",
+      "cv_acc": 0.90355,
+      "cv_auc": 0.952665,
+      "test_acc": 0.907282,
+      "test_auc": 0.954051,
+      "brier_score": 0.073388,
+      "precision": 0.921654,
+      "recall": 0.864286,
+      "f1_score": 0.892048,
+      "train_time": 15.527,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0333,
+          "true_frac": 0.0407
+        },
+        {
+          "pred_mean": 0.1559,
+          "true_frac": 0.1333
+        },
+        {
+          "pred_mean": 0.2332,
+          "true_frac": 0.2066
+        },
+        {
+          "pred_mean": 0.3385,
+          "true_frac": 0.25
+        },
+        {
+          "pred_mean": 0.4522,
+          "true_frac": 0.56
+        },
+        {
+          "pred_mean": 0.6465,
+          "true_frac": 0.7083
+        },
+        {
+          "pred_mean": 0.7625,
+          "true_frac": 0.7246
+        },
+        {
+          "pred_mean": 0.8284,
+          "true_frac": 0.8333
+        },
+        {
+          "pred_mean": 0.973,
+          "true_frac": 0.9668
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "Neural Net (MLP)",
+      "short": "MLP",
+      "weight": "Heavy",
+      "cv_acc": 0.90061,
+      "cv_auc": 0.945691,
+      "test_acc": 0.896879,
+      "test_auc": 0.945005,
+      "brier_score": 0.082406,
+      "precision": 0.91048,
+      "recall": 0.85102,
+      "f1_score": 0.879747,
+      "train_time": 4.741,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0405,
+          "true_frac": 0.0369
+        },
+        {
+          "pred_mean": 0.1321,
+          "true_frac": 0.0847
+        },
+        {
+          "pred_mean": 0.2412,
+          "true_frac": 0.217
+        },
+        {
+          "pred_mean": 0.3474,
+          "true_frac": 0.2857
+        },
+        {
+          "pred_mean": 0.4275,
+          "true_frac": 0.6042
+        },
+        {
+          "pred_mean": 0.5312,
+          "true_frac": 0.5
+        },
+        {
+          "pred_mean": 0.6682,
+          "true_frac": 0.8837
+        },
+        {
+          "pred_mean": 0.7184,
+          "true_frac": 0.7843
+        },
+        {
+          "pred_mean": 0.8654,
+          "true_frac": 0.885
+        },
+        {
+          "pred_mean": 0.9448,
+          "true_frac": 0.9553
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "Logistic Regression",
+      "short": "LR",
+      "weight": "Light",
+      "cv_acc": 0.891564,
+      "cv_auc": 0.928747,
+      "test_acc": 0.894166,
+      "test_auc": 0.931834,
+      "brier_score": 0.097589,
+      "precision": 0.912611,
+      "recall": 0.841837,
+      "f1_score": 0.875796,
+      "train_time": 12.503,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0463,
+          "true_frac": 0.0333
+        },
+        {
+          "pred_mean": 0.152,
+          "true_frac": 0.0878
+        },
+        {
+          "pred_mean": 0.2663,
+          "true_frac": 0.2555
+        },
+        {
+          "pred_mean": 0.3661,
+          "true_frac": 0.2923
+        },
+        {
+          "pred_mean": 0.4455,
+          "true_frac": 0.6667
+        },
+        {
+          "pred_mean": 0.5564,
+          "true_frac": 0.9123
+        },
+        {
+          "pred_mean": 0.6277,
+          "true_frac": 1.0
+        },
+        {
+          "pred_mean": 0.7408,
+          "true_frac": 1.0
+        },
+        {
+          "pred_mean": 0.8542,
+          "true_frac": 0.8081
+        },
+        {
+          "pred_mean": 0.9461,
+          "true_frac": 0.9083
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "Naive Bayes",
+      "short": "NB",
+      "weight": "Very Light",
+      "cv_acc": 0.575531,
+      "cv_auc": 0.917439,
+      "test_acc": 0.575758,
+      "test_auc": 0.919588,
+      "brier_score": 0.422474,
+      "precision": 0.510949,
+      "recall": 1.0,
+      "f1_score": 0.676329,
+      "train_time": 11.981,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0,
+          "true_frac": 0.0
+        },
+        {
+          "pred_mean": 0.9989,
+          "true_frac": 0.5109
+        }
+      ],
+      "is_best": false,
+      "is_stack": false
+    },
+    {
+      "name": "Stacking Ensemble",
+      "short": "STACK",
+      "weight": "Heavy",
+      "cv_acc": 0.903098,
+      "cv_auc": 0.95633,
+      "test_acc": 0.909543,
+      "test_auc": 0.962724,
+      "brier_score": 0.070983,
+      "precision": 0.922993,
+      "recall": 0.868367,
+      "f1_score": 0.894848,
+      "train_time": 38.421,
+      "calibration_bins": [
+        {
+          "pred_mean": 0.0461,
+          "true_frac": 0.0352
+        },
+        {
+          "pred_mean": 0.1766,
+          "true_frac": 0.2013
+        },
+        {
+          "pred_mean": 0.2553,
+          "true_frac": 0.3158
+        },
+        {
+          "pred_mean": 0.3214,
+          "true_frac": 0.2857
+        },
+        {
+          "pred_mean": 0.4826,
+          "true_frac": 0.5385
+        },
+        {
+          "pred_mean": 0.5827,
+          "true_frac": 1.0
+        },
+        {
+          "pred_mean": 0.6603,
+          "true_frac": 0.6818
+        },
+        {
+          "pred_mean": 0.7743,
+          "true_frac": 0.5
+        },
+        {
+          "pred_mean": 0.8569,
+          "true_frac": 0.7919
+        },
+        {
+          "pred_mean": 0.9513,
+          "true_frac": 0.9665
+        }
+      ],
+      "is_best": false,
+      "is_stack": true
+    }
+  ]
+}

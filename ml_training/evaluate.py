@@ -23,6 +23,8 @@ from sklearn.metrics import (
 )
 from sklearn.tree     import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from xgboost          import XGBClassifier
+from lightgbm         import LGBMClassifier
 
 PLOTS_DIR = os.path.join(_HERE, 'plots')
 
@@ -32,7 +34,11 @@ COLORS = {
     "Logistic Regression"   : "#3B82F6",  # blue
     "Decision Tree"         : "#10B981",  # green
     "Random Forest"         : "#8B5CF6",  # purple
+    "XGBoost"               : "#EC4899",  # pink
+    "LightGBM"              : "#F97316",  # orange
+    "Neural Net (MLP)"      : "#F59E0B",  # amber
     "Neural Network (MLP)"  : "#F59E0B",  # amber
+    "Stacking Ensemble"     : "#00D4AA",  # teal
 }
 WEIGHT_COLORS = {
     "Very Light": "#10B981",
@@ -179,11 +185,11 @@ def plot_roc_curves(results: list, y_test: np.ndarray) -> None:
 # ------------------------------------------------------------------
 def plot_feature_importance(results: list, feature_names: list) -> None:
     _dark_style()
-    # Pick the first tree-based model in results
+    # Pick the highest-ranked tree-based model in results
     tree_model = None
     tree_name  = ""
     for r in results:
-        if isinstance(r["model"], (DecisionTreeClassifier, RandomForestClassifier)):
+        if isinstance(r["model"], (XGBClassifier, LGBMClassifier, RandomForestClassifier, DecisionTreeClassifier)):
             tree_model = r["model"]
             tree_name  = r["name"]
             break
@@ -192,7 +198,8 @@ def plot_feature_importance(results: list, feature_names: list) -> None:
         return
 
     importances = tree_model.feature_importances_
-    idx  = np.argsort(importances)[-15:]   # top 15
+    top_k = min(15, len(feature_names))
+    idx  = np.argsort(importances)[-top_k:]
     feats = np.array(feature_names)[idx]
     imps  = importances[idx]
 
@@ -203,8 +210,8 @@ def plot_feature_importance(results: list, feature_names: list) -> None:
     ax.set_facecolor("#1a2540")
     bars = ax.barh(feats, imps, color=colors, edgecolor="#0f1729", height=0.7)
     ax.bar_label(bars, fmt="%.4f", padding=4, fontsize=8.5, color="#e2e8f0")
-    ax.set_xlabel("Feature Importance (Gini)", fontsize=11)
-    ax.set_title(f"Top 15 Features -- {tree_name}", fontsize=13,
+    ax.set_xlabel("Feature Importance", fontsize=11)
+    ax.set_title(f"Top {top_k} Features -- {tree_name}", fontsize=13,
                  fontweight="bold", color="#00d4aa", pad=12)
     ax.set_xlim(0, imps.max() * 1.2)
     ax.grid(axis="x", alpha=0.3)

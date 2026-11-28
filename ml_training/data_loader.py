@@ -125,21 +125,70 @@ def generate_sample_data(n_samples: int = 11055, seed: int = 42) -> pd.DataFrame
     return df
 
 
-def load_data(filepath: str = DATA_PATH) -> pd.DataFrame:
-    """Load phishing dataset; auto-generate if not present."""
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    if os.path.exists(filepath):
-        df = pd.read_csv(filepath)
-        # Handle UCI format where columns might be unnamed
-        if "Result" not in df.columns and len(df.columns) == 31:
-            df.columns = FEATURE_NAMES + ["Result"]
-        print(f"[INFO] Loaded '{filepath}' -- {df.shape[0]} rows, {df.shape[1]} cols.")
-    else:
-        print(f"[WARN] '{filepath}' not found. Generating synthetic data ...")
-        df = generate_sample_data()
-        df.to_csv(filepath, index=False)
-        print(f"[INFO] Saved synthetic dataset to '{filepath}' ({len(df)} rows).")
+def _validate_dataset(df: pd.DataFrame, filepath: str) -> pd.DataFrame:
+    """Validate dataset schema, feature values (-1/0/1), and labels (-1/1)."""
+    if df.empty:
+        raise ValueError(f"Dataset '{filepath}' is empty.")
+
+    # Handle UCI format where columns might be unnamed
+    if "Result" not in df.columns and len(df.columns) == 31:
+        df.columns = FEATURE_NAMES + ["Result"]
+
+    expected_cols = FEATURE_NAMES + ["Result"]
+    missing = [c for c in expected_cols if c not in df.columns]
+    if missing:
+        raise ValueError(f"Dataset '{filepath}' is missing required columns: {missing}")
+
+    df = df[expected_cols].copy()
+
+    bad_labels = set(df["Result"].dropna().unique()) - {-1, 1}
+    if bad_labels:
+        raise ValueError(f"Dataset '{filepath}' has invalid Result labels {bad_labels}; expected {{-1, 1}}.")
+
+    for feat in FEATURE_NAMES:
+        bad_vals = set(df[feat].dropna().unique()) - {-1, 0, 1}
+        if bad_vals:
+            raise ValueError(f"Feature '{feat}' in '{filepath}' has invalid values {bad_vals}; expected {{-1, 0, 1}}.")
+
     return df
+
+
+def load_real_data(filepath: str = DATA_PATH) -> pd.DataFrame:
+    """
+    Load and validate the actual UCI Phishing Websites CSV dataset.
+    Raises an error if missing or if it matches the synthetic generator.
+    """
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(
+            f"Actual UCI dataset not found at '{filepath}'.\n"
+            "Normal training requires the real UCI Phishing Websites dataset (11,055 samples, 30 features).\n"
+            "Place 'phishing.csv' in 'dataset/' or pass --synthetic explicitly for testing only."
+        )
+
+    df = pd.read_csv(filepath)
+    df = _validate_dataset(df, filepath)
+
+    if df.equals(generate_sample_data()):
+        raise ValueError(
+            f"'{filepath}' contains the auto-generated synthetic dataset, not the real UCI dataset. "
+            "Replace it with the real UCI Phishing Websites CSV or run with --synthetic for testing only."
+        )
+
+    print(f"[INFO] Loaded real UCI dataset '{filepath}' -- {df.shape[0]} rows, {df.shape[1]} cols.")
+    return df
+
+
+def load_data(filepath: str = DATA_PATH, allow_synthetic: bool = False) -> pd.DataFrame:
+    """
+    Load the phishing dataset.
+    By default, loads only the actual UCI dataset and never silently falls back to synthetic data.
+    """
+    if allow_synthetic:
+        print("[WARN] Synthetic testing mode explicitly enabled (--synthetic).")
+        print("[WARN] Results from synthetic data MUST NOT be reported as real experimental performance.")
+        return generate_sample_data()
+
+    return load_real_data(filepath)
 
 
 def inspect(df: pd.DataFrame) -> None:

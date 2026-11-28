@@ -5,21 +5,35 @@ __pycache__/
 *.pyd
 .Python
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Data files (large)
-dataset/
+# Node.js / React build artifacts
+node_modules/
+frontend-react/node_modules/
+dist/
+dist-ssr/
+frontend-react/dist/
+frontend-react/dist-ssr/
 
-# Training plots (not needed for deployment)
-ml_training/plots/
+# Local environment files (keep .env.example)
+.env
+.env.local
+.env.*.local
+frontend-react/.env
+frontend-react/.env.local
+!.env.example
+!frontend-react/.env.example
 
-# IDE
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE & OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db

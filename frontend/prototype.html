@@ -229,7 +229,7 @@
       height: 100%; border-radius: 3px; transition: width 0.7s cubic-bezier(.4,0,.2,1);
     }
     .vote-pct { font-size: 11px; font-family: 'JetBrains Mono', monospace;
-                width: 38px; text-align: right; flex-shrink: 0; }
+                width: 56px; text-align: right; flex-shrink: 0; }
     .vote-verdict { font-size: 10px; font-weight: 700; padding: 2px 7px;
                     border-radius: 4px; flex-shrink: 0; }
     .vote-verdict.legit { background: rgba(0,212,170,0.15); color: var(--primary); }
@@ -352,10 +352,9 @@
 <div class="container">
   <div class="hero">
     <h1>Detect <span>Phishing Websites</span><br/>with Lightweight ML</h1>
-    <p>Analyzes 30 URL & domain features using 5 lightweight models. Instantly predicts if a website is legitimate or a phishing threat.</p>
-    <div class="model-pills">
-      <span class="pill moderate">Random Forest — Moderate</span>
-      <span class="pill heavy">LightGBM — Heavy</span>
+    <p>Analyzes 30 UCI URL & domain features using real trained models and SHAP explanations. Instantly predicts if a website is legitimate or a phishing threat.</p>
+    <div class="model-pills" id="modelPills">
+      <span class="pill light">Loading trained models...</span>
     </div>
   </div>
 
@@ -391,6 +390,9 @@
       <!-- Feature Analysis card -->
       <div class="card" style="margin-bottom:20px">
         <div class="card-title">🔬 Feature Signals (30 UCI Features)</div>
+        <div id="featureNotice" style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5">
+          Features are extracted on the Flask backend using the exact 30-feature UCI schema.
+        </div>
         <div class="feature-grid" id="featureGrid">
           <!-- Populated by JS -->
           <div class="feature-item" style="grid-column:span 2;justify-content:center;color:var(--muted);font-size:12px">
@@ -407,7 +409,7 @@
           <span><div class="shap-dot" style="background:#00d4aa"></div> Pushes toward Legitimate</span>
         </div>
         <div id="shapRows"><!-- filled by JS --></div>
-        <div style="margin-top:12px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px" id="shapFooter">
           Showing top 15 most influential features out of 30 · Powered by SHAP TreeExplainer
         </div>
       </div>
@@ -474,7 +476,7 @@
             <div class="stat-lbl">Risk Level</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="statModels" style="color:var(--primary)">5</div>
+            <div class="stat-val" id="statModels" style="color:var(--primary)">—</div>
             <div class="stat-lbl">Models</div>
           </div>
         </div>
@@ -485,16 +487,16 @@
         <div class="card-title">💡 How It Works</div>
         <div style="font-size:12px;color:var(--muted);line-height:1.8">
           <p style="margin-bottom:8px">
-            <strong style="color:var(--text)">1. Feature Extraction</strong><br/>
-            Extracts 30 features from URL structure, SSL, domain age, HTML content & traffic.
+            <strong style="color:var(--text)">1. Backend Feature Extraction</strong><br/>
+            Python backend parses 11 structural URL features in the exact 30-feature UCI schema; unavailable webpage/WHOIS/DNS features are explicitly marked neutral (0).
           </p>
           <p style="margin-bottom:8px">
-            <strong style="color:var(--text)">2. Lightweight Models</strong><br/>
-            5 models vote independently. Naive Bayes & Decision Tree run in milliseconds.
+            <strong style="color:var(--text)">2. Genuine Trained Models</strong><br/>
+            Every saved model from the training pipeline runs real inference on the same 30-feature vector.
           </p>
           <p>
-            <strong style="color:var(--text)">3. Ensemble Decision</strong><br/>
-            Majority vote determines final verdict with confidence score.
+            <strong style="color:var(--text)">3. Best Model + SHAP XAI</strong><br/>
+            The top-performing model determines the phishing probability gauge while SHAP explains each feature contribution.
           </p>
         </div>
       </div>
@@ -509,157 +511,208 @@
 </footer>
 
 <script>
-// ── Model performance data (typical UCI results) ──
-const MODEL_DATA = [
-  { name:"Naive Bayes",         short:"NB",  weight:"Very Light", wTag:"vl", acc:92.3, auc:0.973, time:0.05, color:"#06b6d4" },
-  { name:"Logistic Regression", short:"LR",  weight:"Light",      wTag:"l",  acc:93.1, auc:0.977, time:0.18, color:"#3b82f6" },
-  { name:"Decision Tree",       short:"DT",  weight:"Light",      wTag:"l",  acc:96.2, auc:0.962, time:0.12, color:"#10b981" },
-  { name:"Random Forest",       short:"RF",  weight:"Moderate",   wTag:"m",  acc:97.4, auc:0.995, time:1.85, color:"#8b5cf6" },
-  { name:"Neural Net (MLP)",    short:"MLP", weight:"Heavy",      wTag:"h",  acc:95.8, auc:0.989, time:8.20, color:"#f59e0b" },
-];
+const MODEL_COLORS = {
+  NB: "#06b6d4",
+  LR: "#3b82f6",
+  DT: "#10b981",
+  RF: "#8b5cf6",
+  XGB: "#ec4899",
+  LGB: "#f97316",
+  MLP: "#f59e0b",
+  STACK: "#00d4aa",
+};
 
-// ── 30 UCI feature names ──
-const FEATURES = [
-  "having_IP_Address","URL_Length","Shortining_Service","having_At_Symbol",
-  "double_slash_redirect","Prefix_Suffix","having_Sub_Domain","SSLfinal_State",
-  "Domain_reg_length","Favicon","port","HTTPS_token","Request_URL",
-  "URL_of_Anchor","Links_in_tags","SFH","Submitting_to_email","Abnormal_URL",
-  "Redirect","on_mouseover","RightClick","popUpWindow","Iframe",
-  "age_of_domain","DNSRecord","web_traffic","Page_Rank","Google_Index",
-  "Links_pointing","Statistical_report"
-];
+const WEIGHT_TAGS = {
+  "Very Light": "vl",
+  "Light": "l",
+  "Moderate": "m",
+  "Heavy": "h",
+};
 
-// ── Heuristic feature extractor from URL string ──
-function extractFeatures(url) {
-  const u = url.toLowerCase();
-  const hasIP   = /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(u);
-  const longURL  = u.length > 75;
-  const shortSvc = /bit\.ly|tinyurl|goo\.gl|t\.co|ow\.ly/.test(u);
-  const atSym    = u.includes('@');
-  const dblSlash = u.replace('https://','').replace('http://','').includes('//');
-  const hyphen   = u.includes('-');
-  const subdoms  = (u.match(/\./g)||[]).length > 2;
-  const noHttps  = !u.startsWith('https');
-  const shortDom = u.includes('.tk') || u.includes('.ml') || u.includes('.cf') || u.includes('.ga');
-  const nums     = /\d{4,}/.test(u);
+const WEIGHT_PILL_CLASS = {
+  "Very Light": "light",
+  "Light": "light",
+  "Moderate": "moderate",
+  "Heavy": "heavy",
+};
 
-  return {
-    having_IP_Address     : hasIP   ? -1 : 1,
-    URL_Length            : longURL ? -1 : 1,
-    Shortining_Service    : shortSvc? -1 : 1,
-    having_At_Symbol      : atSym   ? -1 : 1,
-    double_slash_redirect : dblSlash? -1 : 1,
-    Prefix_Suffix         : hyphen  ? -1 : 1,
-    having_Sub_Domain     : subdoms ? -1 : 1,
-    SSLfinal_State        : noHttps ? -1 : 1,
-    Domain_reg_length     : shortDom? -1 : 1,
-    Favicon               : 1, port: 1, HTTPS_token: noHttps?-1:1,
-    Request_URL           : 1, URL_of_Anchor: 1, Links_in_tags: 1,
-    SFH                   : 1, Submitting_to_email: 1,
-    Abnormal_URL          : (hasIP||atSym) ? -1 : 1,
-    Redirect              : 1, on_mouseover: 1, RightClick: 1,
-    popUpWindow           : 1, Iframe: 1,
-    age_of_domain         : shortDom ? -1 : 1,
-    DNSRecord             : hasIP ? -1 : 1,
-    web_traffic           : shortSvc ? -1 : 1,
-    Page_Rank             : shortDom ? -1 : 1,
-    Google_Index          : 1,
-    Links_pointing        : 1,
-    Statistical_report    : (hasIP||atSym||shortSvc) ? -1 : 1,
-  };
-}
+let LOADED_MODELS = [];
 
-// ── Render model table ──
-function renderModelTable() {
+// ── Load genuine model metrics from Flask /models ──
+async function loadModelMetadata() {
   const tbody = document.getElementById('modelTableBody');
-  const maxAcc = Math.max(...MODEL_DATA.map(m => m.acc));
-  tbody.innerHTML = MODEL_DATA.map(m => `
-    <tr>
-      <td style="font-weight:600;font-size:12px">${m.name}</td>
-      <td><span class="weight-tag ${m.wTag}">${m.weight}</span></td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:${m.color}">${m.acc}%</td>
-      <td class="accuracy-bar-cell">
-        <div class="acc-bar-wrap">
-          <div class="acc-bar" style="width:${(m.acc/maxAcc)*100}%;background:${m.color}"></div>
-        </div>
-      </td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">${m.auc.toFixed(3)}</td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">${m.time}s</td>
-    </tr>
-  `).join('');
+  const pills = document.getElementById('modelPills');
+  const statModels = document.getElementById('statModels');
+
+  try {
+    const res = await fetch('/models');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    LOADED_MODELS = Array.isArray(data.models) ? data.models : [];
+
+    statModels.textContent = LOADED_MODELS.length || '0';
+
+    if (LOADED_MODELS.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center">No trained models loaded on backend.</td></tr>';
+      pills.innerHTML = '<span class="pill heavy">No models loaded</span>';
+      return;
+    }
+
+    pills.innerHTML = LOADED_MODELS.map(m => {
+      const pCls = WEIGHT_PILL_CLASS[m.weight] || 'light';
+      const suffix = m.is_best ? ' · Best' : m.is_stack ? ' · Ensemble' : '';
+      return `<span class="pill ${pCls}">${m.name} — ${m.weight}${suffix}</span>`;
+    }).join('');
+
+    renderModelTable(LOADED_MODELS);
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--danger);text-align:center">Failed to load model metrics from backend.</td></tr>';
+    pills.innerHTML = '<span class="pill heavy">Backend unreachable</span>';
+  }
 }
 
-// ── Render feature grid ──
-function renderFeatures(feats) {
-  const grid = document.getElementById('featureGrid');
-  const entries = Object.entries(feats);
-  grid.innerHTML = entries.map(([key, val]) => {
-    const cls   = val === -1 ? 'danger' : val === 0 ? 'suspect' : 'safe';
-    const label = val === -1 ? 'Phishing' : val === 0 ? 'Suspicious' : 'Legit';
-    const col   = val === -1 ? '#ff4757'  : val === 0 ? '#ffa502'   : '#00d4aa';
+// ── Render model table from genuine backend metrics ──
+function renderModelTable(models) {
+  const tbody = document.getElementById('modelTableBody');
+  const maxAcc = Math.max(...models.map(m => (m.test_acc || 0) * 100), 1);
+  tbody.innerHTML = models.map(m => {
+    const accPct = ((m.test_acc || 0) * 100).toFixed(2);
+    const aucVal = Number(m.test_auc || 0).toFixed(4);
+    const timeVal = Number(m.train_time || 0).toFixed(2);
+    const color = MODEL_COLORS[m.short] || '#00d4aa';
+    const wTag = WEIGHT_TAGS[m.weight] || 'm';
+    const badge = m.is_best
+      ? ' <span style="font-size:9px;color:var(--primary);border:1px solid rgba(0,212,170,0.35);padding:1px 5px;border-radius:4px;margin-left:4px">BEST</span>'
+      : m.is_stack
+      ? ' <span style="font-size:9px;color:var(--cyan);border:1px solid rgba(6,182,212,0.35);padding:1px 5px;border-radius:4px;margin-left:4px">STACK</span>'
+      : '';
     return `
-      <div class="feature-item ${cls}">
+      <tr>
+        <td style="font-weight:600;font-size:12px">${m.name}${badge}</td>
+        <td><span class="weight-tag ${wTag}">${m.weight}</span></td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:${color}">${accPct}%</td>
+        <td class="accuracy-bar-cell">
+          <div class="acc-bar-wrap">
+            <div class="acc-bar" style="width:${((m.test_acc * 100) / maxAcc) * 100}%;background:${color}"></div>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">${aucVal}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">${timeVal}s</td>
+      </tr>`;
+  }).join('');
+}
+
+// ── Render 30 UCI feature signals from backend extractor ──
+function renderFeatures(featureDetails, summary) {
+  const grid = document.getElementById('featureGrid');
+  const notice = document.getElementById('featureNotice');
+  if (summary && summary.note) {
+    notice.textContent = summary.note;
+  }
+  if (!Array.isArray(featureDetails) || featureDetails.length === 0) {
+    grid.innerHTML = '<div class="feature-item" style="grid-column:span 2;justify-content:center;color:var(--muted);font-size:12px">No feature signals returned.</div>';
+    return;
+  }
+
+  grid.innerHTML = featureDetails.map(item => {
+    const val = Number(item.value);
+    const isUnavailable = item.source === 'unavailable';
+    const cls = val === -1 ? 'danger' : (val === 0 || isUnavailable) ? 'suspect' : 'safe';
+    const label = isUnavailable ? 'Unknown (0)' : val === -1 ? 'Phishing (-1)' : val === 0 ? 'Suspicious (0)' : 'Legit (1)';
+    const col = val === -1 ? '#ff4757' : (val === 0 || isUnavailable) ? '#ffa502' : '#00d4aa';
+    const note = (item.note || '').replace(/"/g, '&quot;');
+    return `
+      <div class="feature-item ${cls}" title="${note}">
         <div class="feature-dot ${cls}"></div>
-        <div class="feature-label">${key.replace(/_/g,' ')}</div>
+        <div class="feature-label">${item.feature.replace(/_/g, ' ')}</div>
         <div class="feature-val" style="color:${col}">${label}</div>
       </div>`;
   }).join('');
 }
 
 // ── Render SHAP waterfall ──
-function renderShap(shapValues) {
+function renderShap(shapValues, shapModel) {
   const card = document.getElementById('shapCard');
   const rows = document.getElementById('shapRows');
-  if (!shapValues || shapValues.length === 0) { card.style.display='none'; return; }
+  const footer = document.getElementById('shapFooter');
+  if (!Array.isArray(shapValues) || shapValues.length === 0) {
+    card.style.display = 'none';
+    return;
+  }
 
   card.style.display = 'block';
+  if (shapModel) {
+    footer.textContent = `Showing top 15 most influential features out of 30 · Powered by SHAP TreeExplainer (${shapModel})`;
+  }
   const top15 = shapValues.slice(0, 15);
   const maxAbs = Math.max(...top15.map(s => Math.abs(s.shap)), 0.0001);
 
   rows.innerHTML = top15.map(s => {
-    const isPos   = s.shap > 0;   // positive = toward phishing
-    const pct     = (Math.abs(s.shap) / maxAbs) * 100;
-    const valLabel= s.value === -1 ? 'Phish' : s.value === 0 ? 'Susp' : 'Legit';
-    const cls     = isPos ? 'shap-impact-pos' : 'shap-impact-neg';
-    const sign    = isPos ? '+' : '';
-    const barPos  = isPos ? `<div class="shap-bar-pos" style="width:${pct}%;margin-left:2px"></div>` : '';
-    const barNeg  = !isPos ? `<div class="shap-bar-neg" style="width:${pct}%;margin-right:2px;margin-left:auto"></div>` : '';
+    const isPos = s.shap > 0; // positive = toward phishing
+    const pct = (Math.abs(s.shap) / maxAbs) * 100;
+    const valLabel = s.value === -1 ? 'Phish' : s.value === 0 ? 'Neut' : 'Legit';
+    const cls = isPos ? 'shap-impact-pos' : 'shap-impact-neg';
+    const sign = isPos ? '+' : '';
+    const barPos = isPos ? `<div class="shap-bar-pos" style="width:${pct}%;margin-left:2px"></div>` : '';
+    const barNeg = !isPos ? `<div class="shap-bar-neg" style="width:${pct}%;margin-right:2px;margin-left:auto"></div>` : '';
     return `
       <div class="shap-row">
         <div class="shap-feat-name" title="${s.feature} = ${s.value}">
-          ${s.feature.replace(/_/g,' ')}
+          ${s.feature.replace(/_/g, ' ')}
           <span style="font-size:9px;margin-left:4px;padding:1px 5px;border-radius:3px;
-            background:${s.value===-1?'rgba(255,71,87,0.15)':s.value===0?'rgba(255,165,2,0.15)':'rgba(0,212,170,0.1)'};
-            color:${s.value===-1?'#ff4757':s.value===0?'#ffa502':'#00d4aa'}">${valLabel}</span>
+            background:${s.value === -1 ? 'rgba(255,71,87,0.15)' : s.value === 0 ? 'rgba(255,165,2,0.15)' : 'rgba(0,212,170,0.1)'};
+            color:${s.value === -1 ? '#ff4757' : s.value === 0 ? '#ffa502' : '#00d4aa'}">${valLabel}</span>
         </div>
         <div class="shap-bar-wrap">
           ${barNeg}
           <div class="shap-bar-center"></div>
           ${barPos}
         </div>
-        <div class="shap-val ${cls}">${sign}${s.shap.toFixed(3)}</div>
+        <div class="shap-val ${cls}">${sign}${Number(s.shap).toFixed(3)}</div>
       </div>`;
   }).join('');
 }
 
-// ── Render model votes (simulated from phish probability) ──
-function renderVotes(prob) {
+// ── Render genuine model votes from Flask /predict ──
+function renderVotes(modelVotes) {
   const wrap = document.getElementById('modelVotes');
-  const noise = () => (Math.random()-0.5)*0.08;
-  wrap.innerHTML = MODEL_DATA.map(m => {
-    let p = Math.max(0.02, Math.min(0.97, prob + noise()));
-    const isPhish = p > 0.5;
-    const legitPct = Math.round((1-p)*100);
-    const cls   = isPhish ? 'phish' : 'legit';
+  if (!Array.isArray(modelVotes) || modelVotes.length === 0) {
+    wrap.innerHTML = '<div style="font-size:12px;color:var(--muted)">No model predictions available.</div>';
+    return;
+  }
+
+  wrap.innerHTML = modelVotes.map(m => {
+    const pPhish = Number(m.phishing_probability);
+    const pLegit = Number(m.legitimate_probability);
+    if (!Number.isFinite(pPhish) || !Number.isFinite(pLegit)) {
+      return `
+        <div class="vote-row anim-in">
+          <div class="vote-name">${m.name}</div>
+          <div class="vote-bar-wrap"><div class="vote-bar" style="width:0%"></div></div>
+          <div class="vote-pct" style="color:var(--muted)">N/A</div>
+          <div class="vote-verdict" style="color:var(--muted);background:var(--surface2)">ERR</div>
+        </div>`;
+    }
+    const isPhish = m.label === 0;
+    const phishPct = Math.min(100, Math.max(0, pPhish * 100));
+    const legitPct = Math.min(100, Math.max(0, (1 - pPhish) * 100));
+    const displayPct = isPhish ? phishPct : legitPct;
+    const phishPctText = phishPct.toFixed(2);
+    const legitPctText = legitPct.toFixed(2);
+    const displayPctText = displayPct.toFixed(2);
+    const cls = isPhish ? 'phish' : 'legit';
     const label = isPhish ? 'PHISH' : 'LEGIT';
-    const color = isPhish ? '#ff4757' : '#00d4aa';
+    const textColor = isPhish ? '#ff4757' : '#00d4aa';
+    const barColor = MODEL_COLORS[m.short] || textColor;
+    const tag = m.is_best ? ' ★' : m.is_stack ? ' ⊕' : '';
+
     return `
-      <div class="vote-row anim-in">
-        <div class="vote-name">${m.name}</div>
+      <div class="vote-row anim-in" title="${m.name}: ${phishPctText}% phishing | ${legitPctText}% legitimate">
+        <div class="vote-name">${m.name}${tag}</div>
         <div class="vote-bar-wrap">
-          <div class="vote-bar" style="width:${legitPct}%;background:${m.color}"></div>
+          <div class="vote-bar" style="width:${displayPct.toFixed(2)}%;background:${barColor}"></div>
         </div>
-        <div class="vote-pct" style="color:${color}">${legitPct}%</div>
+        <div class="vote-pct" style="color:${textColor}">${displayPctText}%</div>
         <div class="vote-verdict ${cls}">${label}</div>
       </div>`;
   }).join('');
@@ -667,110 +720,124 @@ function renderVotes(prob) {
 
 // ── Update gauge ──
 function updateGauge(pct, isPhish) {
-  const fill    = document.getElementById('gaugeFill');
-  const pctEl   = document.getElementById('gaugePct');
+  const fill = document.getElementById('gaugeFill');
+  const pctEl = document.getElementById('gaugePct');
   const maxDash = 251.3;
-  const color   = isPhish ? '#ff4757' : '#00d4aa';
-  fill.style.strokeDashoffset = maxDash - (pct/100)*maxDash;
+
+  if (!Number.isFinite(pct)) {
+    fill.style.strokeDashoffset = maxDash;
+    fill.style.stroke = '#1e2f52';
+    pctEl.textContent = '—';
+    pctEl.style.color = 'var(--muted)';
+    return;
+  }
+
+  const safePct = Math.min(100, Math.max(0, pct));
+  const color = isPhish ? '#ff4757' : '#00d4aa';
+  fill.style.strokeDashoffset = maxDash - (safePct / 100) * maxDash;
   fill.style.stroke = color;
-  pctEl.textContent = pct + '%';
+  pctEl.textContent = safePct.toFixed(2) + '%';
   pctEl.style.color = color;
 }
 
 // ── Update verdict ──
 function updateVerdict(isPhish, pct) {
-  const box  = document.getElementById('verdictBox');
+  const box = document.getElementById('verdictBox');
   const icon = document.getElementById('verdictIcon');
   const text = document.getElementById('verdictText');
   const stat = document.getElementById('statRisk');
   box.className = 'verdict';
+
+  if (!Number.isFinite(pct)) {
+    box.classList.add('idle');
+    icon.textContent = '⚠️';
+    text.textContent = 'Invalid input or server error';
+    stat.textContent = '—';
+    stat.style.color = 'var(--muted)';
+    return;
+  }
+
   if (isPhish && pct > 70) {
-    box.classList.add('danger'); icon.textContent='🚨';
-    text.textContent='PHISHING DETECTED — Dangerous Site';
-    stat.textContent='HIGH'; stat.style.color='#ff4757';
+    box.classList.add('danger'); icon.textContent = '🚨';
+    text.textContent = 'PHISHING DETECTED — Dangerous Site';
+    stat.textContent = 'HIGH'; stat.style.color = '#ff4757';
   } else if (isPhish) {
-    box.classList.add('suspect'); icon.textContent='⚠️';
-    text.textContent='SUSPICIOUS — Proceed with caution';
-    stat.textContent='MED'; stat.style.color='#ffa502';
+    box.classList.add('suspect'); icon.textContent = '⚠️';
+    text.textContent = 'SUSPICIOUS — Proceed with caution';
+    stat.textContent = 'MED'; stat.style.color = '#ffa502';
   } else {
-    box.classList.add('safe'); icon.textContent='✅';
-    text.textContent='LEGITIMATE — Site appears safe';
-    stat.textContent='LOW'; stat.style.color='#00d4aa';
+    box.classList.add('safe'); icon.textContent = '✅';
+    text.textContent = 'LEGITIMATE — Site appears safe';
+    stat.textContent = 'LOW'; stat.style.color = '#00d4aa';
   }
 }
 
-// ── Heuristic feature extractor from URL ──
-function extractFeatures(url) {
-  const u = url.toLowerCase();
-  const hasIP    = /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(u);
-  const longURL  = u.length > 75;
-  const shortSvc = /bit\.ly|tinyurl|goo\.gl|t\.co|ow\.ly/.test(u);
-  const atSym    = u.includes('@');
-  const dblSlash = u.replace('https://','').replace('http://','').includes('//');
-  const hyphen   = u.includes('-');
-  const subdoms  = (u.match(/\./g)||[]).length > 2;
-  const noHttps  = !u.startsWith('https');
-  const shortDom = u.includes('.tk')||u.includes('.ml')||u.includes('.cf')||u.includes('.ga');
-  return {
-    having_IP_Address:hasIP?-1:1, URL_Length:longURL?-1:1,
-    Shortining_Service:shortSvc?-1:1, having_At_Symbol:atSym?-1:1,
-    double_slash_redirecting:dblSlash?-1:1, Prefix_Suffix:hyphen?-1:1,
-    having_Sub_Domain:subdoms?-1:1, SSLfinal_State:noHttps?-1:1,
-    Domain_registeration_length:shortDom?-1:1, Favicon:1, port:1,
-    HTTPS_token:noHttps?-1:1, Request_URL:1, URL_of_Anchor:1,
-    Links_in_tags:1, SFH:1, Submitting_to_email:1,
-    Abnormal_URL:(hasIP||atSym)?-1:1, Redirect:1, on_mouseover:1,
-    RightClick:1, popUpWidnow:1, Iframe:1,
-    age_of_domain:shortDom?-1:1, DNSRecord:hasIP?-1:1,
-    web_traffic:shortSvc?-1:1, Page_Rank:shortDom?-1:1,
-    Google_Index:1, Links_pointing_to_page:1,
-    Statistical_report:(hasIP||atSym||shortSvc)?-1:1,
-  };
+// ── Reset dynamic prediction panels so old values are never retained ──
+function resetPredictionPanels(message) {
+  updateGauge(NaN, false);
+  updateVerdict(false, NaN);
+  document.getElementById('featureGrid').innerHTML =
+    `<div class="feature-item" style="grid-column:span 2;justify-content:center;color:var(--muted);font-size:12px">${message}</div>`;
+  document.getElementById('modelVotes').innerHTML =
+    `<div style="font-size:12px;color:var(--muted)">${message}</div>`;
+  document.getElementById('shapRows').innerHTML = '';
+  document.getElementById('shapCard').style.display = 'none';
 }
 
-// ── Main analyze — calls Flask /predict ──
+// ── Main analyze — sends URL to Flask backend for extraction, inference & SHAP ──
 async function analyze() {
-  const url    = document.getElementById('urlInput').value.trim();
-  if (!url) return;
+  const url = document.getElementById('urlInput').value.trim();
   const status = document.getElementById('analyzeStatus');
-  const wrap   = document.querySelector('.url-input-wrap');
+  const wrap = document.querySelector('.url-input-wrap');
+
+  if (!url) {
+    status.textContent = '⚠ Please enter a valid http:// or https:// URL.';
+    resetPredictionPanels('Enter a valid URL to inspect feature signals.');
+    return;
+  }
+
   wrap.classList.add('analyzing');
-  status.textContent = 'Extracting features...';
+  status.textContent = 'Extracting 30 UCI features & running ML models + SHAP...';
 
-  const feats = extractFeatures(url);
-  renderFeatures(feats);
-
-  status.textContent = 'Running ML model + SHAP...';
   try {
-    const res  = await fetch('/predict', {
-      method : 'POST',
-      headers: {'Content-Type':'application/json'},
-      body   : JSON.stringify(feats)
+    const res = await fetch('/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url })
     });
     const data = await res.json();
 
-    if (data.error) { status.textContent = 'Error: ' + data.error; wrap.classList.remove('analyzing'); return; }
+    if (!res.ok || data.error) {
+      status.textContent = '⚠ Error: ' + (data.error || `HTTP ${res.status}`);
+      resetPredictionPanels('Prediction cleared due to invalid input or backend error.');
+      wrap.classList.remove('analyzing');
+      return;
+    }
 
-    const phishingProb = data.phishing_probability;
-    const legitProb    = data.legitimate_probability;
-    const isPhish      = data.label === 0; // 0 = phishing per backend
-    const phishPct     = Math.round(phishingProb * 100);
+    const rawProb = Number(data.phishing_probability);
+    if (!Number.isFinite(rawProb) || rawProb < 0 || rawProb > 1) {
+      status.textContent = '⚠ Invalid probability received from backend.';
+      resetPredictionPanels('Invalid probability received from backend.');
+      wrap.classList.remove('analyzing');
+      return;
+    }
 
-    updateGauge(phishPct, isPhish);
-    updateVerdict(isPhish, phishPct);
-    renderVotes(phishingProb);
-    renderShap(data.shap_values);
+    const phishingProb = Math.min(1, Math.max(0, rawProb));
+    const isPhish = data.label === 0; // 0 = phishing per backend
+    const phishPctExact = phishingProb * 100;
+    const phishPctFormatted = phishPctExact.toFixed(2);
 
-    status.textContent = `✓ Real ML prediction · Phishing prob: ${phishPct}% · SHAP ready`;
-  } catch(e) {
-    // Fallback to local simulation if backend unreachable
-    status.textContent = '⚠ Backend offline — using local simulation';
-    const vals      = Object.values(feats);
-    const phishProb = vals.filter(v=>v===-1).length / vals.length;
-    const isPhish   = phishProb > 0.4;
-    updateGauge(Math.round(phishProb*100), isPhish);
-    updateVerdict(isPhish, Math.round(phishProb*100));
-    renderVotes(phishProb);
+    renderFeatures(data.feature_details, data.extraction_summary);
+    updateGauge(phishPctExact, isPhish);
+    updateVerdict(isPhish, phishPctExact);
+    renderVotes(data.model_votes);
+    renderShap(data.shap_values, data.shap_model);
+
+    const modelLabel = data.best_model || 'Trained Model';
+    status.textContent = `✓ ${modelLabel} prediction · Phishing probability: ${phishPctFormatted}% · SHAP ready`;
+  } catch (e) {
+    status.textContent = '⚠ Flask backend unreachable — start the server via START_APP.bat.';
+    resetPredictionPanels('Flask backend unreachable.');
   }
   wrap.classList.remove('analyzing');
 }
@@ -780,18 +847,12 @@ function setUrl(url) {
   analyze();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderModelTable();
-  const wrap = document.getElementById('modelVotes');
-  wrap.innerHTML = MODEL_DATA.map(m => `
-    <div class="vote-row">
-      <div class="vote-name" style="color:var(--muted)">${m.name}</div>
-      <div class="vote-bar-wrap"><div class="vote-bar" style="width:0%;background:${m.color}"></div></div>
-      <div class="vote-pct" style="color:var(--muted)">—</div>
-      <div class="vote-verdict" style="color:var(--muted);background:var(--surface2)">—</div>
-    </div>`).join('');
-  document.getElementById('urlInput').addEventListener('keydown', e => { if(e.key==='Enter') analyze(); });
-  setTimeout(analyze, 600);
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadModelMetadata();
+  document.getElementById('urlInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') analyze();
+  });
+  setTimeout(analyze, 300);
 });
 </script>
 </body>
