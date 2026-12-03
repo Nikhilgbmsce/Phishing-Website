@@ -1,0 +1,228 @@
+{
+  "combined_lgb_55": {
+    "brier_score": 0.035004,
+    "ece_10bin": 0.016559,
+    "calibration_bins": [
+      {
+        "bin": "[0.0, 0.1]",
+        "count": 6640,
+        "mean_pred_prob": 0.0083,
+        "empirical_phishing_rate": 0.0117
+      },
+      {
+        "bin": "[0.1, 0.2]",
+        "count": 282,
+        "mean_pred_prob": 0.1453,
+        "empirical_phishing_rate": 0.1879
+      },
+      {
+        "bin": "[0.2, 0.3]",
+        "count": 137,
+        "mean_pred_prob": 0.2496,
+        "empirical_phishing_rate": 0.1095
+      },
+      {
+        "bin": "[0.3, 0.4]",
+        "count": 107,
+        "mean_pred_prob": 0.346,
+        "empirical_phishing_rate": 0.215
+      },
+      {
+        "bin": "[0.4, 0.5]",
+        "count": 92,
+        "mean_pred_prob": 0.4506,
+        "empirical_phishing_rate": 0.413
+      },
+      {
+        "bin": "[0.5, 0.6]",
+        "count": 68,
+        "mean_pred_prob": 0.5475,
+        "empirical_phishing_rate": 0.4265
+      },
+      {
+        "bin": "[0.6, 0.7]",
+        "count": 78,
+        "mean_pred_prob": 0.6487,
+        "empirical_phishing_rate": 0.5385
+      },
+      {
+        "bin": "[0.7, 0.8]",
+        "count": 120,
+        "mean_pred_prob": 0.755,
+        "empirical_phishing_rate": 0.575
+      },
+      {
+        "bin": "[0.8, 0.9]",
+        "count": 160,
+        "mean_pred_prob": 0.8553,
+        "empirical_phishing_rate": 0.7562
+      },
+      {
+        "bin": "[0.9, 1.0]",
+        "count": 1771,
+        "mean_pred_prob": 0.9853,
+        "empirical_phishing_rate": 0.9678
+      }
+    ],
+    "uncertainty_bands": [
+      {
+        "uncertainty_interval": "[0.45, 0.55]",
+        "half_width": 0.05,
+        "uncertain_count": 86,
+        "uncertain_rate": 0.009096,
+        "confident_coverage": 0.990904,
+        "confident_accuracy": 0.958694,
+        "uncertain_band_error_rate": 0.488372,
+        "overall_accuracy_without_abstention": 0.954627
+      },
+      {
+        "uncertainty_interval": "[0.40, 0.60]",
+        "half_width": 0.1,
+        "uncertain_count": 160,
+        "uncertain_rate": 0.016922,
+        "confident_coverage": 0.983078,
+        "confident_accuracy": 0.96213,
+        "uncertain_band_error_rate": 0.48125,
+        "overall_accuracy_without_abstention": 0.954627
+      },
+      {
+        "uncertainty_interval": "[0.35, 0.65]",
+        "half_width": 0.15,
+        "uncertain_count": 256,
+        "uncertain_rate": 0.027076,
+        "confident_coverage": 0.972924,
+        "confident_accuracy": 0.964996,
+        "uncertain_band_error_rate": 0.417969,
+        "overall_accuracy_without_abstention": 0.954627
+      },
+      {
+        "uncertainty_interval": "[0.30, 0.70]",
+        "half_width": 0.2,
+        "uncertain_count": 345,
+        "uncertain_rate": 0.036489,
+        "confident_coverage": 0.963511,
+        "confident_accuracy": 0.967838,
+        "uncertain_band_error_rate": 0.394203,
+        "overall_accuracy_without_abstention": 0.954627
+      }
+    ],
+    "oof_calibration_check": {
+      "uncalibrated_brier": 0.035004,
+      "oof_platt_brier": 0.033876,
+      "oof_isotonic_brier": 0.034169
+    }
+  },
+  "fallback_url_only": {
+    "brier_score": 0.095281,
+    "ece_10bin": 0.08226,
+    "calibration_bins": [
+      {
+        "bin": "[0.0, 0.1]",
+        "count": 4039,
+        "mean_pred_prob": 0.0314,
+        "empirical_phishing_rate": 0.0168
+      },
+      {
+        "bin": "[0.1, 0.2]",
+        "count": 1155,
+        "mean_pred_prob": 0.1463,
+        "empirical_phishing_rate": 0.0727
+      },
+      {
+        "bin": "[0.2, 0.3]",
+        "count": 702,
+        "mean_pred_prob": 0.2475,
+        "empirical_phishing_rate": 0.1325
+      },
+      {
+        "bin": "[0.3, 0.4]",
+        "count": 576,
+        "mean_pred_prob": 0.3485,
+        "empirical_phishing_rate": 0.1458
+      },
+      {
+        "bin": "[0.4, 0.5]",
+        "count": 414,
+        "mean_pred_prob": 0.4479,
+        "empirical_phishing_rate": 0.2246
+      },
+      {
+        "bin": "[0.5, 0.6]",
+        "count": 353,
+        "mean_pred_prob": 0.5492,
+        "empirical_phishing_rate": 0.3484
+      },
+      {
+        "bin": "[0.6, 0.7]",
+        "count": 356,
+        "mean_pred_prob": 0.6483,
+        "empirical_phishing_rate": 0.3876
+      },
+      {
+        "bin": "[0.7, 0.8]",
+        "count": 333,
+        "mean_pred_prob": 0.7536,
+        "empirical_phishing_rate": 0.5526
+      },
+      {
+        "bin": "[0.8, 0.9]",
+        "count": 412,
+        "mean_pred_prob": 0.8515,
+        "empirical_phishing_rate": 0.6772
+      },
+      {
+        "bin": "[0.9, 1.0]",
+        "count": 1115,
+        "mean_pred_prob": 0.9665,
+        "empirical_phishing_rate": 0.9291
+      }
+    ],
+    "uncertainty_bands": [
+      {
+        "uncertainty_interval": "[0.60, 0.70]",
+        "half_width": 0.05,
+        "uncertain_count": 356,
+        "uncertain_rate": 0.037652,
+        "confident_coverage": 0.962348,
+        "confident_accuracy": 0.900429,
+        "uncertain_band_error_rate": 0.441011,
+        "overall_accuracy_without_abstention": 0.887573
+      },
+      {
+        "uncertainty_interval": "[0.55, 0.75]",
+        "half_width": 0.1,
+        "uncertain_count": 682,
+        "uncertain_rate": 0.072131,
+        "confident_coverage": 0.927869,
+        "confident_accuracy": 0.913713,
+        "uncertain_band_error_rate": 0.44868,
+        "overall_accuracy_without_abstention": 0.887573
+      },
+      {
+        "uncertainty_interval": "[0.50, 0.80]",
+        "half_width": 0.15,
+        "uncertain_count": 1042,
+        "uncertain_rate": 0.110206,
+        "confident_coverage": 0.889794,
+        "confident_accuracy": 0.92464,
+        "uncertain_band_error_rate": 0.411708,
+        "overall_accuracy_without_abstention": 0.887573
+      },
+      {
+        "uncertainty_interval": "[0.45, 0.85]",
+        "half_width": 0.2,
+        "uncertain_count": 1430,
+        "uncertain_rate": 0.151243,
+        "confident_coverage": 0.848757,
+        "confident_accuracy": 0.934829,
+        "uncertain_band_error_rate": 0.377622,
+        "overall_accuracy_without_abstention": 0.887573
+      }
+    ],
+    "oof_calibration_check": {
+      "uncalibrated_brier": 0.095281,
+      "oof_platt_brier": 0.081824,
+      "oof_isotonic_brier": 0.082092
+    }
+  }
+}

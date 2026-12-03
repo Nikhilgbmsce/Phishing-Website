@@ -32,6 +32,16 @@ frontend-react/.env.local
 *.tmp
 *.bak
 
+# Combined ML dataset archives, raw HTML, intermediate data, and experimental binaries
+combined_data/
+combined_ml/models/*.joblib
+combined_ml/models/*.pkl
+combined_ml/models/phase3b/*.joblib
+combined_ml/models/phase3d/*.joblib
+combined_ml/models/**/*.pkl
+!combined_ml/models/phase3b/selected_phase3b_candidate.joblib
+!combined_ml/models/phase3d/selected_fallback_model.joblib
+
 # IDE & OS
 .vscode/
 .idea/

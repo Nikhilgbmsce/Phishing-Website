@@ -1,0 +1,292 @@
+{
+  "within_source": {
+    "ariyadasa_2021": {
+      "val": {
+        "train_rows": 36809,
+        "eval_rows": 7881,
+        "feature_count": 23,
+        "metrics_at_frozen_thresh": {
+          "threshold": 0.65,
+          "samples": 7881,
+          "accuracy": 0.889862,
+          "precision": 0.766488,
+          "recall": 0.730878,
+          "phishing_recall": 0.730878,
+          "f1_score": 0.74826,
+          "roc_auc": 0.931953,
+          "pr_auc": 0.838864,
+          "fpr": 0.064258,
+          "fnr": 0.269122,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 5723,
+            "fp_legit_flagged_phish": 393,
+            "fn_phish_missed": 475,
+            "tp_phish_caught": 1290
+          },
+          "predict_time_sec": 1.7669,
+          "predict_ms_per_1k": 224.195
+        },
+        "metrics_at_0_50": {
+          "threshold": 0.5,
+          "samples": 7881,
+          "accuracy": 0.872605,
+          "precision": 0.681796,
+          "recall": 0.808499,
+          "phishing_recall": 0.808499,
+          "f1_score": 0.739762,
+          "roc_auc": 0.931953,
+          "pr_auc": 0.838864,
+          "fpr": 0.108895,
+          "fnr": 0.191501,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 5450,
+            "fp_legit_flagged_phish": 666,
+            "fn_phish_missed": 338,
+            "tp_phish_caught": 1427
+          },
+          "predict_time_sec": 1.6481,
+          "predict_ms_per_1k": 209.121
+        }
+      },
+      "test": {
+        "train_rows": 36809,
+        "eval_rows": 7893,
+        "feature_count": 23,
+        "metrics_at_frozen_thresh": {
+          "threshold": 0.65,
+          "samples": 7893,
+          "accuracy": 0.885595,
+          "precision": 0.765462,
+          "recall": 0.706215,
+          "phishing_recall": 0.706215,
+          "f1_score": 0.734646,
+          "roc_auc": 0.923306,
+          "pr_auc": 0.819327,
+          "fpr": 0.062551,
+          "fnr": 0.293785,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 5740,
+            "fp_legit_flagged_phish": 383,
+            "fn_phish_missed": 520,
+            "tp_phish_caught": 1250
+          },
+          "predict_time_sec": 1.5881,
+          "predict_ms_per_1k": 201.204
+        },
+        "metrics_at_0_50": {
+          "threshold": 0.5,
+          "samples": 7893,
+          "accuracy": 0.867731,
+          "precision": 0.677767,
+          "recall": 0.781921,
+          "phishing_recall": 0.781921,
+          "f1_score": 0.726128,
+          "roc_auc": 0.923306,
+          "pr_auc": 0.819327,
+          "fpr": 0.107464,
+          "fnr": 0.218079,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 5465,
+            "fp_legit_flagged_phish": 658,
+            "fn_phish_missed": 386,
+            "tp_phish_caught": 1384
+          },
+          "predict_time_sec": 1.4398,
+          "predict_ms_per_1k": 182.413
+        }
+      }
+    },
+    "compphish_v4": {
+      "val": {
+        "train_rows": 7279,
+        "eval_rows": 1557,
+        "feature_count": 23,
+        "metrics_at_frozen_thresh": {
+          "threshold": 0.65,
+          "samples": 1557,
+          "accuracy": 0.898523,
+          "precision": 0.843407,
+          "recall": 0.752451,
+          "phishing_recall": 0.752451,
+          "f1_score": 0.795337,
+          "roc_auc": 0.954004,
+          "pr_auc": 0.89879,
+          "fpr": 0.049608,
+          "fnr": 0.247549,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 1092,
+            "fp_legit_flagged_phish": 57,
+            "fn_phish_missed": 101,
+            "tp_phish_caught": 307
+          },
+          "predict_time_sec": 0.5246,
+          "predict_ms_per_1k": 336.918
+        },
+        "metrics_at_0_50": {
+          "threshold": 0.5,
+          "samples": 1557,
+          "accuracy": 0.892742,
+          "precision": 0.799007,
+          "recall": 0.789216,
+          "phishing_recall": 0.789216,
+          "f1_score": 0.794081,
+          "roc_auc": 0.954004,
+          "pr_auc": 0.89879,
+          "fpr": 0.070496,
+          "fnr": 0.210784,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 1068,
+            "fp_legit_flagged_phish": 81,
+            "fn_phish_missed": 86,
+            "tp_phish_caught": 322
+          },
+          "predict_time_sec": 0.3918,
+          "predict_ms_per_1k": 251.633
+        }
+      },
+      "test": {
+        "train_rows": 7279,
+        "eval_rows": 1557,
+        "feature_count": 23,
+        "metrics_at_frozen_thresh": {
+          "threshold": 0.65,
+          "samples": 1557,
+          "accuracy": 0.904945,
+          "precision": 0.840314,
+          "recall": 0.786765,
+          "phishing_recall": 0.786765,
+          "f1_score": 0.812658,
+          "roc_auc": 0.949413,
+          "pr_auc": 0.904971,
+          "fpr": 0.05309,
+          "fnr": 0.213235,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 1088,
+            "fp_legit_flagged_phish": 61,
+            "fn_phish_missed": 87,
+            "tp_phish_caught": 321
+          },
+          "predict_time_sec": 0.3672,
+          "predict_ms_per_1k": 235.845
+        },
+        "metrics_at_0_50": {
+          "threshold": 0.5,
+          "samples": 1557,
+          "accuracy": 0.901734,
+          "precision": 0.801418,
+          "recall": 0.830882,
+          "phishing_recall": 0.830882,
+          "f1_score": 0.815884,
+          "roc_auc": 0.949413,
+          "pr_auc": 0.904971,
+          "fpr": 0.073107,
+          "fnr": 0.169118,
+          "confusion_matrix_phish_pos": {
+            "tn_legit_correct": 1065,
+            "fp_legit_flagged_phish": 84,
+            "fn_phish_missed": 69,
+            "tp_phish_caught": 339
+          },
+          "predict_time_sec": 0.4165,
+          "predict_ms_per_1k": 267.497
+        }
+      }
+    }
+  },
+  "cross_source": {
+    "ariyadasa_to_compphish": {
+      "train_rows": 52583,
+      "eval_rows": 7721,
+      "feature_count": 23,
+      "metrics_at_frozen_thresh": {
+        "threshold": 0.65,
+        "samples": 7721,
+        "accuracy": 0.778267,
+        "precision": 0.621023,
+        "recall": 0.666667,
+        "phishing_recall": 0.666667,
+        "f1_score": 0.643036,
+        "roc_auc": 0.820211,
+        "pr_auc": 0.724024,
+        "fpr": 0.174001,
+        "fnr": 0.333333,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 4467,
+          "fp_legit_flagged_phish": 941,
+          "fn_phish_missed": 771,
+          "tp_phish_caught": 1542
+        },
+        "predict_time_sec": 1.8624,
+        "predict_ms_per_1k": 241.211
+      },
+      "metrics_at_0_50": {
+        "threshold": 0.5,
+        "samples": 7721,
+        "accuracy": 0.729569,
+        "precision": 0.534541,
+        "recall": 0.752702,
+        "phishing_recall": 0.752702,
+        "f1_score": 0.625135,
+        "roc_auc": 0.820211,
+        "pr_auc": 0.724024,
+        "fpr": 0.280325,
+        "fnr": 0.247298,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 3892,
+          "fp_legit_flagged_phish": 1516,
+          "fn_phish_missed": 572,
+          "tp_phish_caught": 1741
+        },
+        "predict_time_sec": 1.7362,
+        "predict_ms_per_1k": 224.861
+      }
+    },
+    "compphish_to_ariyadasa": {
+      "train_rows": 10393,
+      "eval_rows": 44424,
+      "feature_count": 23,
+      "metrics_at_frozen_thresh": {
+        "threshold": 0.65,
+        "samples": 44424,
+        "accuracy": 0.557852,
+        "precision": 0.33508,
+        "recall": 0.784535,
+        "phishing_recall": 0.784535,
+        "f1_score": 0.469594,
+        "roc_auc": 0.718859,
+        "pr_auc": 0.520371,
+        "fpr": 0.517501,
+        "fnr": 0.215465,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 16087,
+          "fp_legit_flagged_phish": 17254,
+          "fn_phish_missed": 2388,
+          "tp_phish_caught": 8695
+        },
+        "predict_time_sec": 10.5971,
+        "predict_ms_per_1k": 238.546
+      },
+      "metrics_at_0_50": {
+        "threshold": 0.5,
+        "samples": 44424,
+        "accuracy": 0.515285,
+        "precision": 0.319379,
+        "recall": 0.833619,
+        "phishing_recall": 0.833619,
+        "f1_score": 0.461823,
+        "roc_auc": 0.718859,
+        "pr_auc": 0.520371,
+        "fpr": 0.590534,
+        "fnr": 0.166381,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 13652,
+          "fp_legit_flagged_phish": 19689,
+          "fn_phish_missed": 1844,
+          "tp_phish_caught": 9239
+        },
+        "predict_time_sec": 4.6119,
+        "predict_ms_per_1k": 103.815
+      }
+    }
+  }
+}

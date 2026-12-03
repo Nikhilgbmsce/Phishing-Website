@@ -1,14 +1,29 @@
 import { memo } from 'react';
 import { ShieldAlert, ShieldCheck, AlertTriangle } from 'lucide-react';
 
-function ProbabilityGauge({ phishingProbability, label, bestModel }) {
-  const safePhish = Math.min(1, Math.max(0, Number(phishingProbability)));
-  const phishPct = Number((safePhish * 100).toFixed(2));
-  const legitPct = Number((100 - phishPct).toFixed(2));
+function ProbabilityGauge({
+  phishingProbability,
+  legitimateProbability,
+  label,
+  bestModel,
+  threshold,
+  uncertainIncompleteDom,
+  analysisMode,
+}) {
+  const phishPct = Math.min(100, Math.max(0, Number(phishingProbability) || 0));
+  const legitPct =
+    typeof legitimateProbability === 'number'
+      ? Math.min(100, Math.max(0, Number(legitimateProbability)))
+      : Number((100 - phishPct).toFixed(2));
   const isPhish = label === 0;
 
-  const riskLevel =
-    phishPct >= 70 ? 'HIGH' : isPhish || phishPct >= 30 ? 'MEDIUM' : 'LOW';
+  const riskLevel = uncertainIncompleteDom
+    ? 'MEDIUM'
+    : phishPct >= 70
+    ? 'HIGH'
+    : isPhish || phishPct >= 30
+    ? 'MEDIUM'
+    : 'LOW';
 
   const color =
     riskLevel === 'HIGH'
@@ -65,7 +80,10 @@ function ProbabilityGauge({ phishingProbability, label, bestModel }) {
         <div className="gauge-pct" style={{ color }}>
           {phishPct.toFixed(2)}%
         </div>
-        <div className="gauge-caption">phishing probability</div>
+        <div className="gauge-caption">
+          phishing probability
+          {typeof threshold === 'number' ? ` · decision threshold ${(threshold * 100).toFixed(0)}%` : ''}
+        </div>
 
         <div className={`verdict-banner ${verdictClass}`} role="status">
           {isPhish ? (
@@ -76,8 +94,14 @@ function ProbabilityGauge({ phishingProbability, label, bestModel }) {
             <ShieldCheck size={18} aria-hidden="true" />
           )}
           <span>
-            {isPhish
-              ? 'PHISHING — Malicious URL Detected'
+            {uncertainIncompleteDom
+              ? isPhish
+                ? 'PHISHING (UNCERTAIN / INCOMPLETE DOM) — Inspect Carefully'
+                : 'UNCERTAIN (INCOMPLETE DOM) — Fallback URL Estimate'
+              : isPhish
+              ? analysisMode === 'url_only_fallback'
+                ? 'PHISHING — Detected via URL-Only Fallback'
+                : 'PHISHING — Malicious Signals Detected'
               : riskLevel === 'MEDIUM'
               ? 'LEGITIMATE — Moderate Risk Signals'
               : 'LEGITIMATE — URL Appears Safe'}

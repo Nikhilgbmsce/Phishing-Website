@@ -1,31 +1,29 @@
 import { useMemo, useState } from 'react';
-import { SlidersHorizontal, Search, CheckCircle2, Globe, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, Search, CheckCircle2, Globe, RotateCcw, Layers } from 'lucide-react';
+import {
+  COMBINED_FEATURES,
+  COMBINED_FEATURE_CATEGORIES,
+} from '../data/combinedFeatures';
 import { FEATURE_CATEGORIES, UCI_FEATURES } from '../data/uciFeatures';
 import { ErrorCard } from '../components/ApiStatusBanner';
 import '../styles/phase3.css';
 
 export default function FeaturesPage({ health, healthError, onRetryHealth }) {
+  const defaultSchema = health?.pipeline_mode === 'url11' ? 'uci' : 'production';
+  const [schemaView, setSchemaView] = useState(defaultSchema); // production | uci
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [extractionFilter, setExtractionFilter] = useState('all'); // all | url | external
+  const [scopeFilter, setScopeFilter] = useState('all'); // all | fallback | combined_only | url | external
 
-  const liveFeatureSet = useMemo(() => {
-    return Array.isArray(health?.feature_names) ? new Set(health.feature_names) : null;
-  }, [health]);
+  const activeCategories =
+    schemaView === 'production' ? COMBINED_FEATURE_CATEGORIES : FEATURE_CATEGORIES;
 
-  const enrichedFeatures = useMemo(() => {
-    return UCI_FEATURES.map((f) => ({
-      ...f,
-      isUrlActive: liveFeatureSet ? liveFeatureSet.has(f.name) : f.urlExtractable,
-    }));
-  }, [liveFeatureSet]);
-
-  const filteredFeatures = useMemo(() => {
+  const filteredProduction = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return enrichedFeatures.filter((f) => {
+    return COMBINED_FEATURES.filter((f) => {
       if (selectedCategory !== 'All' && f.category !== selectedCategory) return false;
-      if (extractionFilter === 'url' && !f.isUrlActive) return false;
-      if (extractionFilter === 'external' && f.isUrlActive) return false;
+      if (scopeFilter === 'fallback' && !f.inFallback) return false;
+      if (scopeFilter === 'combined_only' && f.inFallback) return false;
       if (!q) return true;
       return (
         f.name.toLowerCase().includes(q) ||
@@ -33,16 +31,43 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
         f.category.toLowerCase().includes(q)
       );
     });
-  }, [enrichedFeatures, query, selectedCategory, extractionFilter]);
+  }, [query, selectedCategory, scopeFilter]);
 
-  const urlCount = enrichedFeatures.filter((f) => f.isUrlActive).length;
-  const externalCount = enrichedFeatures.length - urlCount;
-  const hasFilters = query !== '' || selectedCategory !== 'All' || extractionFilter !== 'all';
+  const filteredUci = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return UCI_FEATURES.filter((f) => {
+      if (selectedCategory !== 'All' && f.category !== selectedCategory) return false;
+      if (scopeFilter === 'url' && !f.urlExtractable) return false;
+      if (scopeFilter === 'external' && f.urlExtractable) return false;
+      if (!q) return true;
+      return (
+        f.name.toLowerCase().includes(q) ||
+        f.description.toLowerCase().includes(q) ||
+        f.category.toLowerCase().includes(q)
+      );
+    });
+  }, [query, selectedCategory, scopeFilter]);
+
+  const activeList = schemaView === 'production' ? filteredProduction : filteredUci;
+  const totalCount =
+    schemaView === 'production' ? COMBINED_FEATURES.length : UCI_FEATURES.length;
+  const fallbackCount = COMBINED_FEATURES.filter((f) => f.inFallback).length;
+  const htmlContentCount = COMBINED_FEATURES.length - fallbackCount;
+  const uciUrlCount = UCI_FEATURES.filter((f) => f.urlExtractable).length;
+  const uciExternalCount = UCI_FEATURES.length - uciUrlCount;
+
+  const hasFilters = query !== '' || selectedCategory !== 'All' || scopeFilter !== 'all';
+
+  const switchSchema = (nextView) => {
+    setSchemaView(nextView);
+    setSelectedCategory('All');
+    setScopeFilter('all');
+  };
 
   const resetFilters = () => {
     setQuery('');
     setSelectedCategory('All');
-    setExtractionFilter('all');
+    setScopeFilter('all');
   };
 
   return (
@@ -50,80 +75,150 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
       <div className="page-header">
         <div className="page-kicker">
           <SlidersHorizontal size={14} aria-hidden="true" />
-          <span>Complete UCI Feature Documentation (30 Features)</span>
+          <span>
+            {schemaView === 'production'
+              ? 'Production Combined (55f) & Fallback (23f) Schema'
+              : 'Legacy UCI Rollback Schema (30f Catalog / 11f url11)'}
+          </span>
         </div>
         <h1 className="page-title">
           Feature <span>Explorer</span>
         </h1>
         <p className="page-subtitle">
-          Explore all 30 UCI Phishing Websites dataset features, ternary encoding meanings, and how
-          the {urlCount} URL-extractable live features differ from the {externalCount} features
-          requiring webpage, WHOIS, DNS, or traffic data.
+          {schemaView === 'production'
+            ? 'Inspect all 55 production features across URL & Domain lexical signals (23 shared with the URL-only fallback), HTML Structure & Redirects (23), and Webpage Content (9).'
+            : 'Explore all 30 UCI Phishing Websites dataset features, ternary encoding meanings, and the 11 URL-only features preserved for legacy rollback mode.'}
         </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
+          <button
+            type="button"
+            className={`filter-pill ${schemaView === 'production' ? 'active' : ''}`}
+            onClick={() => switchSchema('production')}
+          >
+            <Layers size={12} style={{ marginRight: '5px', verticalAlign: 'middle' }} aria-hidden="true" />
+            Production Schema (55f Combined / 23f Fallback)
+          </button>
+          <button
+            type="button"
+            className={`filter-pill ${schemaView === 'uci' ? 'active' : ''}`}
+            onClick={() => switchSchema('uci')}
+          >
+            Legacy UCI Schema (30f Catalog / 11f Rollback)
+          </button>
+        </div>
       </div>
 
       {healthError && (
         <div style={{ marginBottom: '20px' }}>
           <ErrorCard
             title="Live Backend Schema Notice"
-            message={`${healthError} Showing documented 30-feature UCI catalog.`}
+            message={`${healthError} Showing documented schema catalog.`}
             onRetry={onRetryHealth}
           />
         </div>
       )}
 
-      {/* Encoding Legend & Scope Split */}
-      <section className="grid-2" style={{ marginBottom: '22px' }}>
-        <div className="saas-card">
-          <div className="card-heading">
-            <SlidersHorizontal size={15} aria-hidden="true" />
-            <span>Ternary UCI Encoding Legend</span>
+      {/* Summary Split */}
+      {schemaView === 'production' ? (
+        <section className="grid-2" style={{ marginBottom: '22px' }}>
+          <div className="saas-card">
+            <div className="card-heading">
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              <span>Model Feature Allocation</span>
+            </div>
+            <div className="encoding-list">
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--teal)' }}>
+                  23
+                </span>
+                <span>URL &amp; Domain features (always available; used by Fallback &amp; Combined)</span>
+              </div>
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--cyan)' }}>
+                  23
+                </span>
+                <span>HTML Structure &amp; Redirect features (Combined 55f only, non-JS BeautifulSoup)</span>
+              </div>
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--text)' }}>
+                  9
+                </span>
+                <span>Webpage Content &amp; Text features (Combined 55f only, title/body/buttons/images)</span>
+              </div>
+            </div>
           </div>
-          <div className="encoding-list">
-            <div className="encoding-row">
-              <span className="encoding-code" style={{ color: 'var(--danger)' }}>
-                -1
-              </span>
-              <span>Phishing indicator</span>
-            </div>
-            <div className="encoding-row">
-              <span className="encoding-code" style={{ color: 'var(--warn)' }}>
-                0
-              </span>
-              <span>Suspicious or unknown</span>
-            </div>
-            <div className="encoding-row">
-              <span className="encoding-code" style={{ color: 'var(--teal)' }}>
-                1
-              </span>
-              <span>Legitimate</span>
-            </div>
-          </div>
-        </div>
 
-        <div className="saas-card">
-          <div className="card-heading">
-            <Globe size={15} aria-hidden="true" />
-            <span>URL-Only vs. External Feature Split</span>
-          </div>
-          <div className="grid-2" style={{ gap: '12px' }}>
-            <div className="metric-tile accent-top-teal">
-              <div className="metric-label">URL-Extractable (Active)</div>
-              <div className="metric-value" style={{ color: 'var(--teal)' }}>
-                {urlCount}
-              </div>
-              <div className="metric-sub">Used in live Option B model</div>
+          <div className="saas-card">
+            <div className="card-heading">
+              <Globe size={15} aria-hidden="true" />
+              <span>Combined vs. Fallback Schema Split</span>
             </div>
-            <div className="metric-tile accent-top-cyan">
-              <div className="metric-label">External Info Required</div>
-              <div className="metric-value" style={{ color: 'var(--cyan)' }}>
-                {externalCount}
+            <div className="grid-2" style={{ gap: '12px' }}>
+              <div className="metric-tile accent-top-teal">
+                <div className="metric-label">URL-Only Fallback</div>
+                <div className="metric-value" style={{ color: 'var(--teal)' }}>
+                  {fallbackCount}
+                </div>
+                <div className="metric-sub">Zero external fetch required</div>
               </div>
-              <div className="metric-sub">Need HTML, WHOIS, DNS, or traffic</div>
+              <div className="metric-tile accent-top-cyan">
+                <div className="metric-label">HTML + Content Added</div>
+                <div className="metric-value" style={{ color: 'var(--cyan)' }}>
+                  +{htmlContentCount}
+                </div>
+                <div className="metric-sub">Full 55f Combined model when DOM intact</div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="grid-2" style={{ marginBottom: '22px' }}>
+          <div className="saas-card">
+            <div className="card-heading">
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              <span>Ternary UCI Encoding Legend</span>
+            </div>
+            <div className="encoding-list">
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--danger)' }}>-1</span>
+                <span>Phishing indicator</span>
+              </div>
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--warn)' }}>0</span>
+                <span>Suspicious or unknown</span>
+              </div>
+              <div className="encoding-row">
+                <span className="encoding-code" style={{ color: 'var(--teal)' }}>1</span>
+                <span>Legitimate</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="saas-card">
+            <div className="card-heading">
+              <Globe size={15} aria-hidden="true" />
+              <span>Legacy Rollback Split (url11)</span>
+            </div>
+            <div className="grid-2" style={{ gap: '12px' }}>
+              <div className="metric-tile accent-top-teal">
+                <div className="metric-label">URL-Extractable (url11)</div>
+                <div className="metric-value" style={{ color: 'var(--teal)' }}>
+                  {uciUrlCount}
+                </div>
+                <div className="metric-sub">Used in legacy url11 rollback</div>
+              </div>
+              <div className="metric-tile accent-top-cyan">
+                <div className="metric-label">External Excluded</div>
+                <div className="metric-value" style={{ color: 'var(--cyan)' }}>
+                  {uciExternalCount}
+                </div>
+                <div className="metric-sub">Not used by url11 model</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Search & Filter Controls */}
       <section className="saas-card filter-toolbar">
@@ -134,14 +229,14 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
             className="search-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search features by name or description (e.g., SSL, Anchor, IP)..."
-            aria-label="Search UCI features"
+            placeholder="Search features by name or description..."
+            aria-label="Search features"
           />
         </div>
 
         <div className="filter-group">
           <span style={{ fontSize: '12px', color: 'var(--muted)' }}>Category:</span>
-          {['All', ...FEATURE_CATEGORIES].map((cat) => (
+          {['All', ...activeCategories].map((cat) => (
             <button
               key={cat}
               type="button"
@@ -155,33 +250,54 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
 
         <div className="filter-footer-row">
           <div className="filter-group">
-            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>Extraction:</span>
+            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>Scope:</span>
             <button
               type="button"
-              className={`filter-pill ${extractionFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setExtractionFilter('all')}
+              className={`filter-pill ${scopeFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setScopeFilter('all')}
             >
-              All ({enrichedFeatures.length})
+              All ({totalCount})
             </button>
-            <button
-              type="button"
-              className={`filter-pill ${extractionFilter === 'url' ? 'active' : ''}`}
-              onClick={() => setExtractionFilter('url')}
-            >
-              URL-Extractable ({urlCount})
-            </button>
-            <button
-              type="button"
-              className={`filter-pill ${extractionFilter === 'external' ? 'active' : ''}`}
-              onClick={() => setExtractionFilter('external')}
-            >
-              External Required ({externalCount})
-            </button>
+            {schemaView === 'production' ? (
+              <>
+                <button
+                  type="button"
+                  className={`filter-pill ${scopeFilter === 'fallback' ? 'active' : ''}`}
+                  onClick={() => setScopeFilter('fallback')}
+                >
+                  23f Fallback + 55f Combined ({fallbackCount})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-pill ${scopeFilter === 'combined_only' ? 'active' : ''}`}
+                  onClick={() => setScopeFilter('combined_only')}
+                >
+                  55f Combined HTML/Content Only ({htmlContentCount})
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={`filter-pill ${scopeFilter === 'url' ? 'active' : ''}`}
+                  onClick={() => setScopeFilter('url')}
+                >
+                  URL-Extractable ({uciUrlCount})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-pill ${scopeFilter === 'external' ? 'active' : ''}`}
+                  onClick={() => setScopeFilter('external')}
+                >
+                  External Required ({uciExternalCount})
+                </button>
+              </>
+            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span className="mono" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-              Showing {filteredFeatures.length} of {enrichedFeatures.length}
+              Showing {activeList.length} of {totalCount}
             </span>
             {hasFilters && (
               <button type="button" className="filter-pill" onClick={resetFilters}>
@@ -194,23 +310,54 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
       </section>
 
       {/* Feature Cards Grid */}
-      {filteredFeatures.length === 0 ? (
+      {activeList.length === 0 ? (
         <div className="saas-card">
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-            No UCI features match your current search or filter criteria.
+            No features match your current search or filter criteria.
           </p>
           <button type="button" className="btn-secondary" onClick={resetFilters}>
             <RotateCcw size={14} aria-hidden="true" />
             <span>Reset Filters</span>
           </button>
         </div>
-      ) : (
+      ) : schemaView === 'production' ? (
         <section className="grid-2">
-          {filteredFeatures.map((feat) => (
+          {filteredProduction.map((feat) => (
             <article key={feat.name} className="saas-card glass-hover feature-doc-card">
               <div className="feature-doc-header">
-                <div>
-                  <div className="mono" style={{ fontSize: '15px', fontWeight: 700 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div className="mono" style={{ fontSize: '15px', fontWeight: 700, overflowWrap: 'anywhere' }}>
+                    {feat.name}
+                  </div>
+                  <div style={{ fontSize: '11.5px', color: 'var(--muted)', marginTop: '2px' }}>
+                    {feat.category} · {feat.type}
+                  </div>
+                </div>
+
+                {feat.inFallback ? (
+                  <span className="tag teal">
+                    <CheckCircle2 size={11} aria-hidden="true" /> 23f Fallback + 55f Combined
+                  </span>
+                ) : (
+                  <span className="tag cyan">
+                    <Globe size={11} aria-hidden="true" /> 55f Combined Only
+                  </span>
+                )}
+              </div>
+
+              <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+                {feat.description}
+              </p>
+            </article>
+          ))}
+        </section>
+      ) : (
+        <section className="grid-2">
+          {filteredUci.map((feat) => (
+            <article key={feat.name} className="saas-card glass-hover feature-doc-card">
+              <div className="feature-doc-header">
+                <div style={{ minWidth: 0 }}>
+                  <div className="mono" style={{ fontSize: '15px', fontWeight: 700, overflowWrap: 'anywhere' }}>
                     {feat.name}
                   </div>
                   <div style={{ fontSize: '11.5px', color: 'var(--muted)', marginTop: '2px' }}>
@@ -218,9 +365,9 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
                   </div>
                 </div>
 
-                {feat.isUrlActive ? (
+                {feat.urlExtractable ? (
                   <span className="tag teal">
-                    <CheckCircle2 size={11} aria-hidden="true" /> URL-Extractable
+                    <CheckCircle2 size={11} aria-hidden="true" /> url11 Active
                   </span>
                 ) : (
                   <span className="tag cyan">
@@ -235,21 +382,15 @@ export default function FeaturesPage({ health, healthError, onRetryHealth }) {
 
               <div className="encoding-list">
                 <div className="encoding-row">
-                  <span className="encoding-code" style={{ color: 'var(--danger)' }}>
-                    -1
-                  </span>
+                  <span className="encoding-code" style={{ color: 'var(--danger)' }}>-1</span>
                   <span>{feat.meaningNeg1}</span>
                 </div>
                 <div className="encoding-row">
-                  <span className="encoding-code" style={{ color: 'var(--warn)' }}>
-                    0
-                  </span>
+                  <span className="encoding-code" style={{ color: 'var(--warn)' }}>0</span>
                   <span>{feat.meaningZero}</span>
                 </div>
                 <div className="encoding-row">
-                  <span className="encoding-code" style={{ color: 'var(--teal)' }}>
-                    1
-                  </span>
+                  <span className="encoding-code" style={{ color: 'var(--teal)' }}>1</span>
                   <span>{feat.meaningPos1}</span>
                 </div>
               </div>

@@ -1,0 +1,716 @@
+{
+  "n_samples": 9455,
+  "n_features": 55,
+  "total_mean_abs_shap": 10.982592,
+  "top_20_features": [
+    {
+      "feature": "total_links",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.797898,
+      "share_of_total": 0.072651,
+      "mean_signed_shap": -0.069654,
+      "feature_shap_correlation": -0.3422
+    },
+    {
+      "feature": "visible_text_length",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.71743,
+      "share_of_total": 0.065324,
+      "mean_signed_shap": -0.005339,
+      "feature_shap_correlation": -0.3439
+    },
+    {
+      "feature": "special_char_count_url",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.608087,
+      "share_of_total": 0.055368,
+      "mean_signed_shap": -0.039465,
+      "feature_shap_correlation": -0.8033
+    },
+    {
+      "feature": "domain_token_in_title",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.552511,
+      "share_of_total": 0.050308,
+      "mean_signed_shap": 0.008534,
+      "feature_shap_correlation": -0.9662
+    },
+    {
+      "feature": "external_link_ratio",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.529933,
+      "share_of_total": 0.048252,
+      "mean_signed_shap": 0.012388,
+      "feature_shap_correlation": 0.8753
+    },
+    {
+      "feature": "dot_count_url",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.455637,
+      "share_of_total": 0.041487,
+      "mean_signed_shap": 0.006019,
+      "feature_shap_correlation": -0.5471
+    },
+    {
+      "feature": "empty_link_ratio",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.42864,
+      "share_of_total": 0.039029,
+      "mean_signed_shap": 0.036077,
+      "feature_shap_correlation": 0.9337
+    },
+    {
+      "feature": "password_fields",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.38083,
+      "share_of_total": 0.034676,
+      "mean_signed_shap": -0.033885,
+      "feature_shap_correlation": 0.7554
+    },
+    {
+      "feature": "inline_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.354723,
+      "share_of_total": 0.032299,
+      "mean_signed_shap": 0.010783,
+      "feature_shap_correlation": -0.544
+    },
+    {
+      "feature": "is_https",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.323441,
+      "share_of_total": 0.02945,
+      "mean_signed_shap": -0.014418,
+      "feature_shap_correlation": -0.9329
+    },
+    {
+      "feature": "hidden_elements",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.297365,
+      "share_of_total": 0.027076,
+      "mean_signed_shap": 0.001705,
+      "feature_shap_correlation": 0.2714
+    },
+    {
+      "feature": "hyphen_count_host",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.295558,
+      "share_of_total": 0.026912,
+      "mean_signed_shap": 0.008029,
+      "feature_shap_correlation": 0.8673
+    },
+    {
+      "feature": "external_iframes",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.29177,
+      "share_of_total": 0.026567,
+      "mean_signed_shap": -0.022917,
+      "feature_shap_correlation": -0.4054
+    },
+    {
+      "feature": "hostname_length",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.275742,
+      "share_of_total": 0.025107,
+      "mean_signed_shap": 0.013372,
+      "feature_shap_correlation": 0.3311
+    },
+    {
+      "feature": "tld_length",
+      "category": "Domain",
+      "category_label": "Domain features",
+      "mean_abs_shap": 0.273515,
+      "share_of_total": 0.024904,
+      "mean_signed_shap": -0.000213,
+      "feature_shap_correlation": -0.1313
+    },
+    {
+      "feature": "domain_shannon_entropy",
+      "category": "Domain",
+      "category_label": "Domain features",
+      "mean_abs_shap": 0.271451,
+      "share_of_total": 0.024716,
+      "mean_signed_shap": 0.001236,
+      "feature_shap_correlation": 0.8267
+    },
+    {
+      "feature": "unrelated_domain_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.262255,
+      "share_of_total": 0.023879,
+      "mean_signed_shap": 0.031036,
+      "feature_shap_correlation": -0.2024
+    },
+    {
+      "feature": "slash_count_path",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.254512,
+      "share_of_total": 0.023174,
+      "mean_signed_shap": -0.016012,
+      "feature_shap_correlation": 0.9027
+    },
+    {
+      "feature": "external_links",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.251698,
+      "share_of_total": 0.022918,
+      "mean_signed_shap": 0.019036,
+      "feature_shap_correlation": -0.1055
+    },
+    {
+      "feature": "button_count",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.229714,
+      "share_of_total": 0.020916,
+      "mean_signed_shap": 0.02474,
+      "feature_shap_correlation": 0.2161
+    }
+  ],
+  "all_features_ranked": [
+    {
+      "feature": "total_links",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.797898,
+      "share_of_total": 0.072651,
+      "mean_signed_shap": -0.069654,
+      "feature_shap_correlation": -0.3422
+    },
+    {
+      "feature": "visible_text_length",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.71743,
+      "share_of_total": 0.065324,
+      "mean_signed_shap": -0.005339,
+      "feature_shap_correlation": -0.3439
+    },
+    {
+      "feature": "special_char_count_url",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.608087,
+      "share_of_total": 0.055368,
+      "mean_signed_shap": -0.039465,
+      "feature_shap_correlation": -0.8033
+    },
+    {
+      "feature": "domain_token_in_title",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.552511,
+      "share_of_total": 0.050308,
+      "mean_signed_shap": 0.008534,
+      "feature_shap_correlation": -0.9662
+    },
+    {
+      "feature": "external_link_ratio",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.529933,
+      "share_of_total": 0.048252,
+      "mean_signed_shap": 0.012388,
+      "feature_shap_correlation": 0.8753
+    },
+    {
+      "feature": "dot_count_url",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.455637,
+      "share_of_total": 0.041487,
+      "mean_signed_shap": 0.006019,
+      "feature_shap_correlation": -0.5471
+    },
+    {
+      "feature": "empty_link_ratio",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.42864,
+      "share_of_total": 0.039029,
+      "mean_signed_shap": 0.036077,
+      "feature_shap_correlation": 0.9337
+    },
+    {
+      "feature": "password_fields",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.38083,
+      "share_of_total": 0.034676,
+      "mean_signed_shap": -0.033885,
+      "feature_shap_correlation": 0.7554
+    },
+    {
+      "feature": "inline_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.354723,
+      "share_of_total": 0.032299,
+      "mean_signed_shap": 0.010783,
+      "feature_shap_correlation": -0.544
+    },
+    {
+      "feature": "is_https",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.323441,
+      "share_of_total": 0.02945,
+      "mean_signed_shap": -0.014418,
+      "feature_shap_correlation": -0.9329
+    },
+    {
+      "feature": "hidden_elements",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.297365,
+      "share_of_total": 0.027076,
+      "mean_signed_shap": 0.001705,
+      "feature_shap_correlation": 0.2714
+    },
+    {
+      "feature": "hyphen_count_host",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.295558,
+      "share_of_total": 0.026912,
+      "mean_signed_shap": 0.008029,
+      "feature_shap_correlation": 0.8673
+    },
+    {
+      "feature": "external_iframes",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.29177,
+      "share_of_total": 0.026567,
+      "mean_signed_shap": -0.022917,
+      "feature_shap_correlation": -0.4054
+    },
+    {
+      "feature": "hostname_length",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.275742,
+      "share_of_total": 0.025107,
+      "mean_signed_shap": 0.013372,
+      "feature_shap_correlation": 0.3311
+    },
+    {
+      "feature": "tld_length",
+      "category": "Domain",
+      "category_label": "Domain features",
+      "mean_abs_shap": 0.273515,
+      "share_of_total": 0.024904,
+      "mean_signed_shap": -0.000213,
+      "feature_shap_correlation": -0.1313
+    },
+    {
+      "feature": "domain_shannon_entropy",
+      "category": "Domain",
+      "category_label": "Domain features",
+      "mean_abs_shap": 0.271451,
+      "share_of_total": 0.024716,
+      "mean_signed_shap": 0.001236,
+      "feature_shap_correlation": 0.8267
+    },
+    {
+      "feature": "unrelated_domain_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.262255,
+      "share_of_total": 0.023879,
+      "mean_signed_shap": 0.031036,
+      "feature_shap_correlation": -0.2024
+    },
+    {
+      "feature": "slash_count_path",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.254512,
+      "share_of_total": 0.023174,
+      "mean_signed_shap": -0.016012,
+      "feature_shap_correlation": 0.9027
+    },
+    {
+      "feature": "external_links",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.251698,
+      "share_of_total": 0.022918,
+      "mean_signed_shap": 0.019036,
+      "feature_shap_correlation": -0.1055
+    },
+    {
+      "feature": "button_count",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.229714,
+      "share_of_total": 0.020916,
+      "mean_signed_shap": 0.02474,
+      "feature_shap_correlation": 0.2161
+    },
+    {
+      "feature": "title_length",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.224747,
+      "share_of_total": 0.020464,
+      "mean_signed_shap": -0.002006,
+      "feature_shap_correlation": -0.4272
+    },
+    {
+      "feature": "suspicious_keywords_body",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.216556,
+      "share_of_total": 0.019718,
+      "mean_signed_shap": 0.02099,
+      "feature_shap_correlation": -0.3192
+    },
+    {
+      "feature": "path_length",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.202023,
+      "share_of_total": 0.018395,
+      "mean_signed_shap": 0.007678,
+      "feature_shap_correlation": -0.0064
+    },
+    {
+      "feature": "image_count",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.200718,
+      "share_of_total": 0.018276,
+      "mean_signed_shap": 0.010553,
+      "feature_shap_correlation": 0.3088
+    },
+    {
+      "feature": "external_resources",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.191456,
+      "share_of_total": 0.017433,
+      "mean_signed_shap": -0.046244,
+      "feature_shap_correlation": 0.606
+    },
+    {
+      "feature": "external_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.189822,
+      "share_of_total": 0.017284,
+      "mean_signed_shap": 0.001428,
+      "feature_shap_correlation": -0.0473
+    },
+    {
+      "feature": "digit_ratio_url",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.178559,
+      "share_of_total": 0.016258,
+      "mean_signed_shap": 0.009722,
+      "feature_shap_correlation": 0.8885
+    },
+    {
+      "feature": "has_meta_description",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.169548,
+      "share_of_total": 0.015438,
+      "mean_signed_shap": -0.027866,
+      "feature_shap_correlation": -0.9321
+    },
+    {
+      "feature": "url_length",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.159575,
+      "share_of_total": 0.01453,
+      "mean_signed_shap": 0.022225,
+      "feature_shap_correlation": 0.5832
+    },
+    {
+      "feature": "domain_digit_ratio",
+      "category": "Domain",
+      "category_label": "Domain features",
+      "mean_abs_shap": 0.155466,
+      "share_of_total": 0.014156,
+      "mean_signed_shap": 0.010793,
+      "feature_shap_correlation": 0.8881
+    },
+    {
+      "feature": "url_shannon_entropy",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.149109,
+      "share_of_total": 0.013577,
+      "mean_signed_shap": 0.019185,
+      "feature_shap_correlation": 0.5294
+    },
+    {
+      "feature": "total_scripts",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.148921,
+      "share_of_total": 0.01356,
+      "mean_signed_shap": 0.00097,
+      "feature_shap_correlation": -0.4911
+    },
+    {
+      "feature": "subdomain_count",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.135985,
+      "share_of_total": 0.012382,
+      "mean_signed_shap": -0.010027,
+      "feature_shap_correlation": 0.5714
+    },
+    {
+      "feature": "hidden_fields",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.122361,
+      "share_of_total": 0.011141,
+      "mean_signed_shap": 0.001116,
+      "feature_shap_correlation": -0.1972
+    },
+    {
+      "feature": "empty_links",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.112888,
+      "share_of_total": 0.010279,
+      "mean_signed_shap": -0.003725,
+      "feature_shap_correlation": 0.369
+    },
+    {
+      "feature": "total_forms",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.094739,
+      "share_of_total": 0.008626,
+      "mean_signed_shap": 0.009228,
+      "feature_shap_correlation": -0.0868
+    },
+    {
+      "feature": "query_length",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.088711,
+      "share_of_total": 0.008077,
+      "mean_signed_shap": -0.007859,
+      "feature_shap_correlation": 0.4708
+    },
+    {
+      "feature": "empty_form_actions",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.073172,
+      "share_of_total": 0.006663,
+      "mean_signed_shap": -0.002118,
+      "feature_shap_correlation": 0.3687
+    },
+    {
+      "feature": "total_iframes",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.060331,
+      "share_of_total": 0.005493,
+      "mean_signed_shap": 0.001753,
+      "feature_shap_correlation": 0.4007
+    },
+    {
+      "feature": "email_fields",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.046275,
+      "share_of_total": 0.004213,
+      "mean_signed_shap": 0.007021,
+      "feature_shap_correlation": 0.3639
+    },
+    {
+      "feature": "query_param_count",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.041214,
+      "share_of_total": 0.003753,
+      "mean_signed_shap": -0.007074,
+      "feature_shap_correlation": 0.5845
+    },
+    {
+      "feature": "suspicious_iframes",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.038971,
+      "share_of_total": 0.003548,
+      "mean_signed_shap": 0.01928,
+      "feature_shap_correlation": 0.4724
+    },
+    {
+      "feature": "suspicious_form_actions",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.036341,
+      "share_of_total": 0.003309,
+      "mean_signed_shap": -0.000234,
+      "feature_shap_correlation": 0.5822
+    },
+    {
+      "feature": "has_at_symbol",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.028929,
+      "share_of_total": 0.002634,
+      "mean_signed_shap": -0.003501,
+      "feature_shap_correlation": 0.9903
+    },
+    {
+      "feature": "suspicious_keywords_title",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.022745,
+      "share_of_total": 0.002071,
+      "mean_signed_shap": -8.6e-05,
+      "feature_shap_correlation": -0.5934
+    },
+    {
+      "feature": "external_form_actions",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.019232,
+      "share_of_total": 0.001751,
+      "mean_signed_shap": 0.000878,
+      "feature_shap_correlation": 0.5154
+    },
+    {
+      "feature": "meta_refresh_redirect",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.01278,
+      "share_of_total": 0.001164,
+      "mean_signed_shap": 0.000437,
+      "feature_shap_correlation": 0.8889
+    },
+    {
+      "feature": "has_page_title",
+      "category": "Content",
+      "category_label": "Website content features",
+      "mean_abs_shap": 0.007458,
+      "share_of_total": 0.000679,
+      "mean_signed_shap": -0.002205,
+      "feature_shap_correlation": 0.8535
+    },
+    {
+      "feature": "is_shortener",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.001102,
+      "share_of_total": 0.0001,
+      "mean_signed_shap": -0.001102,
+      "feature_shap_correlation": null
+    },
+    {
+      "feature": "has_ip_address",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.000124,
+      "share_of_total": 1.1e-05,
+      "mean_signed_shap": -6e-06,
+      "feature_shap_correlation": 0.8913
+    },
+    {
+      "feature": "double_slash_redirect",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 2.6e-05,
+      "share_of_total": 2e-06,
+      "mean_signed_shap": -1.2e-05,
+      "feature_shap_correlation": 0.6454
+    },
+    {
+      "feature": "non_standard_port",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.0,
+      "share_of_total": 0.0,
+      "mean_signed_shap": 0.0,
+      "feature_shap_correlation": null
+    },
+    {
+      "feature": "https_token_in_host",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.0,
+      "share_of_total": 0.0,
+      "mean_signed_shap": 0.0,
+      "feature_shap_correlation": null
+    },
+    {
+      "feature": "has_userinfo_anomaly",
+      "category": "URL",
+      "category_label": "URL features",
+      "mean_abs_shap": 0.0,
+      "share_of_total": 0.0,
+      "mean_signed_shap": 0.0,
+      "feature_shap_correlation": null
+    },
+    {
+      "feature": "html_available",
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "mean_abs_shap": 0.0,
+      "share_of_total": 0.0,
+      "mean_signed_shap": 0.0,
+      "feature_shap_correlation": null
+    }
+  ],
+  "group_contributions": [
+    {
+      "category": "HTML",
+      "category_label": "HTML structure features",
+      "feature_count": 23,
+      "mean_abs_shap_sum": 4.742398,
+      "share_of_total": 0.43181
+    },
+    {
+      "category": "URL",
+      "category_label": "URL features",
+      "feature_count": 20,
+      "mean_abs_shap_sum": 3.198334,
+      "share_of_total": 0.291219
+    },
+    {
+      "category": "Content",
+      "category_label": "Website content features",
+      "feature_count": 9,
+      "mean_abs_shap_sum": 2.341428,
+      "share_of_total": 0.213194
+    },
+    {
+      "category": "Domain",
+      "category_label": "Domain features",
+      "feature_count": 3,
+      "mean_abs_shap_sum": 0.700432,
+      "share_of_total": 0.063777
+    }
+  ],
+  "expected_value_phish": -3.660188,
+  "max_prob_reconstruction_error": 0.0
+}

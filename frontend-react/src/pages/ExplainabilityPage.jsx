@@ -10,8 +10,13 @@ import {
 } from 'lucide-react';
 import { LoadingCard, ErrorCard } from '../components/ApiStatusBanner';
 import ShapChart from '../components/ShapChart';
+import { COMBINED_FEATURE_CATEGORY_MAP } from '../data/combinedFeatures';
 import { usePrediction } from '../context/PredictionContext';
 import '../styles/phase3.css';
+
+function getFeatureCategoryLabel(featureName) {
+  return COMBINED_FEATURE_CATEGORY_MAP[featureName] || 'UCI URL-11';
+}
 
 export default function ExplainabilityPage({
   health,
@@ -96,13 +101,23 @@ export default function ExplainabilityPage({
               </div>
               <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
                 Verdict:{' '}
-                <strong style={{ color: latestResult.label === 0 ? 'var(--danger)' : 'var(--teal)' }}>
-                  {latestResult.label === 0 ? 'PHISHING' : 'LEGITIMATE'}
+                <strong
+                  style={{
+                    color:
+                      (latestResult.predicted_class ?? latestResult.label) === 0
+                        ? 'var(--danger)'
+                        : 'var(--teal)',
+                  }}
+                >
+                  {(latestResult.predicted_class ?? latestResult.label) === 0
+                    ? 'PHISHING'
+                    : 'LEGITIMATE'}
                 </strong>{' '}
                 · Phishing Probability:{' '}
                 <span className="mono">
-                  {(latestResult.phishing_probability * 100).toFixed(2)}%
-                </span>
+                  {Number(latestResult.phishing_probability).toFixed(2)}%
+                </span>{' '}
+                · Mode: <span className="mono">{latestResult.analysis_mode || latestResult.pipeline_mode}</span>
               </div>
             </div>
 
@@ -111,7 +126,7 @@ export default function ExplainabilityPage({
                 <span className="highlight-stat-lbl">SHAP Base Value</span>
                 <span className="highlight-stat-val">
                   {typeof latestResult.base_value === 'number'
-                    ? `${(latestResult.base_value * 100).toFixed(2)}%`
+                    ? `${Number(latestResult.base_value).toFixed(2)}%`
                     : 'Unavailable'}
                 </span>
               </div>
@@ -145,8 +160,10 @@ export default function ExplainabilityPage({
                     className={`metric-tile ${isPhish ? '' : 'accent-top-teal'}`}
                     style={isPhish ? { borderTop: '2px solid var(--danger)' } : undefined}
                   >
-                    <div className="metric-label">Impact Rank #{idx + 1}</div>
-                    <div style={{ fontSize: '15px', fontWeight: 700, marginBottom: '4px' }}>
+                    <div className="metric-label">
+                      Rank #{idx + 1} · {getFeatureCategoryLabel(item.feature)}
+                    </div>
+                    <div style={{ fontSize: '15px', fontWeight: 700, marginBottom: '4px', overflowWrap: 'anywhere' }}>
                       {item.feature.replace(/_/g, ' ')}
                     </div>
                     <div
@@ -161,9 +178,14 @@ export default function ExplainabilityPage({
                       {item.shap.toFixed(4)}
                     </div>
                     <div className="metric-sub">
-                      Value: <span className="mono">{item.value}</span> ·{' '}
+                      Value: <span className="mono">{item.value ?? 'imputed'}</span> ·{' '}
                       {isPhish ? 'Toward Phishing' : 'Toward Legitimate'}
                     </div>
+                    {item.explanation && (
+                      <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', marginTop: '6px' }}>
+                        {item.explanation}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -176,6 +198,7 @@ export default function ExplainabilityPage({
               shapValues={shapValues}
               baseValue={latestResult.base_value}
               shapModel={latestResult.shap_model || health?.shap_model}
+              shapStatus={latestResult.shap_explanation_status}
             />
           </section>
 
@@ -194,15 +217,18 @@ export default function ExplainabilityPage({
                 <div className="shap-split-list">
                   {phishingPushers.map((item) => (
                     <div key={item.feature} className="shap-contrib-row phish">
-                      <div>
-                        <div style={{ fontSize: '13px', fontWeight: 600 }}>
-                          {item.feature.replace(/_/g, ' ')}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, overflowWrap: 'anywhere' }}>
+                          {item.feature.replace(/_/g, ' ')}{' '}
+                          <span className="tag" style={{ fontSize: '10px', marginLeft: '4px' }}>
+                            {getFeatureCategoryLabel(item.feature)}
+                          </span>
                         </div>
                         <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                          Extracted value: <span className="mono">{item.value}</span>
+                          Extracted value: <span className="mono">{item.value ?? 'imputed'}</span>
                         </div>
                       </div>
-                      <span className="mono" style={{ color: 'var(--danger)', fontWeight: 700 }}>
+                      <span className="mono" style={{ color: 'var(--danger)', fontWeight: 700, flexShrink: 0 }}>
                         +{item.shap.toFixed(4)}
                       </span>
                     </div>
@@ -224,15 +250,18 @@ export default function ExplainabilityPage({
                 <div className="shap-split-list">
                   {legitPushers.map((item) => (
                     <div key={item.feature} className="shap-contrib-row legit">
-                      <div>
-                        <div style={{ fontSize: '13px', fontWeight: 600 }}>
-                          {item.feature.replace(/_/g, ' ')}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, overflowWrap: 'anywhere' }}>
+                          {item.feature.replace(/_/g, ' ')}{' '}
+                          <span className="tag" style={{ fontSize: '10px', marginLeft: '4px' }}>
+                            {getFeatureCategoryLabel(item.feature)}
+                          </span>
                         </div>
                         <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                          Extracted value: <span className="mono">{item.value}</span>
+                          Extracted value: <span className="mono">{item.value ?? 'imputed'}</span>
                         </div>
                       </div>
-                      <span className="mono" style={{ color: 'var(--teal)', fontWeight: 700 }}>
+                      <span className="mono" style={{ color: 'var(--teal)', fontWeight: 700, flexShrink: 0 }}>
                         {item.shap.toFixed(4)}
                       </span>
                     </div>
@@ -244,32 +273,35 @@ export default function ExplainabilityPage({
         </>
       )}
 
-      {/* Educational Explanation of SHAP */}
+      {/* Educational Explanation of SHAP vs HTML Evidence */}
       <section className="saas-card">
         <div className="card-heading">
           <Info size={15} aria-hidden="true" />
-          <span>How to Interpret SHAP Values</span>
+          <span>How to Interpret SHAP Values vs. HTML Evidence</span>
         </div>
         <div className="grid-2">
           <div>
             <h3 style={{ fontSize: '15px', fontWeight: 700, marginBottom: '8px' }}>
-              Base Value &amp; Directional Attribution
+              SHAP Attribution (Model-Specific)
             </h3>
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-              Every explanation begins at the model&apos;s <strong>SHAP base value</strong> (the
-              expected baseline phishing rate across training samples). A{' '}
-              <strong>positive SHAP value (+)</strong> increases predicted phishing risk, whereas a{' '}
-              <strong>negative SHAP value (−)</strong> decreases predicted phishing risk.
+              Explains which features in the active routed model (<strong>55-feature Combined LightGBM</strong>{' '}
+              or <strong>23-feature URL-Only Fallback LightGBM</strong>) pushed the predicted phishing
+              probability up (<span className="mono">+</span>) or down (<span className="mono">−</span>)
+              relative to its training baseline.
             </p>
           </div>
           <div>
             <h3 style={{ fontSize: '15px', fontWeight: 700, marginBottom: '8px' }}>
-              Exact Additivity Guarantee
+              Distinct from Raw HTML Evidence
             </h3>
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-              Using <code className="mono">shap.TreeExplainer</code> on Random Forest, summing{' '}
-              <code className="mono">base_value + sum(SHAP)</code> reconstructs the exact predicted
-              phishing probability returned by the model.
+              Page titles, redirect chains, and security indicator cards on the{' '}
+              <Link to="/analyzer" style={{ color: 'var(--cyan)', textDecoration: 'underline' }}>
+                Analyzer page
+              </Link>{' '}
+              report observable webpage facts from static HTML, whereas SHAP strictly quantifies ML feature
+              weight contributions.
             </p>
           </div>
         </div>

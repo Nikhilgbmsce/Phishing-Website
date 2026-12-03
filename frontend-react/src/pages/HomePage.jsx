@@ -20,60 +20,60 @@ import '../styles/phase2.css';
 const HOW_IT_WORKS_STEPS = [
   {
     num: '01',
-    title: 'Enter Website URL',
+    title: 'Submit & Validate URL',
     description:
-      'Submit any HTTP or HTTPS URL through the analyzer or select a preset test case. Syntax and scheme are validated before inference.',
+      'Enter any HTTP/HTTPS URL in the Analyzer. Syntax, scheme, DNS resolution, and SSRF rules (private/localhost/metadata IP checks) run before any network fetch.',
   },
   {
     num: '02',
-    title: 'Machine Learning Analysis',
+    title: 'Two-Model Routed Analysis',
     description:
-      'The Python Flask API extracts 11 deterministic URL features and runs predict_proba() across all 8 genuinely trained classifiers.',
+      'Static BeautifulSoup HTML inspection extracts 32 DOM & content features when available and routes cleanly between the 55-feature Combined LightGBM, 23-feature URL-Only Fallback, or Incomplete DOM protection.',
   },
   {
     num: '03',
-    title: 'Get Prediction and Explanation',
+    title: 'Predictions, Evidence & SHAP',
     description:
-      'Inspect exact phishing/legitimate probabilities, all 8 model votes, and SHAP TreeExplainer feature attributions.',
+      'Inspect calibrated percentage probabilities (summing to 100%), active model selection & threshold, static HTML security evidence, and TreeExplainer SHAP attributions.',
   },
 ];
 
 const KEY_FEATURES = [
   {
     icon: Cpu,
-    title: 'Multiple ML Models',
+    title: 'Dual Production LightGBM Router',
     description:
-      'Compares Naive Bayes, Logistic Regression, Decision Tree, Random Forest, XGBoost, LightGBM, MLP, and a Stacking Ensemble.',
+      'Pairs the 55-feature Combined LightGBM (95.46% test accuracy, threshold 0.50) with the 23-feature URL-Only Fallback LightGBM (88.31% test accuracy, threshold 0.65), plus legacy url11 rollback.',
   },
   {
     icon: Zap,
-    title: 'Real-time URL Analysis',
+    title: 'Three-Regime Live Routing',
     description:
-      'Extracts lexical and structural URL signals on the backend in milliseconds without fragile external webpage scraping.',
+      'Handles rich HTML pages (Case A), blocked/timed-out/SSRF-protected targets (Case B), and near-empty SPA shells marked explicitly uncertain (Case C).',
   },
   {
     icon: Brain,
     title: 'SHAP Explainable AI',
     description:
-      'Computes exact TreeExplainer Shapley values per prediction so analysts see which URL signals drive risk up or down.',
+      'Computes TreeExplainer Shapley values for the selected 55f or 23f LightGBM model so analysts see which URL, domain, HTML structure, and content features drive risk.',
   },
   {
     icon: BarChart3,
-    title: 'Model Performance Comparison',
+    title: 'Separated Benchmark Dashboard',
     description:
-      'Displays genuine 5-fold cross-validation and held-out test metrics including accuracy, ROC-AUC, Brier score, and F1.',
+      'Evaluates Combined 55f and Fallback 23f on 62,976 domain-grouped samples (9,445 held-out test) separately from the preserved 8-model UCI url11 benchmark.',
   },
   {
     icon: Layers,
-    title: 'Lightweight ML Pipeline',
+    title: 'SSRF-Safe Static HTML Inspection',
     description:
-      'Uses stratified splits, CV-only model selection, and compact scikit-learn and boosting models with fast inference latency.',
+      'Fetches pages using strict private-IP/DNS-rebinding guards, manual redirect validation, timeouts, 2 MB limits, MIME filtering, and BeautifulSoup parsing with zero JS execution.',
   },
   {
     icon: SlidersHorizontal,
-    title: 'Feature-based Detection',
+    title: '55f / 23f Feature Explorer',
     description:
-      'Strictly aligns training and live inference on the 11 URL-extractable UCI features (-1 phishing, 0 suspicious, 1 legitimate).',
+      'Documents all 23 URL/domain lexical features, 23 HTML structure/redirect signals, and 9 page content features alongside the preserved legacy 30-feature UCI catalog.',
   },
 ];
 
@@ -86,12 +86,16 @@ export default function HomePage({
   modelsError,
   onRetry,
 }) {
+  const isCombinedRouter = (health?.pipeline_mode || modelsData?.pipeline_mode) === 'combined_router';
   const datasetSamples = modelsData?.dataset_samples
     ? modelsData.dataset_samples.toLocaleString()
+    : isCombinedRouter
+    ? '62,976'
     : '11,055';
-  const modelCount = health?.models_loaded ?? modelsData?.models?.length ?? 8;
-  const featureCount = health?.feature_count ?? modelsData?.feature_count ?? 11;
-  const shapModel = health?.shap_model || 'Random Forest';
+  const legacyModelCount = health?.models_loaded ?? modelsData?.models?.length ?? 8;
+  const featureCount = health?.feature_count ?? modelsData?.feature_count ?? (isCombinedRouter ? 55 : 11);
+  const fallbackFeatureCount = health?.fallback_feature_count ?? modelsData?.fallback_feature_count ?? 23;
+  const shapModel = health?.shap_model || (isCombinedRouter ? 'PhishGuard Combined LightGBM' : 'Random Forest');
 
   return (
     <div className="fade-up">
@@ -121,8 +125,10 @@ export default function HomePage({
             </Link>
           </div>
           <div className="hero-trust-strip">
-            <span className="tag teal">{modelCount} Trained Models</span>
-            <span className="tag cyan">{featureCount} Live URL Features</span>
+            <span className="tag teal">
+              {isCombinedRouter ? 'Combined (55f) + Fallback (23f)' : '8 Legacy URL11 Models'}
+            </span>
+            <span className="tag cyan">SSRF-Safe HTML Inspection</span>
             <span className="tag">SHAP TreeExplainer</span>
           </div>
         </div>
@@ -149,7 +155,9 @@ export default function HomePage({
           ) : (
             <div className="grid-4">
               <div className="metric-tile accent-top-teal">
-                <div className="metric-label">UCI Dataset Samples</div>
+                <div className="metric-label">
+                  {isCombinedRouter ? 'Combined Clean Samples' : 'UCI Dataset Samples'}
+                </div>
                 <div className="metric-value" style={{ color: 'var(--teal)' }}>
                   {datasetSamples}
                 </div>
@@ -160,18 +168,20 @@ export default function HomePage({
               </div>
 
               <div className="metric-tile accent-top-cyan">
-                <div className="metric-label">ML Models</div>
-                <div className="metric-value" style={{ color: 'var(--cyan)' }}>
-                  {modelCount}
+                <div className="metric-label">Active Production Router</div>
+                <div className="metric-value" style={{ color: 'var(--cyan)', fontSize: '20px' }}>
+                  {isCombinedRouter ? '2 LightGBM' : `${health?.models_loaded ?? 8} UCI`}
                 </div>
-                <div className="metric-sub">Best CV: {health?.best_model || 'Random Forest'}</div>
+                <div className="metric-sub">Primary: {health?.best_model || 'Combined LightGBM'}</div>
               </div>
 
               <div className="metric-tile accent-top-blue">
-                <div className="metric-label">Live URL Features</div>
-                <div className="metric-value">{featureCount}</div>
+                <div className="metric-label">Routed Features</div>
+                <div className="metric-value">
+                  {isCombinedRouter ? `${featureCount} / ${fallbackFeatureCount}` : featureCount}
+                </div>
                 <div className="metric-sub">
-                  Mode: <span className="mono">{health?.pipeline_mode || 'url11'}</span>
+                  Mode: <span className="mono">{health?.pipeline_mode || 'combined_router'}</span>
                 </div>
               </div>
 
@@ -255,7 +265,7 @@ export default function HomePage({
               </Link>
               <Link to="/features" className="btn-secondary">
                 <SlidersHorizontal size={16} aria-hidden="true" />
-                <span>Browse 30 UCI Features</span>
+                <span>{isCombinedRouter ? 'Browse 55 Production Features' : 'Browse 30 UCI Features'}</span>
               </Link>
             </div>
           </div>
@@ -292,8 +302,11 @@ export default function HomePage({
             Ready to Inspect a Suspicious Link?
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-            Run real-time inference across all {modelCount} trained classifiers and inspect live
-            SHAP attributions.
+            Run real-time inference across{' '}
+            {isCombinedRouter
+              ? 'the 55-feature Combined and 23-feature URL Fallback LightGBM models'
+              : `all ${legacyModelCount} trained classifiers`}{' '}
+            and inspect live SHAP attributions.
           </p>
         </div>
         <div className="hero-cta-row">

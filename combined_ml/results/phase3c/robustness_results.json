@@ -1,0 +1,261 @@
+{
+  "scenarios": [
+    {
+      "scenario": "clean_baseline_val",
+      "category": "baseline",
+      "description": "Unmodified Phase 3B validation split",
+      "mean_phishing_prob": 0.239999,
+      "mean_abs_prob_shift_vs_clean": 0.0,
+      "prediction_flip_rate_vs_clean": 0.0,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.954627,
+        "precision": 0.898953,
+        "recall": 0.905133,
+        "phishing_recall": 0.905133,
+        "f1_score": 0.902032,
+        "roc_auc": 0.984062,
+        "pr_auc": 0.964693,
+        "fpr": 0.030524,
+        "fnr": 0.094867,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 7051,
+          "fp_legit_flagged_phish": 222,
+          "fn_phish_missed": 207,
+          "tp_phish_caught": 1975
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": 0.0,
+      "delta_phishing_recall_vs_clean": 0.0,
+      "delta_fpr_vs_clean": 0.0
+    },
+    {
+      "scenario": "realistic_missing_html_100pct",
+      "category": "realistic_missing_data",
+      "description": "HTML fetch failed across all pages (html_available=0, 31 HTML/Content features NaN -> imputed)",
+      "mean_phishing_prob": 0.058147,
+      "mean_abs_prob_shift_vs_clean": 0.188451,
+      "prediction_flip_rate_vs_clean": 0.193654,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.805605,
+        "precision": 0.952632,
+        "recall": 0.165903,
+        "phishing_recall": 0.165903,
+        "f1_score": 0.282592,
+        "roc_auc": 0.88879,
+        "pr_auc": 0.748601,
+        "fpr": 0.002475,
+        "fnr": 0.834097,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 7255,
+          "fp_legit_flagged_phish": 18,
+          "fn_phish_missed": 1820,
+          "tp_phish_caught": 362
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.216092,
+      "delta_phishing_recall_vs_clean": -0.73923,
+      "delta_fpr_vs_clean": -0.028049
+    },
+    {
+      "scenario": "realistic_missing_html_25pct",
+      "category": "realistic_missing_data",
+      "description": "25% of live scans fail HTML retrieval (html_available=0, HTML/Content features NaN)",
+      "mean_phishing_prob": 0.192942,
+      "mean_abs_prob_shift_vs_clean": 0.048712,
+      "prediction_flip_rate_vs_clean": 0.050767,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.916341,
+        "precision": 0.905067,
+        "recall": 0.712191,
+        "phishing_recall": 0.712191,
+        "f1_score": 0.797127,
+        "roc_auc": 0.949031,
+        "pr_auc": 0.895944,
+        "fpr": 0.022412,
+        "fnr": 0.287809,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 7110,
+          "fp_legit_flagged_phish": 163,
+          "fn_phish_missed": 628,
+          "tp_phish_caught": 1554
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.068749,
+      "delta_phishing_recall_vs_clean": -0.192942,
+      "delta_fpr_vs_clean": -0.008112
+    },
+    {
+      "scenario": "realistic_empty_html_dom_zeros",
+      "category": "realistic_missing_data",
+      "description": "Page fetched cleanly (html_available=1) but minimal/empty 0-element DOM",
+      "mean_phishing_prob": 0.773422,
+      "mean_abs_prob_shift_vs_clean": 0.541823,
+      "prediction_flip_rate_vs_clean": 0.598308,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.396721,
+        "precision": 0.275612,
+        "recall": 0.991292,
+        "phishing_recall": 0.991292,
+        "f1_score": 0.431306,
+        "roc_auc": 0.873371,
+        "pr_auc": 0.716373,
+        "fpr": 0.781658,
+        "fnr": 0.008708,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 1588,
+          "fp_legit_flagged_phish": 5685,
+          "fn_phish_missed": 19,
+          "tp_phish_caught": 2163
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.24832,
+      "delta_phishing_recall_vs_clean": 0.086159,
+      "delta_fpr_vs_clean": 0.751134
+    },
+    {
+      "scenario": "realistic_partial_url_missing_10pct",
+      "category": "realistic_missing_data",
+      "description": "10% NaN injected into 5 continuous URL/domain columns to test SimpleImputer robustness",
+      "mean_phishing_prob": 0.237655,
+      "mean_abs_prob_shift_vs_clean": 0.00556,
+      "prediction_flip_rate_vs_clean": 0.005077,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.952935,
+        "precision": 0.898577,
+        "recall": 0.897342,
+        "phishing_recall": 0.897342,
+        "f1_score": 0.897959,
+        "roc_auc": 0.983404,
+        "pr_auc": 0.963196,
+        "fpr": 0.030386,
+        "fnr": 0.102658,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 7052,
+          "fp_legit_flagged_phish": 221,
+          "fn_phish_missed": 224,
+          "tp_phish_caught": 1958
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.001497,
+      "delta_phishing_recall_vs_clean": -0.007791,
+      "delta_fpr_vs_clean": -0.000138
+    },
+    {
+      "scenario": "stress_unusual_long_urls",
+      "category": "artificial_stress_test",
+      "description": "Extreme URL path inflation (+200 url_length, +150 path_length, +6 slashes)",
+      "mean_phishing_prob": 0.334798,
+      "mean_abs_prob_shift_vs_clean": 0.097787,
+      "prediction_flip_rate_vs_clean": 0.083131,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.898995,
+        "precision": 0.707896,
+        "recall": 0.957379,
+        "phishing_recall": 0.957379,
+        "f1_score": 0.813949,
+        "roc_auc": 0.977747,
+        "pr_auc": 0.944562,
+        "fpr": 0.118521,
+        "fnr": 0.042621,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 6411,
+          "fp_legit_flagged_phish": 862,
+          "fn_phish_missed": 93,
+          "tp_phish_caught": 2089
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.020131,
+      "delta_phishing_recall_vs_clean": 0.052246,
+      "delta_fpr_vs_clean": 0.087997
+    },
+    {
+      "scenario": "stress_special_chars_and_queries",
+      "category": "artificial_stress_test",
+      "description": "Artificial spike in URL special characters, query params, digits, and entropy",
+      "mean_phishing_prob": 0.280878,
+      "mean_abs_prob_shift_vs_clean": 0.06321,
+      "prediction_flip_rate_vs_clean": 0.040508,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.928926,
+        "precision": 0.809426,
+        "recall": 0.905133,
+        "phishing_recall": 0.905133,
+        "f1_score": 0.854608,
+        "roc_auc": 0.974745,
+        "pr_auc": 0.941251,
+        "fpr": 0.063935,
+        "fnr": 0.094867,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 6808,
+          "fp_legit_flagged_phish": 465,
+          "fn_phish_missed": 207,
+          "tp_phish_caught": 1975
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.023442,
+      "delta_phishing_recall_vs_clean": 0.0,
+      "delta_fpr_vs_clean": 0.033411
+    },
+    {
+      "scenario": "stress_extreme_valid_dom_p99",
+      "category": "artificial_stress_test",
+      "description": "Heavy valid DOM footprint setting key HTML/content counts to validation 99th percentile",
+      "mean_phishing_prob": 0.193669,
+      "mean_abs_prob_shift_vs_clean": 0.081148,
+      "prediction_flip_rate_vs_clean": 0.07065,
+      "metrics": {
+        "threshold": 0.5,
+        "samples": 9455,
+        "accuracy": 0.915494,
+        "precision": 0.890457,
+        "recall": 0.722731,
+        "phishing_recall": 0.722731,
+        "f1_score": 0.797875,
+        "roc_auc": 0.964459,
+        "pr_auc": 0.90658,
+        "fpr": 0.026674,
+        "fnr": 0.277269,
+        "confusion_matrix_phish_pos": {
+          "tn_legit_correct": 7079,
+          "fp_legit_flagged_phish": 194,
+          "fn_phish_missed": 605,
+          "tp_phish_caught": 1577
+        },
+        "predict_time_sec": 0.0,
+        "predict_ms_per_1k": 0.0
+      },
+      "delta_pr_auc_vs_clean": -0.058113,
+      "delta_phishing_recall_vs_clean": -0.182402,
+      "delta_fpr_vs_clean": -0.00385
+    }
+  ],
+  "plot_path": "combined_ml\\reports\\phase3c\\plots\\robustness_degradation_plot.png"
+}

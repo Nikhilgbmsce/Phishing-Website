@@ -1,0 +1,64 @@
+{
+  "random_seed": 42,
+  "label_mapping": {
+    "0": "Phishing (positive)",
+    "1": "Legitimate"
+  },
+  "models": {
+    "XGB": {
+      "model_name": "XGBoost",
+      "search_strategy": "ParameterSampler(n_iter=15, random_state=42) evaluated on validation split",
+      "best_params": {
+        "subsample": 1.0,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.5,
+        "n_estimators": 600,
+        "min_child_weight": 5,
+        "max_depth": 7,
+        "learning_rate": 0.08,
+        "gamma": 0.0,
+        "colsample_bytree": 0.75
+      },
+      "best_trial_index": 6,
+      "best_train_time_sec": 13.773,
+      "recommended_threshold": 0.55,
+      "model_artifact": "combined_ml\\models\\phase3b\\tuned_xgb.joblib"
+    },
+    "LGB": {
+      "model_name": "LightGBM",
+      "search_strategy": "ParameterSampler(n_iter=12, random_state=42) evaluated on validation split",
+      "best_params": {
+        "subsample_freq": 1,
+        "subsample": 0.9,
+        "reg_lambda": 10.0,
+        "reg_alpha": 3.0,
+        "num_leaves": 63,
+        "n_estimators": 600,
+        "min_child_samples": 20,
+        "max_depth": 10,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.6
+      },
+      "best_trial_index": 11,
+      "best_train_time_sec": 19.64,
+      "recommended_threshold": 0.5,
+      "model_artifact": "combined_ml\\models\\phase3b\\tuned_lgb.joblib"
+    },
+    "RF": {
+      "model_name": "Random Forest",
+      "search_strategy": "ParameterSampler(n_iter=10, random_state=42) evaluated on validation split",
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_split": 10,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "max_depth": 24,
+        "class_weight": "balanced"
+      },
+      "best_trial_index": 9,
+      "best_train_time_sec": 20.098,
+      "recommended_threshold": 0.55,
+      "model_artifact": "combined_ml\\models\\phase3b\\tuned_rf.joblib"
+    }
+  }
+}

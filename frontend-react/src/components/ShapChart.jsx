@@ -12,6 +12,13 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 
+function formatValText(val) {
+  if (val === null || val === undefined) return 'imputed';
+  const num = Number(val);
+  if (!Number.isFinite(num)) return String(val);
+  return Number.isInteger(num) ? String(num) : num.toFixed(2);
+}
+
 function CustomShapTooltip({ active, payload }) {
   if (!active || !payload || payload.length === 0) return null;
   const row = payload[0].payload;
@@ -20,25 +27,31 @@ function CustomShapTooltip({ active, payload }) {
     <div className="shap-tooltip">
       <div style={{ fontWeight: 700, marginBottom: '4px' }}>{row.rawFeature}</div>
       <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>
-        Extracted value: <span className="mono">{row.value}</span>
+        Extracted value: <span className="mono">{formatValText(row.value)}</span>
       </div>
-      <div style={{ color: isPhish ? '#ff4757' : '#00d4aa', fontWeight: 700 }}>
+      <div style={{ color: isPhish ? '#ff4757' : '#00d4aa', fontWeight: 700, marginBottom: row.explanation ? '4px' : 0 }}>
         SHAP: {row.shap >= 0 ? '+' : ''}
         {row.shap.toFixed(4)} ({row.direction})
       </div>
+      {row.explanation && (
+        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', maxWidth: '240px' }}>
+          {row.explanation}
+        </div>
+      )}
     </div>
   );
 }
 
 function formatAxisLabel(featureName, val, compact) {
   const clean = featureName.replace(/_/g, ' ');
+  const vStr = formatValText(val);
   if (compact && clean.length > 15) {
-    return `${clean.slice(0, 14)}… (${val})`;
+    return `${clean.slice(0, 14)}… (${vStr})`;
   }
-  return `${clean} (${val})`;
+  return `${clean} (${vStr})`;
 }
 
-function ShapChart({ shapValues, baseValue, shapModel }) {
+function ShapChart({ shapValues, baseValue, shapModel, shapStatus }) {
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth <= 520 : false
   );
@@ -56,6 +69,7 @@ function ShapChart({ shapValues, baseValue, shapModel }) {
       rawFeature: item.feature,
       value: item.value,
       shap: Number(item.shap),
+      explanation: item.explanation || '',
       direction: item.shap >= 0 ? 'Pushes toward Phishing' : 'Pushes toward Legitimate',
     }));
   }, [shapValues, isMobile]);
@@ -68,7 +82,9 @@ function ShapChart({ shapValues, baseValue, shapModel }) {
           <span>SHAP Explanation</span>
         </div>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          SHAP explanation is unavailable for this prediction.
+          {shapStatus === 'failed'
+            ? 'Prediction succeeded, but SHAP attribution failed safely for this sample.'
+            : 'SHAP explanation is unavailable for this prediction.'}
         </p>
       </div>
     );
@@ -142,8 +158,8 @@ function ShapChart({ shapValues, baseValue, shapModel }) {
             color: 'var(--text-secondary)',
           }}
         >
-          Base expected probability: <span className="mono">{(baseValue * 100).toFixed(2)}%</span>{' '}
-          · Ordered by |SHAP| magnitude across all {shapValues.length} features.
+          Base expected probability: <span className="mono">{baseValue.toFixed(2)}%</span>{' '}
+          · Showing top {shapValues.length} features ordered by |SHAP| magnitude.
         </div>
       )}
     </div>

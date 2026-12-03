@@ -8,12 +8,17 @@ import {
   Info,
   Brain,
   Target,
+  Globe,
+  CheckCircle2,
+  AlertTriangle,
+  CircleDashed,
 } from 'lucide-react';
 import { ErrorCard } from '../components/ApiStatusBanner';
 import ProbabilityGauge from '../components/ProbabilityGauge';
 import FeatureSignalsGrid from '../components/FeatureSignalsGrid';
 import ModelVotesList from '../components/ModelVotesList';
 import ShapChart from '../components/ShapChart';
+import WebsiteHtmlAnalysis from '../components/WebsiteHtmlAnalysis';
 import { usePrediction } from '../context/PredictionContext';
 import '../styles/phase2.css';
 
@@ -32,11 +37,23 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
     setUrlInput,
     latestUrl,
     latestResult,
+    websiteAnalysis,
+    websiteAnalysisError,
+    analysisSteps,
     analyzing,
     analysisError,
     runAnalysis,
     clearPrediction,
   } = usePrediction();
+
+  const renderStepIcon = (status) => {
+    if (status === 'active') return <Loader2 size={14} className="spin" aria-hidden="true" />;
+    if (status === 'done') return <CheckCircle2 size={14} aria-hidden="true" />;
+    if (status === 'blocked' || status === 'failed') {
+      return <AlertTriangle size={14} aria-hidden="true" />;
+    }
+    return <CircleDashed size={14} aria-hidden="true" />;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -53,14 +70,15 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
       <div className="page-header">
         <div className="page-kicker">
           <Search size={14} aria-hidden="true" />
-          <span>Live Inference · POST /predict</span>
+          <span>Live Inference · POST /predict &amp; /analyze-website</span>
         </div>
         <h1 className="page-title">
           URL <span>Analyzer</span>
         </h1>
         <p className="page-subtitle">
-          Extract {health?.feature_count ?? 11} live URL features on the Flask backend, execute all{' '}
-          {health?.models_loaded ?? 8} trained models, and inspect real-time SHAP explanations.
+          Extract {health?.feature_count ?? 11} live URL features across{' '}
+          {health?.models_loaded ?? 8} trained ML models with SHAP explanations, plus SSRF-safe
+          live webpage HTML structure inspection.
         </p>
       </div>
 
@@ -137,16 +155,31 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
         </div>
       </section>
 
-      {/* LOADING / ERROR / EMPTY STATES */}
-      {analyzing && (
-        <div className="saas-card" style={{ marginBottom: '24px' }} role="status" aria-live="polite">
-          <div className="state-row" style={{ color: 'var(--cyan)' }}>
-            <Loader2 size={18} className="spin" aria-hidden="true" />
+      {/* ANALYSIS PIPELINE STEPS + LOADING / ERROR / EMPTY STATES */}
+      {analysisSteps.length > 0 && (analyzing || latestResult || analysisError) && (
+        <section
+          className="saas-card"
+          style={{ marginBottom: '22px' }}
+          role={analyzing ? 'status' : undefined}
+          aria-live={analyzing ? 'polite' : undefined}
+          aria-label="Analysis workflow progress"
+        >
+          <div className="card-heading" style={{ marginBottom: '12px' }}>
+            <Globe size={15} aria-hidden="true" />
             <span>
-              Extracting URL features and running {health?.models_loaded ?? 8} models + SHAP...
+              {analyzing ? 'Live Hybrid Analysis in Progress' : 'Completed Analysis Pipeline'}
             </span>
           </div>
-        </div>
+          <div className="analysis-steps-grid">
+            {analysisSteps.map((step, idx) => (
+              <div key={step.id} className={`analysis-step-pill ${step.status}`}>
+                <span className="analysis-step-num">{idx + 1}</span>
+                {renderStepIcon(step.status)}
+                <span className="analysis-step-label">{step.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {analysisError && !analyzing && (
@@ -176,9 +209,22 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
           {/* ANALYZED TARGET SUMMARY */}
           <div className="highlight-banner" style={{ marginBottom: 0 }}>
             <div style={{ minWidth: 0 }}>
-              <div className="tag teal" style={{ marginBottom: '6px' }}>
-                Analyzed URL · {latestResult.pipeline_mode} ({latestResult.feature_count} URL
-                features)
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
+                <span className="tag teal">
+                  {latestResult.analysis_mode === 'combined_url_html'
+                    ? `Combined URL + HTML (${latestResult.feature_count} features)`
+                    : latestResult.analysis_mode === 'incomplete_dom_fallback'
+                    ? `Incomplete DOM Fallback (${latestResult.feature_count} URL features)`
+                    : latestResult.analysis_mode === 'url_only_fallback'
+                    ? `URL-Only Fallback (${latestResult.feature_count} features)`
+                    : `${latestResult.pipeline_mode} (${latestResult.feature_count} features)`}
+                </span>
+                <span className="tag cyan">
+                  HTML: {latestResult.html_available ? 'Inspected' : 'Unavailable'}
+                </span>
+                {latestResult.model_version && (
+                  <span className="tag">{latestResult.model_version}</span>
+                )}
               </div>
               <div
                 className="mono"
@@ -188,12 +234,61 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
               </div>
             </div>
             <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-              Headline verdict from CV-selected <strong>{latestResult.best_model}</strong> ·{' '}
+              Model: <strong>{latestResult.model_name || latestResult.best_model}</strong> ·
+              Threshold{' '}
+              <span className="mono">
+                {typeof latestResult.threshold === 'number'
+                  ? `${(latestResult.threshold * 100).toFixed(0)}%`
+                  : '50%'}
+              </span>{' '}
+              ·{' '}
               <Link to="/explainability" style={{ color: 'var(--cyan)', textDecoration: 'underline' }}>
                 Open full SHAP view
               </Link>
             </div>
           </div>
+
+          {(latestResult.uncertain_incomplete_dom ||
+            latestResult.analysis_mode !== 'combined_url_html' ||
+            latestResult.uncertainty_status === 'low_confidence_margin') &&
+            latestResult.uncertainty_reason && (
+              <div
+                role="status"
+                style={{
+                  padding: '12px 16px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: latestResult.uncertain_incomplete_dom
+                    ? 'rgba(255, 165, 2, 0.12)'
+                    : 'rgba(6, 182, 212, 0.08)',
+                  border: latestResult.uncertain_incomplete_dom
+                    ? '1px solid rgba(255, 165, 2, 0.45)'
+                    : '1px solid rgba(6, 182, 212, 0.3)',
+                  display: 'flex',
+                  gap: '10px',
+                  alignItems: 'flex-start',
+                  fontSize: '13px',
+                }}
+              >
+                <AlertTriangle
+                  size={17}
+                  color={latestResult.uncertain_incomplete_dom ? '#ffa502' : '#06b6d4'}
+                  style={{ flexShrink: 0, marginTop: '2px' }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <strong style={{ display: 'block', marginBottom: '2px' }}>
+                    {latestResult.uncertain_incomplete_dom
+                      ? 'Uncertain / Incomplete DOM Notice'
+                      : latestResult.analysis_mode === 'url_only_fallback'
+                      ? 'URL-Only Fallback Active'
+                      : 'Low Confidence Margin Notice'}
+                  </strong>
+                  <span style={{ color: 'var(--text-secondary)' }}>
+                    {latestResult.uncertainty_reason}
+                  </span>
+                </div>
+              </div>
+            )}
 
           {/* SECTION 1: PREDICTION RESULTS */}
           <section aria-label="Prediction results">
@@ -205,8 +300,12 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
             <div className="analyzer-grid">
               <ProbabilityGauge
                 phishingProbability={latestResult.phishing_probability}
-                label={latestResult.label}
-                bestModel={latestResult.best_model}
+                legitimateProbability={latestResult.legitimate_probability}
+                label={latestResult.predicted_class ?? latestResult.label}
+                bestModel={latestResult.model_name || latestResult.best_model}
+                threshold={latestResult.threshold}
+                uncertainIncompleteDom={latestResult.uncertain_incomplete_dom}
+                analysisMode={latestResult.analysis_mode}
               />
 
               <ModelVotesList modelVotes={latestResult.model_votes} />
@@ -224,6 +323,7 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
               <FeatureSignalsGrid
                 featureDetails={latestResult.feature_details}
                 extractionSummary={latestResult.extraction_summary}
+                pipelineMode={latestResult.pipeline_mode}
               />
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
@@ -231,6 +331,7 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
                   shapValues={latestResult.shap_values}
                   baseValue={latestResult.base_value}
                   shapModel={latestResult.shap_model}
+                  shapStatus={latestResult.shap_explanation_status}
                 />
 
                 <div className="saas-card">
@@ -239,10 +340,23 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
                     <span>Explainability &amp; Pipeline Scope</span>
                   </div>
                   <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                    Live analysis extracts {latestResult.feature_count} URL-based features (
-                    <span className="mono">{latestResult.pipeline_mode}</span>). The remaining 19 UCI
-                    features require external webpage HTML, WHOIS, DNS, or traffic data and are not
-                    evaluated on URL-only scans.
+                    {latestResult.analysis_mode === 'combined_url_html' ? (
+                      <>
+                        Scored with the <strong>55-feature Combined LightGBM model</strong> combining
+                        23 URL/domain lexical features with 32 static HTML, redirect, and content
+                        signals extracted safely without executing JavaScript.
+                      </>
+                    ) : (
+                      <>
+                        Scored with the{' '}
+                        <strong>
+                          {latestResult.feature_count}-feature{' '}
+                          {latestResult.feature_set || latestResult.pipeline_mode}
+                        </strong>{' '}
+                        pipeline because full webpage HTML DOM structure was unavailable or
+                        incomplete.
+                      </>
+                    )}
                   </p>
                   <Link to="/explainability" className="btn-secondary">
                     <Brain size={15} aria-hidden="true" />
@@ -251,6 +365,19 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
                 </div>
               </div>
             </div>
+          </section>
+
+          {/* SECTION 3: WEBSITE HTML ANALYSIS */}
+          <section aria-label="Website HTML analysis">
+            <div className="section-divider-label">
+              <Globe size={14} aria-hidden="true" />
+              <span>Website HTML Analysis</span>
+            </div>
+
+            <WebsiteHtmlAnalysis
+              websiteAnalysis={websiteAnalysis}
+              websiteAnalysisError={websiteAnalysisError}
+            />
           </section>
         </div>
       )}

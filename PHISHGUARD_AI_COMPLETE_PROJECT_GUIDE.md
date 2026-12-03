@@ -538,14 +538,14 @@ phishing_detection/
 
 ### Prerequisites
 - **Python 3.10+** and **Node.js 18+ (`npm`)**.
-- Obtain or keep local model binaries (`.joblib`/`.pkl`, gitignored for repo cleanliness) in `ml_model/` and `combined_ml/models/`.
+- **Trained Models Included Automatically**: Cloning the repository downloads both required runtime LightGBM models (`combined_ml/models/phase3b/selected_phase3b_candidate.joblib` [`3.55 MB`] and `combined_ml/models/phase3d/selected_fallback_model.joblib` [`1.89 MB`]) plus the preserved legacy `ml_model/*.pkl` rollback files—no manual model download is required. *(Large offline `5.8 GB` raw HTML archives and experimental Random Forest `.joblib` binaries remain excluded in `.gitignore`.)*
 
 ### Step-by-Step Setup (Windows PowerShell Two-Terminal Workflow)
 
 1. **Clone the repository**:
    ```powershell
    git clone https://github.com/Nikhilgbmsce/Phishing-Website.git
-   cd Phishing-Website\phishing_detection
+   cd Phishing-Website
    ```
 2. **Terminal 1 — Backend Setup & Start (`:5000`)**:
    ```powershell

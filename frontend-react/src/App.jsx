@@ -1,9 +1,36 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
-import { LoadingCard } from './components/ApiStatusBanner';
+import { ErrorCard, LoadingCard } from './components/ApiStatusBanner';
 import { PredictionProvider } from './context/PredictionContext';
 import { checkHealth, getModels } from './services/api';
+
+class RouteErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, errorMessage: '' };
+  }
+
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || 'Unexpected rendering error in view.',
+    };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <ErrorCard
+          title="Page Render Error"
+          message={this.state.errorMessage}
+          onRetry={() => this.setState({ hasError: false, errorMessage: '' })}
+        />
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const AnalyzerPage = lazy(() => import('./pages/AnalyzerPage'));
@@ -67,8 +94,9 @@ export default function App() {
           healthError={healthError}
           onRetryHealth={retryAll}
         >
-          <Suspense fallback={<LoadingCard message="Loading view..." />}>
-            <Routes>
+          <RouteErrorBoundary>
+            <Suspense fallback={<LoadingCard message="Loading view..." />}>
+              <Routes>
               <Route
                 path="/"
                 element={
@@ -126,8 +154,9 @@ export default function App() {
                 }
               />
               <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+              </Routes>
+            </Suspense>
+          </RouteErrorBoundary>
         </Layout>
       </BrowserRouter>
     </PredictionProvider>

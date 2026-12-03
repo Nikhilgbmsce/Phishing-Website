@@ -55,15 +55,32 @@ export async function getModels() {
 
 /**
  * POST /predict (URL mode)
- * Payload: { url }
- * Returns: { pipeline_mode, best_model, phishing_probability, legitimate_probability, label, prediction, model_votes, shap_values, base_value, shap_model, feature_count, features, feature_values, feature_details, extraction_summary }
+ * Payload: { url, include_html? }
+ * Returns: { pipeline_mode, best_model, phishing_probability, legitimate_probability, label, prediction, model_votes, shap_values, base_value, shap_model, feature_count, features, feature_values, feature_details, extraction_summary, website_analysis? }
  */
-export async function predictUrl(url) {
+export async function predictUrl(url, options = { includeHtml: true }) {
   try {
-    const { data } = await apiClient.post('/predict', { url });
+    const includeHtml = options.includeHtml !== false;
+    const payload = { url, include_html: includeHtml };
+    const { data } = await apiClient.post('/predict', payload, { timeout: 25000 });
     return data;
   } catch (error) {
     throw formatApiError(error, 'Prediction request failed');
+  }
+}
+
+/**
+ * POST /analyze-website
+ * Payload: { url }
+ * Returns structured SSRF-safe website accessibility, HTTP status, redirects,
+ * extracted HTML features, explanations, and security indicators.
+ */
+export async function analyzeWebsite(url) {
+  try {
+    const { data } = await apiClient.post('/analyze-website', { url }, { timeout: 22000 });
+    return data;
+  } catch (error) {
+    throw formatApiError(error, 'Website HTML analysis request failed');
   }
 }
 

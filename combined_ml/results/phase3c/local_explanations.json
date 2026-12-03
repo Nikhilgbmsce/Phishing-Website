@@ -1,0 +1,686 @@
+{
+  "threshold": 0.5,
+  "selected_samples": [
+    {
+      "quadrant": "TP_correct_phishing",
+      "test_row_index": 7279,
+      "sample_id": "be5700977e585c2c",
+      "source_dataset": "ariyadasa_2021",
+      "registrable_domain": "roopfashion.com",
+      "actual_class": 0,
+      "actual_label_name": "Phishing",
+      "predicted_class": 0,
+      "predicted_label_name": "Phishing",
+      "phishing_probability": 0.999984,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "empty_link_ratio",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 3.354379,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "has_at_symbol",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 1.729019,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 115.0,
+          "imputed_value": 115.0,
+          "shap_value_phish": 1.302708,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "password_fields",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 1.28364,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "slash_count_path",
+          "raw_value": 4.0,
+          "imputed_value": 4.0,
+          "shap_value_phish": 0.848361,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "inline_scripts",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.847409,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 9.0,
+          "imputed_value": 9.0,
+          "shap_value_phish": 0.706478,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.671655,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "query_length",
+          "raw_value": 25.0,
+          "imputed_value": 25.0,
+          "shap_value_phish": 0.556373,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_scripts",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.527727,
+          "direction": "increases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "TP_correct_phishing",
+      "test_row_index": 7094,
+      "sample_id": "b8c417e05c62f634",
+      "source_dataset": "compphish_v4",
+      "registrable_domain": "activehosted.com",
+      "actual_class": 0,
+      "actual_label_name": "Phishing",
+      "predicted_class": 0,
+      "predicted_label_name": "Phishing",
+      "phishing_probability": 0.992945,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "external_link_ratio",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 3.281796,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "password_fields",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.986959,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 8.0,
+          "imputed_value": 8.0,
+          "shap_value_phish": 0.802814,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "raw_value": 3.9791,
+          "imputed_value": 3.9791,
+          "shap_value_phish": 0.66269,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "raw_value": 0.0769,
+          "imputed_value": 0.0769,
+          "shap_value_phish": 0.646032,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 582.0,
+          "imputed_value": 582.0,
+          "shap_value_phish": 0.619904,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.584765,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.511905,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "subdomain_count",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.454413,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.380612,
+          "direction": "increases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "FN_missed_phishing",
+      "test_row_index": 5063,
+      "sample_id": "7f4e9d002fe3211a",
+      "source_dataset": "ariyadasa_2021",
+      "registrable_domain": "fischerpanda.co.uk",
+      "actual_class": 0,
+      "actual_label_name": "Phishing",
+      "predicted_class": 1,
+      "predicted_label_name": "Legitimate",
+      "phishing_probability": 0.000173,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 8.0,
+          "imputed_value": 8.0,
+          "shap_value_phish": -1.788447,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "inline_scripts",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.948524,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 6039.0,
+          "imputed_value": 6039.0,
+          "shap_value_phish": -0.629583,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_link_ratio",
+          "raw_value": 0.0566,
+          "imputed_value": 0.0566,
+          "shap_value_phish": -0.622018,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 53.0,
+          "imputed_value": 53.0,
+          "shap_value_phish": -0.499608,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "dot_count_url",
+          "raw_value": 4.0,
+          "imputed_value": 4.0,
+          "shap_value_phish": -0.393805,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "title_length",
+          "raw_value": 65.0,
+          "imputed_value": 65.0,
+          "shap_value_phish": -0.351583,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "image_count",
+          "raw_value": 22.0,
+          "imputed_value": 22.0,
+          "shap_value_phish": 0.330912,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "tld_length",
+          "raw_value": 2.0,
+          "imputed_value": 2.0,
+          "shap_value_phish": 0.287344,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "raw_value": 3.0,
+          "imputed_value": 3.0,
+          "shap_value_phish": -0.286405,
+          "direction": "decreases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "FN_missed_phishing",
+      "test_row_index": 8648,
+      "sample_id": "e76694105abc0f90",
+      "source_dataset": "ariyadasa_2021",
+      "registrable_domain": "joocasino19.com",
+      "actual_class": 0,
+      "actual_label_name": "Phishing",
+      "predicted_class": 1,
+      "predicted_label_name": "Legitimate",
+      "phishing_probability": 0.129675,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "empty_link_ratio",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 2.039995,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "raw_value": 0.1053,
+          "imputed_value": 0.1053,
+          "shap_value_phish": 0.829788,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.790066,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "image_count",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": -0.78947,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_resources",
+          "raw_value": 16.0,
+          "imputed_value": 16.0,
+          "shap_value_phish": -0.693875,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.668245,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "digit_ratio_url",
+          "raw_value": 0.0714,
+          "imputed_value": 0.0714,
+          "shap_value_phish": 0.502503,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.470629,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.43484,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_forms",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": -0.416897,
+          "direction": "decreases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "TN_correct_legitimate",
+      "test_row_index": 2480,
+      "sample_id": "398ae0e6c8f87afd",
+      "source_dataset": "ariyadasa_2021",
+      "registrable_domain": "digitalocean.com",
+      "actual_class": 1,
+      "actual_label_name": "Legitimate",
+      "predicted_class": 1,
+      "predicted_label_name": "Legitimate",
+      "phishing_probability": 3e-06,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 10.0,
+          "imputed_value": 10.0,
+          "shap_value_phish": -1.874671,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 26744.0,
+          "imputed_value": 26744.0,
+          "shap_value_phish": -1.097204,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": -0.799451,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 134.0,
+          "imputed_value": 134.0,
+          "shap_value_phish": -0.729564,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_link_ratio",
+          "raw_value": 0.1418,
+          "imputed_value": 0.1418,
+          "shap_value_phish": -0.431982,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "raw_value": 12.0,
+          "imputed_value": 12.0,
+          "shap_value_phish": -0.415459,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_links",
+          "raw_value": 19.0,
+          "imputed_value": 19.0,
+          "shap_value_phish": -0.398576,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "title_length",
+          "raw_value": 67.0,
+          "imputed_value": 67.0,
+          "shap_value_phish": -0.328914,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_scripts",
+          "raw_value": 8.0,
+          "imputed_value": 8.0,
+          "shap_value_phish": -0.327631,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "inline_scripts",
+          "raw_value": 12.0,
+          "imputed_value": 12.0,
+          "shap_value_phish": -0.316838,
+          "direction": "decreases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "TN_correct_legitimate",
+      "test_row_index": 8470,
+      "sample_id": "e19c82535d2166be",
+      "source_dataset": "compphish_v4",
+      "registrable_domain": "themilfmovies.com",
+      "actual_class": 1,
+      "actual_label_name": "Legitimate",
+      "predicted_class": 1,
+      "predicted_label_name": "Legitimate",
+      "phishing_probability": 0.001429,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "total_links",
+          "raw_value": 244.0,
+          "imputed_value": 244.0,
+          "shap_value_phish": -0.966046,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "image_count",
+          "raw_value": 122.0,
+          "imputed_value": 122.0,
+          "shap_value_phish": 0.783069,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": -0.780911,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 3006.0,
+          "imputed_value": 3006.0,
+          "shap_value_phish": -0.490954,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.482613,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "dot_count_url",
+          "raw_value": 2.0,
+          "imputed_value": 2.0,
+          "shap_value_phish": -0.359139,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "empty_link_ratio",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": -0.310916,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "hidden_elements",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": -0.297141,
+          "direction": "decreases_phishing_probability"
+        },
+        {
+          "feature": "external_links",
+          "raw_value": 5.0,
+          "imputed_value": 5.0,
+          "shap_value_phish": 0.294475,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "raw_value": 3.5585,
+          "imputed_value": 3.5585,
+          "shap_value_phish": 0.275586,
+          "direction": "increases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "FP_flagged_legitimate",
+      "test_row_index": 8369,
+      "sample_id": "def49d07e1832744",
+      "source_dataset": "compphish_v4",
+      "registrable_domain": "ipfs.io",
+      "actual_class": 1,
+      "actual_label_name": "Legitimate",
+      "predicted_class": 0,
+      "predicted_label_name": "Phishing",
+      "phishing_probability": 0.999618,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "empty_link_ratio",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 2.422604,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 391.0,
+          "imputed_value": 391.0,
+          "shap_value_phish": 1.236437,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "password_fields",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 1.150287,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "dot_count_url",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.947924,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_links",
+          "raw_value": 3.0,
+          "imputed_value": 3.0,
+          "shap_value_phish": 0.831158,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "inline_scripts",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 0.758136,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.718077,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "tld_length",
+          "raw_value": 2.0,
+          "imputed_value": 2.0,
+          "shap_value_phish": 0.709287,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "raw_value": 4.8123,
+          "imputed_value": 4.8123,
+          "shap_value_phish": 0.591824,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "hostname_length",
+          "raw_value": 7.0,
+          "imputed_value": 7.0,
+          "shap_value_phish": 0.524591,
+          "direction": "increases_phishing_probability"
+        }
+      ]
+    },
+    {
+      "quadrant": "FP_flagged_legitimate",
+      "test_row_index": 2475,
+      "sample_id": "39763cb4ae1a2ed5",
+      "source_dataset": "compphish_v4",
+      "registrable_domain": "lineblog.me",
+      "actual_class": 1,
+      "actual_label_name": "Legitimate",
+      "predicted_class": 0,
+      "predicted_label_name": "Phishing",
+      "phishing_probability": 0.740194,
+      "expected_value_phish": -3.660188,
+      "top_10_contributors": [
+        {
+          "feature": "total_links",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 1.317667,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "dot_count_url",
+          "raw_value": 1.0,
+          "imputed_value": 1.0,
+          "shap_value_phish": 1.311377,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "special_char_count_url",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.651905,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "visible_text_length",
+          "raw_value": 105.0,
+          "imputed_value": 105.0,
+          "shap_value_phish": 0.648748,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "tld_length",
+          "raw_value": 2.0,
+          "imputed_value": 2.0,
+          "shap_value_phish": 0.539406,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "domain_token_in_title",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.514689,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "inline_scripts",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.494759,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "external_links",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.468099,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "total_scripts",
+          "raw_value": 0.0,
+          "imputed_value": 0.0,
+          "shap_value_phish": 0.460062,
+          "direction": "increases_phishing_probability"
+        },
+        {
+          "feature": "url_length",
+          "raw_value": 20.0,
+          "imputed_value": 20.0,
+          "shap_value_phish": -0.428493,
+          "direction": "decreases_phishing_probability"
+        }
+      ]
+    }
+  ],
+  "plot_path": "combined_ml\\reports\\phase3c\\plots\\local_shap_quadrants.png"
+}

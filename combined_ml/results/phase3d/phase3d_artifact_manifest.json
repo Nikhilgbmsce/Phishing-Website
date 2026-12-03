@@ -1,0 +1,10 @@
+{
+  "phase3b_hashes_verified_unchanged": {
+    "selected_phase3b_candidate.joblib": "1956590e5c9514448eadafdc80b120ec6c783ab9b35f26c10fa462ab820cee02",
+    "selected_features.json": "95ec8f2f57e7026590f389e89b03cc0e9e3af16fcc0affd94ba8ad09553dac3e",
+    "threshold_config.json": "b086d5ad84a4d43ebeef9a37487606dc4c75a916f3115cdca397daace22103c0"
+  },
+  "selected_fallback_model": "combined_ml\\models\\phase3d\\selected_fallback_model.joblib",
+  "fallback_threshold_config": "combined_ml/results/phase3d/fallback_threshold_config.json",
+  "final_test_results": "combined_ml/results/phase3d/final_test_results.json"
+}

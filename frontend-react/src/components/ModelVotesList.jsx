@@ -9,21 +9,40 @@ function ModelVotesList({ modelVotes }) {
     <div className="saas-card fade-up">
       <div className="card-heading">
         <Cpu size={15} aria-hidden="true" />
-        <span>Ensemble Model Votes ({modelVotes.length} Models)</span>
+        <span>
+          {modelVotes.length === 1
+            ? 'Active Production Model Assessment'
+            : `Ensemble Model Votes (${modelVotes.length} Models)`}
+        </span>
       </div>
 
       <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-        <strong>{legitVotes}</strong> of {modelVotes.length} models classify this URL as{' '}
-        <span style={{ color: 'var(--teal)', fontWeight: 600 }}>Legitimate</span> ·{' '}
-        <strong>{phishVotes}</strong> as{' '}
-        <span style={{ color: 'var(--danger)', fontWeight: 600 }}>Phishing</span>. Each model runs
-        independently on the same 11-feature vector.
+        {modelVotes.length === 1 ? (
+          <>
+            Routed assessment from the active production model (
+            <span style={{ fontWeight: 600 }}>{modelVotes[0].weight || 'Phase 4 Pipeline'}</span>):{' '}
+            <strong style={{ color: phishVotes ? 'var(--danger)' : 'var(--teal)' }}>
+              {phishVotes ? 'Phishing' : 'Legitimate'}
+            </strong>
+            .
+          </>
+        ) : (
+          <>
+            <strong>{legitVotes}</strong> of {modelVotes.length} models classify this submission as{' '}
+            <span style={{ color: 'var(--teal)', fontWeight: 600 }}>Legitimate</span> ·{' '}
+            <strong>{phishVotes}</strong> as{' '}
+            <span style={{ color: 'var(--danger)', fontWeight: 600 }}>Phishing</span>.
+          </>
+        )}
       </p>
 
       <div className="votes-stack">
         {modelVotes.map((m) => {
-          const phishPct = Math.min(100, Math.max(0, Number(m.phishing_probability) * 100));
-          const legitPct = Number((100 - phishPct).toFixed(2));
+          const phishPct = Math.min(100, Math.max(0, Number(m.phishing_probability) || 0));
+          const legitPct =
+            typeof m.legitimate_probability === 'number'
+              ? Math.min(100, Math.max(0, Number(m.legitimate_probability)))
+              : Number((100 - phishPct).toFixed(2));
           const isPhish = m.label === 0;
           const barColor = isPhish
             ? '#ff4757'

@@ -21,7 +21,21 @@ if not exist "%APP_ENTRY%" (
     exit /b 1
 )
 
+if not exist "%PROJECT_DIR%\.env" (
+    if exist "%PROJECT_DIR%\.env.example" (
+        copy /Y "%PROJECT_DIR%\.env.example" "%PROJECT_DIR%\.env" >nul
+        echo  [INFO] Created .env from .env.example
+    )
+)
+
 if not exist "%VENV_PYTHON%" (
+    where python >nul 2>&1
+    if errorlevel 1 (
+        echo  [ERROR] Python 3.10+ is not installed or not on PATH.
+        echo  Install Python from https://www.python.org/downloads/ and check "Add python.exe to PATH".
+        pause
+        exit /b 1
+    )
     echo  [INFO] Virtual environment not found. Creating .venv...
     python -m venv "%PROJECT_DIR%\.venv"
     if errorlevel 1 (
@@ -31,7 +45,7 @@ if not exist "%VENV_PYTHON%" (
     )
 )
 
-"%VENV_PYTHON%" -c "import flask, flask_cors, joblib, numpy, shap, sklearn, xgboost, lightgbm, pandas" >nul 2>&1
+"%VENV_PYTHON%" -c "import flask, flask_cors, joblib, numpy, shap, sklearn, xgboost, lightgbm, pandas, requests, bs4" >nul 2>&1
 if errorlevel 1 (
     echo  [INFO] Installing Python dependencies from requirements.txt...
     "%VENV_PYTHON%" -m pip install -r "%PROJECT_DIR%\requirements.txt"

@@ -1,0 +1,2437 @@
+{
+  "native_importance": {
+    "XGB": {
+      "top_20_features": [
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "importance_normalized": 0.136793,
+          "importance_raw": 0.136793
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.096111,
+          "importance_raw": 0.096111
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "importance_normalized": 0.052881,
+          "importance_raw": 0.052881
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "importance_normalized": 0.052715,
+          "importance_raw": 0.052715
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "importance_normalized": 0.052109,
+          "importance_raw": 0.052109
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "importance_normalized": 0.040659,
+          "importance_raw": 0.040659
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.037006,
+          "importance_raw": 0.037006
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.036937,
+          "importance_raw": 0.036937
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "importance_normalized": 0.029941,
+          "importance_raw": 0.029941
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.026067,
+          "importance_raw": 0.026067
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.025488,
+          "importance_raw": 0.025488
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "importance_normalized": 0.024063,
+          "importance_raw": 0.024063
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "importance_normalized": 0.022541,
+          "importance_raw": 0.022541
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "importance_normalized": 0.022173,
+          "importance_raw": 0.022173
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.022036,
+          "importance_raw": 0.022036
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.021284,
+          "importance_raw": 0.021284
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.01831,
+          "importance_raw": 0.01831
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "importance_normalized": 0.017585,
+          "importance_raw": 0.017585
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "importance_normalized": 0.016242,
+          "importance_raw": 0.016242
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "importance_normalized": 0.01584,
+          "importance_raw": 0.01584
+        }
+      ],
+      "all_features_ranked": [
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "importance_normalized": 0.136793,
+          "importance_raw": 0.136793
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.096111,
+          "importance_raw": 0.096111
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "importance_normalized": 0.052881,
+          "importance_raw": 0.052881
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "importance_normalized": 0.052715,
+          "importance_raw": 0.052715
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "importance_normalized": 0.052109,
+          "importance_raw": 0.052109
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "importance_normalized": 0.040659,
+          "importance_raw": 0.040659
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.037006,
+          "importance_raw": 0.037006
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.036937,
+          "importance_raw": 0.036937
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "importance_normalized": 0.029941,
+          "importance_raw": 0.029941
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.026067,
+          "importance_raw": 0.026067
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.025488,
+          "importance_raw": 0.025488
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "importance_normalized": 0.024063,
+          "importance_raw": 0.024063
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "importance_normalized": 0.022541,
+          "importance_raw": 0.022541
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "importance_normalized": 0.022173,
+          "importance_raw": 0.022173
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.022036,
+          "importance_raw": 0.022036
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.021284,
+          "importance_raw": 0.021284
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.01831,
+          "importance_raw": 0.01831
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "importance_normalized": 0.017585,
+          "importance_raw": 0.017585
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "importance_normalized": 0.016242,
+          "importance_raw": 0.016242
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "importance_normalized": 0.01584,
+          "importance_raw": 0.01584
+        },
+        {
+          "feature": "tld_length",
+          "category": "Domain",
+          "importance_normalized": 0.014922,
+          "importance_raw": 0.014922
+        },
+        {
+          "feature": "meta_refresh_redirect",
+          "category": "HTML",
+          "importance_normalized": 0.012032,
+          "importance_raw": 0.012032
+        },
+        {
+          "feature": "total_forms",
+          "category": "HTML",
+          "importance_normalized": 0.011438,
+          "importance_raw": 0.011438
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "importance_normalized": 0.01129,
+          "importance_raw": 0.01129
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "importance_normalized": 0.010554,
+          "importance_raw": 0.010554
+        },
+        {
+          "feature": "suspicious_keywords_title",
+          "category": "Content",
+          "importance_normalized": 0.010105,
+          "importance_raw": 0.010105
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "importance_normalized": 0.010024,
+          "importance_raw": 0.010024
+        },
+        {
+          "feature": "empty_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.009884,
+          "importance_raw": 0.009884
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.009397,
+          "importance_raw": 0.009397
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "importance_normalized": 0.008446,
+          "importance_raw": 0.008446
+        },
+        {
+          "feature": "subdomain_count",
+          "category": "URL",
+          "importance_normalized": 0.008445,
+          "importance_raw": 0.008445
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "importance_normalized": 0.008372,
+          "importance_raw": 0.008372
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "importance_normalized": 0.007717,
+          "importance_raw": 0.007717
+        },
+        {
+          "feature": "suspicious_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.007434,
+          "importance_raw": 0.007434
+        },
+        {
+          "feature": "external_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.007181,
+          "importance_raw": 0.007181
+        },
+        {
+          "feature": "suspicious_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.007068,
+          "importance_raw": 0.007068
+        },
+        {
+          "feature": "hidden_fields",
+          "category": "HTML",
+          "importance_normalized": 0.007017,
+          "importance_raw": 0.007017
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "importance_normalized": 0.00694,
+          "importance_raw": 0.00694
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "importance_normalized": 0.006779,
+          "importance_raw": 0.006779
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.006562,
+          "importance_raw": 0.006562
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.00649,
+          "importance_raw": 0.00649
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "importance_normalized": 0.006441,
+          "importance_raw": 0.006441
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "importance_normalized": 0.006144,
+          "importance_raw": 0.006144
+        },
+        {
+          "feature": "total_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.005906,
+          "importance_raw": 0.005906
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "importance_normalized": 0.005708,
+          "importance_raw": 0.005708
+        },
+        {
+          "feature": "has_page_title",
+          "category": "Content",
+          "importance_normalized": 0.005302,
+          "importance_raw": 0.005302
+        },
+        {
+          "feature": "email_fields",
+          "category": "HTML",
+          "importance_normalized": 0.005253,
+          "importance_raw": 0.005253
+        },
+        {
+          "feature": "empty_links",
+          "category": "HTML",
+          "importance_normalized": 0.005204,
+          "importance_raw": 0.005204
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "importance_normalized": 0.005163,
+          "importance_raw": 0.005163
+        },
+        {
+          "feature": "has_ip_address",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "double_slash_redirect",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "non_standard_port",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "https_token_in_host",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "has_userinfo_anomaly",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "html_available",
+          "category": "HTML",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        }
+      ],
+      "group_contributions": [
+        {
+          "category": "HTML",
+          "feature_count": 23,
+          "importance_share": 0.411492
+        },
+        {
+          "category": "URL",
+          "feature_count": 20,
+          "importance_share": 0.3071
+        },
+        {
+          "category": "Content",
+          "feature_count": 9,
+          "importance_share": 0.237167
+        },
+        {
+          "category": "Domain",
+          "feature_count": 3,
+          "importance_share": 0.044241
+        }
+      ]
+    },
+    "LGB": {
+      "top_20_features": [
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.067767,
+          "importance_raw": 2520.0
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "importance_normalized": 0.06645,
+          "importance_raw": 2471.0
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "importance_normalized": 0.061179,
+          "importance_raw": 2275.0
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "importance_normalized": 0.057549,
+          "importance_raw": 2140.0
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "importance_normalized": 0.046442,
+          "importance_raw": 1727.0
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.043457,
+          "importance_raw": 1616.0
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "importance_normalized": 0.042543,
+          "importance_raw": 1582.0
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "importance_normalized": 0.039719,
+          "importance_raw": 1477.0
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "importance_normalized": 0.037003,
+          "importance_raw": 1376.0
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.032674,
+          "importance_raw": 1215.0
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "importance_normalized": 0.031921,
+          "importance_raw": 1187.0
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.031248,
+          "importance_raw": 1162.0
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.03071,
+          "importance_raw": 1142.0
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.030415,
+          "importance_raw": 1131.0
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.02872,
+          "importance_raw": 1068.0
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.027564,
+          "importance_raw": 1025.0
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "importance_normalized": 0.02474,
+          "importance_raw": 920.0
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.023396,
+          "importance_raw": 870.0
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "importance_normalized": 0.023154,
+          "importance_raw": 861.0
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "importance_normalized": 0.022562,
+          "importance_raw": 839.0
+        }
+      ],
+      "all_features_ranked": [
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.067767,
+          "importance_raw": 2520.0
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "importance_normalized": 0.06645,
+          "importance_raw": 2471.0
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "importance_normalized": 0.061179,
+          "importance_raw": 2275.0
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "importance_normalized": 0.057549,
+          "importance_raw": 2140.0
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "importance_normalized": 0.046442,
+          "importance_raw": 1727.0
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.043457,
+          "importance_raw": 1616.0
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "importance_normalized": 0.042543,
+          "importance_raw": 1582.0
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "importance_normalized": 0.039719,
+          "importance_raw": 1477.0
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "importance_normalized": 0.037003,
+          "importance_raw": 1376.0
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.032674,
+          "importance_raw": 1215.0
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "importance_normalized": 0.031921,
+          "importance_raw": 1187.0
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.031248,
+          "importance_raw": 1162.0
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.03071,
+          "importance_raw": 1142.0
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.030415,
+          "importance_raw": 1131.0
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.02872,
+          "importance_raw": 1068.0
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.027564,
+          "importance_raw": 1025.0
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "importance_normalized": 0.02474,
+          "importance_raw": 920.0
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.023396,
+          "importance_raw": 870.0
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "importance_normalized": 0.023154,
+          "importance_raw": 861.0
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "importance_normalized": 0.022562,
+          "importance_raw": 839.0
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.020465,
+          "importance_raw": 761.0
+        },
+        {
+          "feature": "empty_links",
+          "category": "HTML",
+          "importance_normalized": 0.018044,
+          "importance_raw": 671.0
+        },
+        {
+          "feature": "hidden_fields",
+          "category": "HTML",
+          "importance_normalized": 0.017453,
+          "importance_raw": 649.0
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "importance_normalized": 0.016915,
+          "importance_raw": 629.0
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "importance_normalized": 0.015624,
+          "importance_raw": 581.0
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "importance_normalized": 0.015597,
+          "importance_raw": 580.0
+        },
+        {
+          "feature": "tld_length",
+          "category": "Domain",
+          "importance_normalized": 0.013957,
+          "importance_raw": 519.0
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "importance_normalized": 0.012962,
+          "importance_raw": 482.0
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "importance_normalized": 0.010864,
+          "importance_raw": 404.0
+        },
+        {
+          "feature": "total_forms",
+          "category": "HTML",
+          "importance_normalized": 0.010192,
+          "importance_raw": 379.0
+        },
+        {
+          "feature": "subdomain_count",
+          "category": "URL",
+          "importance_normalized": 0.008794,
+          "importance_raw": 327.0
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "importance_normalized": 0.008202,
+          "importance_raw": 305.0
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "importance_normalized": 0.006535,
+          "importance_raw": 243.0
+        },
+        {
+          "feature": "total_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.006346,
+          "importance_raw": 236.0
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.005943,
+          "importance_raw": 221.0
+        },
+        {
+          "feature": "email_fields",
+          "category": "HTML",
+          "importance_normalized": 0.005109,
+          "importance_raw": 190.0
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "importance_normalized": 0.005109,
+          "importance_raw": 190.0
+        },
+        {
+          "feature": "empty_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.00476,
+          "importance_raw": 177.0
+        },
+        {
+          "feature": "suspicious_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.004599,
+          "importance_raw": 171.0
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "importance_normalized": 0.004249,
+          "importance_raw": 158.0
+        },
+        {
+          "feature": "suspicious_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.002904,
+          "importance_raw": 108.0
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "importance_normalized": 0.002824,
+          "importance_raw": 105.0
+        },
+        {
+          "feature": "suspicious_keywords_title",
+          "category": "Content",
+          "importance_normalized": 0.002824,
+          "importance_raw": 105.0
+        },
+        {
+          "feature": "external_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.002447,
+          "importance_raw": 91.0
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "importance_normalized": 0.002232,
+          "importance_raw": 83.0
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "importance_normalized": 0.002071,
+          "importance_raw": 77.0
+        },
+        {
+          "feature": "meta_refresh_redirect",
+          "category": "HTML",
+          "importance_normalized": 0.00164,
+          "importance_raw": 61.0
+        },
+        {
+          "feature": "has_page_title",
+          "category": "Content",
+          "importance_normalized": 0.001049,
+          "importance_raw": 39.0
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "importance_normalized": 0.001022,
+          "importance_raw": 38.0
+        },
+        {
+          "feature": "has_ip_address",
+          "category": "URL",
+          "importance_normalized": 2.7e-05,
+          "importance_raw": 1.0
+        },
+        {
+          "feature": "double_slash_redirect",
+          "category": "URL",
+          "importance_normalized": 2.7e-05,
+          "importance_raw": 1.0
+        },
+        {
+          "feature": "non_standard_port",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "https_token_in_host",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "has_userinfo_anomaly",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        },
+        {
+          "feature": "html_available",
+          "category": "HTML",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        }
+      ],
+      "group_contributions": [
+        {
+          "category": "HTML",
+          "feature_count": 23,
+          "importance_share": 0.393186
+        },
+        {
+          "category": "URL",
+          "feature_count": 20,
+          "importance_share": 0.293148
+        },
+        {
+          "category": "Content",
+          "feature_count": 9,
+          "importance_share": 0.217636
+        },
+        {
+          "category": "Domain",
+          "feature_count": 3,
+          "importance_share": 0.096031
+        }
+      ]
+    },
+    "RF": {
+      "top_20_features": [
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.114931,
+          "importance_raw": 0.114931
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.103797,
+          "importance_raw": 0.103797
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.074638,
+          "importance_raw": 0.074638
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.06045,
+          "importance_raw": 0.06045
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.047848,
+          "importance_raw": 0.047848
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "importance_normalized": 0.045032,
+          "importance_raw": 0.045032
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.043839,
+          "importance_raw": 0.043839
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "importance_normalized": 0.042283,
+          "importance_raw": 0.042283
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "importance_normalized": 0.041787,
+          "importance_raw": 0.041787
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.030335,
+          "importance_raw": 0.030335
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "importance_normalized": 0.028656,
+          "importance_raw": 0.028656
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "importance_normalized": 0.023543,
+          "importance_raw": 0.023543
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "importance_normalized": 0.023123,
+          "importance_raw": 0.023123
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.0222,
+          "importance_raw": 0.0222
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "importance_normalized": 0.021417,
+          "importance_raw": 0.021417
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "importance_normalized": 0.021398,
+          "importance_raw": 0.021398
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.01956,
+          "importance_raw": 0.01956
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "importance_normalized": 0.01872,
+          "importance_raw": 0.01872
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.017785,
+          "importance_raw": 0.017785
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "importance_normalized": 0.016671,
+          "importance_raw": 0.016671
+        }
+      ],
+      "all_features_ranked": [
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "importance_normalized": 0.114931,
+          "importance_raw": 0.114931
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "importance_normalized": 0.103797,
+          "importance_raw": 0.103797
+        },
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.074638,
+          "importance_raw": 0.074638
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.06045,
+          "importance_raw": 0.06045
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.047848,
+          "importance_raw": 0.047848
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "importance_normalized": 0.045032,
+          "importance_raw": 0.045032
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "importance_normalized": 0.043839,
+          "importance_raw": 0.043839
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "importance_normalized": 0.042283,
+          "importance_raw": 0.042283
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "importance_normalized": 0.041787,
+          "importance_raw": 0.041787
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "importance_normalized": 0.030335,
+          "importance_raw": 0.030335
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "importance_normalized": 0.028656,
+          "importance_raw": 0.028656
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "importance_normalized": 0.023543,
+          "importance_raw": 0.023543
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "importance_normalized": 0.023123,
+          "importance_raw": 0.023123
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.0222,
+          "importance_raw": 0.0222
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "importance_normalized": 0.021417,
+          "importance_raw": 0.021417
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "importance_normalized": 0.021398,
+          "importance_raw": 0.021398
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "importance_normalized": 0.01956,
+          "importance_raw": 0.01956
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "importance_normalized": 0.01872,
+          "importance_raw": 0.01872
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "importance_normalized": 0.017785,
+          "importance_raw": 0.017785
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "importance_normalized": 0.016671,
+          "importance_raw": 0.016671
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "importance_normalized": 0.014686,
+          "importance_raw": 0.014686
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "importance_normalized": 0.01407,
+          "importance_raw": 0.01407
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "importance_normalized": 0.013347,
+          "importance_raw": 0.013347
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "importance_normalized": 0.013242,
+          "importance_raw": 0.013242
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "importance_normalized": 0.012685,
+          "importance_raw": 0.012685
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "importance_normalized": 0.011412,
+          "importance_raw": 0.011412
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "importance_normalized": 0.010408,
+          "importance_raw": 0.010408
+        },
+        {
+          "feature": "empty_links",
+          "category": "HTML",
+          "importance_normalized": 0.009778,
+          "importance_raw": 0.009778
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "importance_normalized": 0.009579,
+          "importance_raw": 0.009579
+        },
+        {
+          "feature": "total_forms",
+          "category": "HTML",
+          "importance_normalized": 0.008733,
+          "importance_raw": 0.008733
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "importance_normalized": 0.006978,
+          "importance_raw": 0.006978
+        },
+        {
+          "feature": "hidden_fields",
+          "category": "HTML",
+          "importance_normalized": 0.006921,
+          "importance_raw": 0.006921
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "importance_normalized": 0.006238,
+          "importance_raw": 0.006238
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.006099,
+          "importance_raw": 0.006099
+        },
+        {
+          "feature": "tld_length",
+          "category": "Domain",
+          "importance_normalized": 0.005833,
+          "importance_raw": 0.005833
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "importance_normalized": 0.004851,
+          "importance_raw": 0.004851
+        },
+        {
+          "feature": "total_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.0038,
+          "importance_raw": 0.0038
+        },
+        {
+          "feature": "subdomain_count",
+          "category": "URL",
+          "importance_normalized": 0.003216,
+          "importance_raw": 0.003216
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "importance_normalized": 0.002798,
+          "importance_raw": 0.002798
+        },
+        {
+          "feature": "empty_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.002582,
+          "importance_raw": 0.002582
+        },
+        {
+          "feature": "suspicious_iframes",
+          "category": "HTML",
+          "importance_normalized": 0.002458,
+          "importance_raw": 0.002458
+        },
+        {
+          "feature": "has_page_title",
+          "category": "Content",
+          "importance_normalized": 0.00211,
+          "importance_raw": 0.00211
+        },
+        {
+          "feature": "suspicious_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.001973,
+          "importance_raw": 0.001973
+        },
+        {
+          "feature": "suspicious_keywords_title",
+          "category": "Content",
+          "importance_normalized": 0.001739,
+          "importance_raw": 0.001739
+        },
+        {
+          "feature": "external_form_actions",
+          "category": "HTML",
+          "importance_normalized": 0.001534,
+          "importance_raw": 0.001534
+        },
+        {
+          "feature": "meta_refresh_redirect",
+          "category": "HTML",
+          "importance_normalized": 0.00147,
+          "importance_raw": 0.00147
+        },
+        {
+          "feature": "email_fields",
+          "category": "HTML",
+          "importance_normalized": 0.001403,
+          "importance_raw": 0.001403
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "importance_normalized": 0.001077,
+          "importance_raw": 0.001077
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "importance_normalized": 0.000353,
+          "importance_raw": 0.000353
+        },
+        {
+          "feature": "has_userinfo_anomaly",
+          "category": "URL",
+          "importance_normalized": 0.000273,
+          "importance_raw": 0.000273
+        },
+        {
+          "feature": "has_ip_address",
+          "category": "URL",
+          "importance_normalized": 0.000234,
+          "importance_raw": 0.000234
+        },
+        {
+          "feature": "double_slash_redirect",
+          "category": "URL",
+          "importance_normalized": 0.0001,
+          "importance_raw": 0.0001
+        },
+        {
+          "feature": "non_standard_port",
+          "category": "URL",
+          "importance_normalized": 7e-06,
+          "importance_raw": 7e-06
+        },
+        {
+          "feature": "html_available",
+          "category": "HTML",
+          "importance_normalized": 2e-06,
+          "importance_raw": 2e-06
+        },
+        {
+          "feature": "https_token_in_host",
+          "category": "URL",
+          "importance_normalized": 0.0,
+          "importance_raw": 0.0
+        }
+      ],
+      "group_contributions": [
+        {
+          "category": "HTML",
+          "feature_count": 23,
+          "importance_share": 0.525994
+        },
+        {
+          "category": "Content",
+          "feature_count": 9,
+          "importance_share": 0.278262
+        },
+        {
+          "category": "URL",
+          "feature_count": 20,
+          "importance_share": 0.155809
+        },
+        {
+          "category": "Domain",
+          "feature_count": 3,
+          "importance_share": 0.039935
+        }
+      ]
+    }
+  },
+  "validation_permutation_importance": {
+    "LGB": {
+      "eval_samples": 9455,
+      "n_repeats": 5,
+      "scoring": "average_precision (minority class 0 = Phishing)",
+      "top_20_permutation": [
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.020774,
+          "pr_auc_drop_std": 0.000563
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.019866,
+          "pr_auc_drop_std": 0.00111
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.019425,
+          "pr_auc_drop_std": 0.000842
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.015955,
+          "pr_auc_drop_std": 0.000376
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.013596,
+          "pr_auc_drop_std": 0.000983
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.009711,
+          "pr_auc_drop_std": 0.000756
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0095,
+          "pr_auc_drop_std": 0.000925
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.008027,
+          "pr_auc_drop_std": 0.000814
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.006106,
+          "pr_auc_drop_std": 0.000367
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005229,
+          "pr_auc_drop_std": 0.000766
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.004957,
+          "pr_auc_drop_std": 0.000278
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.004488,
+          "pr_auc_drop_std": 0.000624
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.00428,
+          "pr_auc_drop_std": 0.000298
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.004186,
+          "pr_auc_drop_std": 0.000181
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004087,
+          "pr_auc_drop_std": 0.000357
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004021,
+          "pr_auc_drop_std": 0.000422
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.003783,
+          "pr_auc_drop_std": 0.000286
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00377,
+          "pr_auc_drop_std": 0.000262
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003764,
+          "pr_auc_drop_std": 0.000389
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.00372,
+          "pr_auc_drop_std": 0.000418
+        }
+      ],
+      "all_permutation_ranked": [
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.020774,
+          "pr_auc_drop_std": 0.000563
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.019866,
+          "pr_auc_drop_std": 0.00111
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.019425,
+          "pr_auc_drop_std": 0.000842
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.015955,
+          "pr_auc_drop_std": 0.000376
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.013596,
+          "pr_auc_drop_std": 0.000983
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.009711,
+          "pr_auc_drop_std": 0.000756
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0095,
+          "pr_auc_drop_std": 0.000925
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.008027,
+          "pr_auc_drop_std": 0.000814
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.006106,
+          "pr_auc_drop_std": 0.000367
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005229,
+          "pr_auc_drop_std": 0.000766
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.004957,
+          "pr_auc_drop_std": 0.000278
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.004488,
+          "pr_auc_drop_std": 0.000624
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.00428,
+          "pr_auc_drop_std": 0.000298
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.004186,
+          "pr_auc_drop_std": 0.000181
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004087,
+          "pr_auc_drop_std": 0.000357
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004021,
+          "pr_auc_drop_std": 0.000422
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.003783,
+          "pr_auc_drop_std": 0.000286
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00377,
+          "pr_auc_drop_std": 0.000262
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003764,
+          "pr_auc_drop_std": 0.000389
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.00372,
+          "pr_auc_drop_std": 0.000418
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.003633,
+          "pr_auc_drop_std": 0.000163
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003575,
+          "pr_auc_drop_std": 0.000165
+        },
+        {
+          "feature": "subdomain_count",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003269,
+          "pr_auc_drop_std": 0.000197
+        },
+        {
+          "feature": "tld_length",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.003132,
+          "pr_auc_drop_std": 0.000225
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.003096,
+          "pr_auc_drop_std": 0.00036
+        },
+        {
+          "feature": "hidden_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.002455,
+          "pr_auc_drop_std": 0.000223
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.002431,
+          "pr_auc_drop_std": 0.000144
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001887,
+          "pr_auc_drop_std": 0.000307
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.001849,
+          "pr_auc_drop_std": 0.000104
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.00178,
+          "pr_auc_drop_std": 0.000379
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001696,
+          "pr_auc_drop_std": 0.000213
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001399,
+          "pr_auc_drop_std": 0.000395
+        },
+        {
+          "feature": "total_forms",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001182,
+          "pr_auc_drop_std": 4.6e-05
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.001045,
+          "pr_auc_drop_std": 0.000267
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.000997,
+          "pr_auc_drop_std": 0.000229
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.000774,
+          "pr_auc_drop_std": 0.000157
+        },
+        {
+          "feature": "empty_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000745,
+          "pr_auc_drop_std": 0.000147
+        },
+        {
+          "feature": "email_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00064,
+          "pr_auc_drop_std": 8e-05
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.000515,
+          "pr_auc_drop_std": 4.3e-05
+        },
+        {
+          "feature": "total_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000416,
+          "pr_auc_drop_std": 8e-05
+        },
+        {
+          "feature": "suspicious_keywords_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.000345,
+          "pr_auc_drop_std": 7.5e-05
+        },
+        {
+          "feature": "suspicious_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000277,
+          "pr_auc_drop_std": 8.7e-05
+        },
+        {
+          "feature": "suspicious_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000193,
+          "pr_auc_drop_std": 4.8e-05
+        },
+        {
+          "feature": "empty_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000171,
+          "pr_auc_drop_std": 6.6e-05
+        },
+        {
+          "feature": "external_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000143,
+          "pr_auc_drop_std": 3.7e-05
+        },
+        {
+          "feature": "has_page_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 9.6e-05,
+          "pr_auc_drop_std": 3.8e-05
+        },
+        {
+          "feature": "meta_refresh_redirect",
+          "category": "HTML",
+          "pr_auc_drop_mean": 2.8e-05,
+          "pr_auc_drop_std": 2.9e-05
+        },
+        {
+          "feature": "has_ip_address",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "double_slash_redirect",
+          "category": "URL",
+          "pr_auc_drop_mean": -0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "non_standard_port",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "https_token_in_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "has_userinfo_anomaly",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "html_available",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "pr_auc_drop_mean": -0.000157,
+          "pr_auc_drop_std": 8e-05
+        }
+      ],
+      "group_positive_drop_sum": {
+        "URL": 0.055979,
+        "HTML": 0.096431,
+        "Domain": 0.008545,
+        "Content": 0.046059
+      }
+    },
+    "XGB": {
+      "eval_samples": 9455,
+      "n_repeats": 5,
+      "scoring": "average_precision (minority class 0 = Phishing)",
+      "top_20_permutation": [
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.024214,
+          "pr_auc_drop_std": 0.000735
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.023371,
+          "pr_auc_drop_std": 0.00154
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.018703,
+          "pr_auc_drop_std": 0.000615
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.01746,
+          "pr_auc_drop_std": 0.000458
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.016372,
+          "pr_auc_drop_std": 0.001431
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.01153,
+          "pr_auc_drop_std": 0.001169
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.009936,
+          "pr_auc_drop_std": 0.000842
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.007221,
+          "pr_auc_drop_std": 0.001
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.006681,
+          "pr_auc_drop_std": 0.000493
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005931,
+          "pr_auc_drop_std": 0.000732
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005558,
+          "pr_auc_drop_std": 0.000383
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005378,
+          "pr_auc_drop_std": 0.000223
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004552,
+          "pr_auc_drop_std": 0.000312
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00433,
+          "pr_auc_drop_std": 0.000471
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.004067,
+          "pr_auc_drop_std": 0.000358
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003999,
+          "pr_auc_drop_std": 0.000535
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.003737,
+          "pr_auc_drop_std": 0.000457
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.003487,
+          "pr_auc_drop_std": 0.000293
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.00324,
+          "pr_auc_drop_std": 0.000166
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003206,
+          "pr_auc_drop_std": 0.000543
+        }
+      ],
+      "all_permutation_ranked": [
+        {
+          "feature": "external_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.024214,
+          "pr_auc_drop_std": 0.000735
+        },
+        {
+          "feature": "total_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.023371,
+          "pr_auc_drop_std": 0.00154
+        },
+        {
+          "feature": "visible_text_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.018703,
+          "pr_auc_drop_std": 0.000615
+        },
+        {
+          "feature": "empty_link_ratio",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.01746,
+          "pr_auc_drop_std": 0.000458
+        },
+        {
+          "feature": "special_char_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.016372,
+          "pr_auc_drop_std": 0.001431
+        },
+        {
+          "feature": "domain_token_in_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.01153,
+          "pr_auc_drop_std": 0.001169
+        },
+        {
+          "feature": "dot_count_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.009936,
+          "pr_auc_drop_std": 0.000842
+        },
+        {
+          "feature": "password_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.007221,
+          "pr_auc_drop_std": 0.001
+        },
+        {
+          "feature": "external_resources",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.006681,
+          "pr_auc_drop_std": 0.000493
+        },
+        {
+          "feature": "hyphen_count_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005931,
+          "pr_auc_drop_std": 0.000732
+        },
+        {
+          "feature": "slash_count_path",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005558,
+          "pr_auc_drop_std": 0.000383
+        },
+        {
+          "feature": "is_https",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.005378,
+          "pr_auc_drop_std": 0.000223
+        },
+        {
+          "feature": "button_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.004552,
+          "pr_auc_drop_std": 0.000312
+        },
+        {
+          "feature": "hidden_elements",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00433,
+          "pr_auc_drop_std": 0.000471
+        },
+        {
+          "feature": "inline_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.004067,
+          "pr_auc_drop_std": 0.000358
+        },
+        {
+          "feature": "hostname_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003999,
+          "pr_auc_drop_std": 0.000535
+        },
+        {
+          "feature": "suspicious_keywords_body",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.003737,
+          "pr_auc_drop_std": 0.000457
+        },
+        {
+          "feature": "image_count",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.003487,
+          "pr_auc_drop_std": 0.000293
+        },
+        {
+          "feature": "title_length",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.00324,
+          "pr_auc_drop_std": 0.000166
+        },
+        {
+          "feature": "path_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.003206,
+          "pr_auc_drop_std": 0.000543
+        },
+        {
+          "feature": "domain_shannon_entropy",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.003189,
+          "pr_auc_drop_std": 0.000123
+        },
+        {
+          "feature": "unrelated_domain_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.003021,
+          "pr_auc_drop_std": 0.000298
+        },
+        {
+          "feature": "tld_length",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.002846,
+          "pr_auc_drop_std": 0.000217
+        },
+        {
+          "feature": "subdomain_count",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.002795,
+          "pr_auc_drop_std": 0.000222
+        },
+        {
+          "feature": "domain_digit_ratio",
+          "category": "Domain",
+          "pr_auc_drop_mean": 0.002649,
+          "pr_auc_drop_std": 0.000476
+        },
+        {
+          "feature": "digit_ratio_url",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.002576,
+          "pr_auc_drop_std": 0.000328
+        },
+        {
+          "feature": "hidden_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.002154,
+          "pr_auc_drop_std": 0.000177
+        },
+        {
+          "feature": "external_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.002014,
+          "pr_auc_drop_std": 0.000313
+        },
+        {
+          "feature": "url_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.001988,
+          "pr_auc_drop_std": 0.000309
+        },
+        {
+          "feature": "url_shannon_entropy",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.001676,
+          "pr_auc_drop_std": 0.000433
+        },
+        {
+          "feature": "total_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001567,
+          "pr_auc_drop_std": 0.000198
+        },
+        {
+          "feature": "external_scripts",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001406,
+          "pr_auc_drop_std": 0.000257
+        },
+        {
+          "feature": "total_forms",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.001397,
+          "pr_auc_drop_std": 0.00011
+        },
+        {
+          "feature": "external_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.00118,
+          "pr_auc_drop_std": 0.000502
+        },
+        {
+          "feature": "has_meta_description",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.000935,
+          "pr_auc_drop_std": 0.000241
+        },
+        {
+          "feature": "query_length",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.000846,
+          "pr_auc_drop_std": 0.000116
+        },
+        {
+          "feature": "email_fields",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000622,
+          "pr_auc_drop_std": 0.000117
+        },
+        {
+          "feature": "suspicious_keywords_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 0.000379,
+          "pr_auc_drop_std": 9.6e-05
+        },
+        {
+          "feature": "query_param_count",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.000342,
+          "pr_auc_drop_std": 3e-05
+        },
+        {
+          "feature": "suspicious_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000251,
+          "pr_auc_drop_std": 8.6e-05
+        },
+        {
+          "feature": "suspicious_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000243,
+          "pr_auc_drop_std": 3.8e-05
+        },
+        {
+          "feature": "total_iframes",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000228,
+          "pr_auc_drop_std": 8.5e-05
+        },
+        {
+          "feature": "meta_refresh_redirect",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000209,
+          "pr_auc_drop_std": 1.5e-05
+        },
+        {
+          "feature": "empty_links",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000183,
+          "pr_auc_drop_std": 0.000196
+        },
+        {
+          "feature": "external_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.000153,
+          "pr_auc_drop_std": 4e-05
+        },
+        {
+          "feature": "empty_form_actions",
+          "category": "HTML",
+          "pr_auc_drop_mean": 4.4e-05,
+          "pr_auc_drop_std": 9e-05
+        },
+        {
+          "feature": "has_page_title",
+          "category": "Content",
+          "pr_auc_drop_mean": 2.8e-05,
+          "pr_auc_drop_std": 5.8e-05
+        },
+        {
+          "feature": "has_ip_address",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "is_shortener",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "double_slash_redirect",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "non_standard_port",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "https_token_in_host",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "has_userinfo_anomaly",
+          "category": "URL",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "html_available",
+          "category": "HTML",
+          "pr_auc_drop_mean": 0.0,
+          "pr_auc_drop_std": 0.0
+        },
+        {
+          "feature": "has_at_symbol",
+          "category": "URL",
+          "pr_auc_drop_mean": -0.000722,
+          "pr_auc_drop_std": 9.3e-05
+        }
+      ],
+      "group_positive_drop_sum": {
+        "URL": 0.060604,
+        "HTML": 0.102017,
+        "Domain": 0.008684,
+        "Content": 0.046592
+      }
+    }
+  },
+  "correlated_pairs_abs_r_ge_0_80": [
+    {
+      "feature_a": "has_ip_address",
+      "feature_b": "has_userinfo_anomaly",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "external_scripts",
+      "feature_b": "unrelated_domain_scripts",
+      "abs_pearson_r": 0.9842
+    },
+    {
+      "feature_a": "external_form_actions",
+      "feature_b": "suspicious_form_actions",
+      "abs_pearson_r": 0.9514
+    },
+    {
+      "feature_a": "total_scripts",
+      "feature_b": "external_scripts",
+      "abs_pearson_r": 0.9431
+    },
+    {
+      "feature_a": "total_scripts",
+      "feature_b": "unrelated_domain_scripts",
+      "abs_pearson_r": 0.9189
+    },
+    {
+      "feature_a": "total_iframes",
+      "feature_b": "suspicious_iframes",
+      "abs_pearson_r": 0.9089
+    },
+    {
+      "feature_a": "total_iframes",
+      "feature_b": "external_iframes",
+      "abs_pearson_r": 0.897
+    },
+    {
+      "feature_a": "external_scripts",
+      "feature_b": "external_resources",
+      "abs_pearson_r": 0.8798
+    },
+    {
+      "feature_a": "external_iframes",
+      "feature_b": "suspicious_iframes",
+      "abs_pearson_r": 0.8741
+    },
+    {
+      "feature_a": "unrelated_domain_scripts",
+      "feature_b": "external_resources",
+      "abs_pearson_r": 0.8668
+    },
+    {
+      "feature_a": "total_scripts",
+      "feature_b": "external_resources",
+      "abs_pearson_r": 0.8536
+    },
+    {
+      "feature_a": "url_length",
+      "feature_b": "query_length",
+      "abs_pearson_r": 0.8449
+    },
+    {
+      "feature_a": "url_length",
+      "feature_b": "special_char_count_url",
+      "abs_pearson_r": 0.8139
+    }
+  ]
+}

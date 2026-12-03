@@ -1,0 +1,15 @@
+{
+  "phase3b_hashes_verified_unchanged": {
+    "selected_phase3b_candidate.joblib": "1956590e5c9514448eadafdc80b120ec6c783ab9b35f26c10fa462ab820cee02",
+    "selected_features.json": "95ec8f2f57e7026590f389e89b03cc0e9e3af16fcc0affd94ba8ad09553dac3e",
+    "threshold_config.json": "b086d5ad84a4d43ebeef9a37487606dc4c75a916f3115cdca397daace22103c0"
+  },
+  "global_plots": {
+    "shap_summary_beeswarm": "combined_ml\\reports\\phase3c\\plots\\shap_summary_beeswarm.png",
+    "shap_global_bar": "combined_ml\\reports\\phase3c\\plots\\shap_global_bar.png",
+    "shap_group_contributions": "combined_ml\\reports\\phase3c\\plots\\shap_group_contributions.png"
+  },
+  "local_plot": "combined_ml\\reports\\phase3c\\plots\\local_shap_quadrants.png",
+  "robustness_plot": "combined_ml\\reports\\phase3c\\plots\\robustness_degradation_plot.png",
+  "cross_source_plot": "combined_ml\\reports\\phase3c\\plots\\cross_source_shap_comparison.png"
+}

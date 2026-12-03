@@ -1,0 +1,27 @@
+{
+  "pipeline_mode": "combined_router",
+  "model_version": "phase4-v1.0",
+  "combined_model": {
+    "name": "PhishGuard Combined LightGBM",
+    "model_path": "combined_ml/models/phase3b/selected_phase3b_candidate.joblib",
+    "features_path": "combined_ml/results/phase3b/selected_features.json",
+    "threshold_path": "combined_ml/results/phase3b/threshold_config.json",
+    "default_threshold": 0.50,
+    "feature_set": "all_55"
+  },
+  "fallback_model": {
+    "name": "PhishGuard URL-Only Fallback LightGBM",
+    "model_path": "combined_ml/models/phase3d/selected_fallback_model.joblib",
+    "config_path": "combined_ml/results/phase3d/fallback_threshold_config.json",
+    "default_threshold": 0.65,
+    "feature_set": "url_domain_23"
+  },
+  "dom_completeness": {
+    "min_links": 1,
+    "min_forms": 1,
+    "min_scripts": 1,
+    "min_visible_text_chars": 50
+  },
+  "uncertainty_band_half_width": 0.10,
+  "shap_top_k": 10
+}
