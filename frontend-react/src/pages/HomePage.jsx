@@ -43,7 +43,7 @@ const KEY_FEATURES = [
     icon: Cpu,
     title: 'Dual Production LightGBM Router',
     description:
-      'Pairs the 55-feature Combined LightGBM (95.46% test accuracy, threshold 0.50) with the 23-feature URL-Only Fallback LightGBM (88.31% test accuracy, threshold 0.65), plus legacy url11 rollback.',
+      'Pairs the 55-feature Combined LightGBM (95.46% test accuracy, threshold 0.50) with the 23-feature URL-Only Fallback LightGBM (88.31% test accuracy, threshold 0.65).',
   },
   {
     icon: Zap,
@@ -59,9 +59,9 @@ const KEY_FEATURES = [
   },
   {
     icon: BarChart3,
-    title: 'Separated Benchmark Dashboard',
+    title: 'Production Evaluation Dashboard',
     description:
-      'Evaluates Combined 55f and Fallback 23f on 62,976 domain-grouped samples (9,445 held-out test) separately from the preserved 8-model UCI url11 benchmark.',
+      'Evaluates Combined 55f and Fallback 23f LightGBM models on 62,976 domain-grouped samples (9,445 held-out test) across PR-AUC, ROC-AUC, Recall, F1, and FPR.',
   },
   {
     icon: Layers,
@@ -73,7 +73,7 @@ const KEY_FEATURES = [
     icon: SlidersHorizontal,
     title: '55f / 23f Feature Explorer',
     description:
-      'Documents all 23 URL/domain lexical features, 23 HTML structure/redirect signals, and 9 page content features alongside the preserved legacy 30-feature UCI catalog.',
+      'Documents all 20 URL lexical features, 3 domain lexical features, 23 HTML structure/redirect signals, and 9 website content features across both production models.',
   },
 ];
 
@@ -86,16 +86,14 @@ export default function HomePage({
   modelsError,
   onRetry,
 }) {
-  const isCombinedRouter = (health?.pipeline_mode || modelsData?.pipeline_mode) === 'combined_router';
   const datasetSamples = modelsData?.dataset_samples
     ? modelsData.dataset_samples.toLocaleString()
-    : isCombinedRouter
-    ? '62,976'
-    : '11,055';
-  const legacyModelCount = health?.models_loaded ?? modelsData?.models?.length ?? 8;
-  const featureCount = health?.feature_count ?? modelsData?.feature_count ?? (isCombinedRouter ? 55 : 11);
+    : '62,976';
+  const trainSamples = (modelsData?.combined_dataset?.train_samples ?? modelsData?.train_samples ?? 44076).toLocaleString();
+  const testSamples = (modelsData?.combined_dataset?.test_samples ?? modelsData?.test_samples ?? 9445).toLocaleString();
+  const featureCount = health?.combined_feature_count ?? modelsData?.feature_count ?? 55;
   const fallbackFeatureCount = health?.fallback_feature_count ?? modelsData?.fallback_feature_count ?? 23;
-  const shapModel = health?.shap_model || (isCombinedRouter ? 'PhishGuard Combined LightGBM' : 'Random Forest');
+  const shapModel = health?.shap_model || 'PhishGuard Combined LightGBM';
 
   return (
     <div className="fade-up">
@@ -125,9 +123,7 @@ export default function HomePage({
             </Link>
           </div>
           <div className="hero-trust-strip">
-            <span className="tag teal">
-              {isCombinedRouter ? 'Combined (55f) + Fallback (23f)' : '8 Legacy URL11 Models'}
-            </span>
+            <span className="tag teal">Combined (55f) + Fallback (23f)</span>
             <span className="tag cyan">SSRF-Safe HTML Inspection</span>
             <span className="tag">SHAP TreeExplainer</span>
           </div>
@@ -155,33 +151,30 @@ export default function HomePage({
           ) : (
             <div className="grid-4">
               <div className="metric-tile accent-top-teal">
-                <div className="metric-label">
-                  {isCombinedRouter ? 'Combined Clean Samples' : 'UCI Dataset Samples'}
-                </div>
+                <div className="metric-label">Combined Clean Samples</div>
                 <div className="metric-value" style={{ color: 'var(--teal)' }}>
                   {datasetSamples}
                 </div>
                 <div className="metric-sub">
-                  {modelsData?.train_samples?.toLocaleString()} train /{' '}
-                  {modelsData?.test_samples?.toLocaleString()} test
+                  {trainSamples} train / {testSamples} test
                 </div>
               </div>
 
               <div className="metric-tile accent-top-cyan">
                 <div className="metric-label">Active Production Router</div>
                 <div className="metric-value" style={{ color: 'var(--cyan)', fontSize: '20px' }}>
-                  {isCombinedRouter ? '2 LightGBM' : `${health?.models_loaded ?? 8} UCI`}
+                  2 LightGBM
                 </div>
-                <div className="metric-sub">Primary: {health?.best_model || 'Combined LightGBM'}</div>
+                <div className="metric-sub">Primary: {health?.best_model || 'PhishGuard Combined LightGBM'}</div>
               </div>
 
               <div className="metric-tile accent-top-blue">
                 <div className="metric-label">Routed Features</div>
                 <div className="metric-value">
-                  {isCombinedRouter ? `${featureCount} / ${fallbackFeatureCount}` : featureCount}
+                  {featureCount} / {fallbackFeatureCount}
                 </div>
                 <div className="metric-sub">
-                  Mode: <span className="mono">{health?.pipeline_mode || 'combined_router'}</span>
+                  55f Combined · 23f URL Fallback
                 </div>
               </div>
 
@@ -265,7 +258,7 @@ export default function HomePage({
               </Link>
               <Link to="/features" className="btn-secondary">
                 <SlidersHorizontal size={16} aria-hidden="true" />
-                <span>{isCombinedRouter ? 'Browse 55 Production Features' : 'Browse 30 UCI Features'}</span>
+                <span>Browse 55 Production Features</span>
               </Link>
             </div>
           </div>
@@ -302,11 +295,8 @@ export default function HomePage({
             Ready to Inspect a Suspicious Link?
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-            Run real-time inference across{' '}
-            {isCombinedRouter
-              ? 'the 55-feature Combined and 23-feature URL Fallback LightGBM models'
-              : `all ${legacyModelCount} trained classifiers`}{' '}
-            and inspect live SHAP attributions.
+            Run real-time inference across the 55-feature Combined and 23-feature URL Fallback
+            LightGBM models and inspect live SHAP attributions.
           </p>
         </div>
         <div className="hero-cta-row">

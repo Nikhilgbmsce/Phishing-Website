@@ -15,7 +15,7 @@ import { usePrediction } from '../context/PredictionContext';
 import '../styles/phase3.css';
 
 function getFeatureCategoryLabel(featureName) {
-  return COMBINED_FEATURE_CATEGORY_MAP[featureName] || 'UCI URL-11';
+  return COMBINED_FEATURE_CATEGORY_MAP[featureName] || 'URL & Domain';
 }
 
 export default function ExplainabilityPage({

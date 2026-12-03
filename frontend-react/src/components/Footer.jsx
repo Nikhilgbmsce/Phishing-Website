@@ -3,7 +3,7 @@ import './Footer.css';
 
 export default function Footer({ health }) {
   const modeInfo = health
-    ? `Pipeline: ${health.pipeline_mode} (${health.feature_count} features) · Best Model: ${health.best_model} · ${health.models_loaded} Models Loaded`
+    ? `Production Router: 55-Feature Combined & 23-Feature URL-Only Fallback · Primary: ${health.best_model}`
     : 'Backend connection pending · Flask API at http://127.0.0.1:5000';
 
   return (
@@ -15,8 +15,7 @@ export default function Footer({ health }) {
           </div>
           <div className="footer-meta">{modeInfo}</div>
           <div className="footer-meta">
-            Stack: React 18 · Vite · React Router · Axios · Recharts · Python Flask · scikit-learn ·
-            XGBoost · LightGBM · SHAP
+            Stack: React 18 · Vite · React Router · Axios · Recharts · Python Flask · LightGBM · SHAP
           </div>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">

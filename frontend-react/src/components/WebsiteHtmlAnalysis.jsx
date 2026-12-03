@@ -401,7 +401,7 @@ function WebsiteHtmlAnalysis({ websiteAnalysis, websiteAnalysisError }) {
         <ShieldCheck size={15} color="var(--teal)" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
         <span>
           {websiteAnalysis?.ml_scope_note ||
-            'HTML features are displayed as an independent evidence layer and do not alter the trained 11-feature UCI Random Forest model or SHAP explanations.'}
+            'HTML inspection provides independent domain, form, link, script, and redirect evidence alongside the 55-feature Combined LightGBM and 23-feature URL-Only Fallback LightGBM SHAP explanations.'}
         </span>
       </div>
     </div>

@@ -76,9 +76,8 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
           URL <span>Analyzer</span>
         </h1>
         <p className="page-subtitle">
-          Extract {health?.feature_count ?? 11} live URL features across{' '}
-          {health?.models_loaded ?? 8} trained ML models with SHAP explanations, plus SSRF-safe
-          live webpage HTML structure inspection.
+          Analyze URLs through the 55-feature Combined LightGBM and 23-feature URL-Only Fallback
+          LightGBM models with SHAP explanations and SSRF-safe live webpage HTML inspection.
         </p>
       </div>
 
@@ -217,7 +216,7 @@ export default function AnalyzerPage({ health, healthError, onRetryHealth }) {
                     ? `Incomplete DOM Fallback (${latestResult.feature_count} URL features)`
                     : latestResult.analysis_mode === 'url_only_fallback'
                     ? `URL-Only Fallback (${latestResult.feature_count} features)`
-                    : `${latestResult.pipeline_mode} (${latestResult.feature_count} features)`}
+                    : `Production LightGBM (${latestResult.feature_count} features)`}
                 </span>
                 <span className="tag cyan">
                   HTML: {latestResult.html_available ? 'Inspected' : 'Unavailable'}

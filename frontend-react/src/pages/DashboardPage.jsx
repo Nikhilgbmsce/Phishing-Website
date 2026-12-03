@@ -4,9 +4,9 @@ import {
   Award,
   Database,
   Cpu,
-  Clock,
   Layers,
   TrendingUp,
+  GitBranch,
 } from 'lucide-react';
 import {
   BarChart,
@@ -54,23 +54,15 @@ export default function DashboardPage({
   modelsError,
   onRetryModels,
 }) {
-  const models = useMemo(
-    () => (Array.isArray(modelsData?.models) ? modelsData.models : []),
-    [modelsData]
-  );
   const productionModels = useMemo(
     () => (Array.isArray(modelsData?.production_models) ? modelsData.production_models : []),
     [modelsData]
   );
   const combinedDataset = modelsData?.combined_dataset || null;
-  const legacyUci = modelsData?.legacy_uci || null;
-  const primaryProd = productionModels.find((m) => m.role === 'primary_combined') || productionModels[0] || null;
-  const fallbackProd = productionModels.find((m) => m.role === 'url_only_fallback') || productionModels[1] || null;
-
-  const bestLegacyModel = useMemo(
-    () => models.find((m) => m.is_best) || models[0] || null,
-    [models]
-  );
+  const primaryProd =
+    productionModels.find((m) => m.role === 'primary_combined') || productionModels[0] || null;
+  const fallbackProd =
+    productionModels.find((m) => m.role === 'url_only_fallback') || productionModels[1] || null;
 
   const hasCombinedClassCounts =
     typeof combinedDataset?.legitimate_samples === 'number' &&
@@ -88,36 +80,17 @@ export default function DashboardPage({
     [productionModels]
   );
 
-  const accuracyChartData = useMemo(
+  const discriminationChartData = useMemo(
     () =>
-      models.map((m) => ({
-        name: m.short || m.name,
-        fullName: m.name,
-        'CV Acc (%)': Number(((m.cv_acc || 0) * 100).toFixed(2)),
-        'Test Acc (%)': Number(((m.test_acc || 0) * 100).toFixed(2)),
+      productionModels.map((pm) => ({
+        name: pm.feature_count === 55 ? 'Combined (55f)' : 'URL Fallback (23f)',
+        fullName: pm.name,
+        'ROC-AUC': Number((pm.roc_auc || 0).toFixed(4)),
+        'PR-AUC': Number((pm.pr_auc || 0).toFixed(4)),
+        'Phish F1': Number((pm.f1_score || 0).toFixed(4)),
+        'Phish Prec': Number((pm.precision || 0).toFixed(4)),
       })),
-    [models]
-  );
-
-  const aucChartData = useMemo(
-    () =>
-      models.map((m) => ({
-        name: m.short || m.name,
-        fullName: m.name,
-        'CV AUC': Number((m.cv_auc || 0).toFixed(4)),
-        'Test AUC': Number((m.test_auc || 0).toFixed(4)),
-      })),
-    [models]
-  );
-
-  const timeChartData = useMemo(
-    () =>
-      models.map((m) => ({
-        name: m.short || m.name,
-        fullName: m.name,
-        'Train Time (s)': Number((m.train_time || 0).toFixed(3)),
-      })),
-    [models]
+    [productionModels]
   );
 
   return (
@@ -125,29 +98,29 @@ export default function DashboardPage({
       <div className="page-header">
         <div className="page-kicker">
           <BarChart3 size={14} aria-hidden="true" />
-          <span>Model Performance Dashboard · GET /models</span>
+          <span>Production Evaluation Dashboard · 55f Combined &amp; 23f Fallback</span>
         </div>
         <h1 className="page-title">
-          ML Evaluation <span>Dashboard</span>
+          Production ML <span>Dashboard</span>
         </h1>
         <p className="page-subtitle">
-          Genuine 5-fold cross-validation and held-out test performance across all trained models,
-          served directly from the Flask backend.
+          Held-out domain-disjoint evaluation metrics for the active PhishGuard Combined LightGBM
+          (55 features) and URL-Only Fallback LightGBM (23 features) production models.
         </p>
       </div>
 
       {modelsLoading ? (
-        <LoadingCard message="Loading evaluation metrics and dataset statistics from GET /models..." />
+        <LoadingCard message="Loading production model evaluation metrics from GET /models..." />
       ) : modelsError ? (
         <ErrorCard
           title="Unable to Load Model Dashboard"
           message={modelsError}
           onRetry={onRetryModels}
         />
-      ) : models.length === 0 && productionModels.length === 0 ? (
+      ) : productionModels.length === 0 ? (
         <div className="state-box">
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-            No model evaluation metrics were returned by the backend.
+            No production model evaluation metrics were returned by the backend.
           </p>
         </div>
       ) : (
@@ -161,12 +134,12 @@ export default function DashboardPage({
                   ? combinedDataset.total_samples.toLocaleString()
                   : typeof modelsData?.dataset_samples === 'number'
                   ? modelsData.dataset_samples.toLocaleString()
-                  : 'Unavailable'}
+                  : '62,976'}
               </div>
               <div className="metric-sub">
                 {combinedDataset
                   ? `${combinedDataset.train_samples.toLocaleString()} train / ${combinedDataset.val_samples.toLocaleString()} val / ${combinedDataset.test_samples.toLocaleString()} test`
-                  : 'Split details unavailable'}
+                  : 'Domain-disjoint splits'}
               </div>
             </div>
 
@@ -178,7 +151,9 @@ export default function DashboardPage({
                     {combinedDataset.legitimate_samples.toLocaleString()} /{' '}
                     {combinedDataset.phishing_samples.toLocaleString()}
                   </div>
-                  <div className="metric-sub">Legitimate vs. Phishing ({combinedDataset.unique_domains.toLocaleString()} domains)</div>
+                  <div className="metric-sub">
+                    Legitimate vs. Phishing ({combinedDataset.unique_domains.toLocaleString()} domains)
+                  </div>
                 </>
               ) : (
                 <>
@@ -193,11 +168,9 @@ export default function DashboardPage({
             <div className="metric-tile accent-top-blue">
               <div className="metric-label">Active Production Router</div>
               <div className="metric-value" style={{ color: 'var(--cyan)' }}>
-                {productionModels.length} Models
+                {productionModels.length} LightGBM
               </div>
-              <div className="metric-sub">
-                55f Combined (th=0.50) · 23f URL Fallback (th=0.65)
-              </div>
+              <div className="metric-sub">55f Combined (th=0.50) · 23f URL Fallback (th=0.65)</div>
             </div>
 
             <div className="metric-tile accent-top-purple">
@@ -213,18 +186,18 @@ export default function DashboardPage({
             </div>
           </section>
 
-          {/* PRODUCTION DUAL-MODEL COMPARISON BANNER & SECTION */}
+          {/* PRIMARY PRODUCTION MODEL HIGHLIGHT BANNER */}
           {primaryProd && (
             <section className="highlight-banner">
               <div>
                 <div className="tag teal" style={{ marginBottom: '8px' }}>
-                  <Award size={12} aria-hidden="true" /> Active Production Model (Held-Out Domain-Disjoint Test)
+                  <Award size={12} aria-hidden="true" /> Active Primary Model (Held-Out Domain-Disjoint Test)
                 </div>
                 <h2 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '4px' }}>
                   {primaryProd.name}
                 </h2>
                 <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  {primaryProd.split_name || 'Domain-disjoint held-out test'} · Threshold{' '}
+                  {primaryProd.split_name || 'Held-out domain-disjoint test split (n = 9,445)'} · Threshold{' '}
                   <span className="mono">{primaryProd.threshold.toFixed(2)}</span> · Version{' '}
                   <span className="mono">{primaryProd.model_version}</span>
                 </p>
@@ -263,105 +236,28 @@ export default function DashboardPage({
             </section>
           )}
 
-          {productionModels.length > 0 && (
-            <section className="grid-2" style={{ marginBottom: '26px' }}>
-              <div className="saas-card">
-                <div className="card-heading">
-                  <TrendingUp size={15} aria-hidden="true" />
-                  <span>Production Models: 55-Feature Combined vs 23-Feature Fallback</span>
-                </div>
-                <div className="chart-card-box" role="img" aria-label="Comparison of 55-feature combined model and 23-feature fallback model on held-out test split">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={prodChartData} margin={{ top: 10, right: 16, left: -8, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.14)" />
-                      <XAxis dataKey="name" interval={0} tick={{ fill: '#e2e8f0', fontSize: 11 }} stroke="#1e2d4d" />
-                      <YAxis domain={[50, 100]} tick={{ fill: '#cbd5e1', fontSize: 11 }} stroke="#1e2d4d" />
-                      <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
-                      <Legend wrapperStyle={{ fontSize: '12px' }} />
-                      <Bar dataKey="Test Acc (%)" fill="#00d4aa" radius={[4, 4, 0, 0]} barSize={24} />
-                      <Bar dataKey="Phish Recall (%)" fill="#06b6d4" radius={[4, 4, 0, 0]} barSize={24} />
-                      <Bar dataKey="PR-AUC (%)" fill="#8b5cf6" radius={[4, 4, 0, 0]} barSize={24} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              <div className="saas-card">
-                <div className="card-heading">
-                  <Database size={15} aria-hidden="true" />
-                  <span>Production Schema &amp; Threshold Comparison (n = 9,445 Test)</span>
-                </div>
-                <div className="data-table-wrap">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>Role &amp; Model</th>
-                        <th>Features</th>
-                        <th>Threshold</th>
-                        <th>Test Acc</th>
-                        <th>PR-AUC</th>
-                        <th>Recall</th>
-                        <th>FPR</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {productionModels.map((pm) => (
-                        <tr key={pm.role} className={pm.role === 'primary_combined' ? 'best-row' : ''}>
-                          <td>
-                            <div style={{ fontWeight: 700 }}>{pm.name}</div>
-                            <span className={`tag ${pm.role === 'primary_combined' ? 'teal' : 'cyan'}`} style={{ marginTop: '4px' }}>
-                              {pm.feature_set}
-                            </span>
-                          </td>
-                          <td className="mono">{pm.feature_count}</td>
-                          <td className="mono">{pm.threshold.toFixed(2)}</td>
-                          <td className="mono" style={{ color: 'var(--teal)' }}>{fmtPct(pm.accuracy)}</td>
-                          <td className="mono">{fmtNum(pm.pr_auc)}</td>
-                          <td className="mono">{fmtPct(pm.recall)}</td>
-                          <td className="mono">{fmtPct(pm.fpr)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '12px' }}>
-                  {fallbackProd
-                    ? `Fallback model achieves ${fmtPct(fallbackProd.accuracy)} accuracy (${fmtNum(fallbackProd.pr_auc)} PR-AUC) on URL+Domain features alone when live HTML is blocked or incomplete, whereas full 55-feature HTML+URL analysis reaches ${fmtPct(primaryProd?.accuracy)} accuracy (${fmtNum(primaryProd?.pr_auc)} PR-AUC) with half the false-positive rate.`
-                    : ''}
-                </p>
-              </div>
-            </section>
-          )}
-
-          {/* SEPARATED LEGACY UCI 11-FEATURE BENCHMARK */}
-          <section style={{ marginBottom: '14px' }}>
-            <div className="section-divider-label">
-              <Layers size={14} aria-hidden="true" />
-              <span>
-                Preserved Legacy UCI Benchmark (url11 · n ={' '}
-                {legacyUci?.dataset_samples?.toLocaleString() || '11,055'} random 80/20 split ·
-                Non-Comparable to Combined Test Set)
-              </span>
-            </div>
-          </section>
-
-          {/* Charts Grid: Accuracy & AUC */}
+          {/* PRODUCTION DUAL-MODEL COMPARISON CHARTS */}
           <section className="grid-2" style={{ marginBottom: '22px' }}>
             <div className="saas-card">
               <div className="card-heading">
                 <TrendingUp size={15} aria-hidden="true" />
-                <span>Model Accuracy Comparison (%)</span>
+                <span>Accuracy, Recall &amp; PR-AUC: 55f Combined vs 23f Fallback (%)</span>
               </div>
-              <div className="chart-card-box" role="img" aria-label="Bar chart comparing CV and Test accuracy across models">
+              <div
+                className="chart-card-box"
+                role="img"
+                aria-label="Comparison of 55-feature combined model and 23-feature fallback model percentages on held-out test split"
+              >
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={accuracyChartData} margin={{ top: 10, right: 16, left: -8, bottom: 5 }}>
+                  <BarChart data={prodChartData} margin={{ top: 10, right: 16, left: -8, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.14)" />
                     <XAxis dataKey="name" interval={0} tick={{ fill: '#e2e8f0', fontSize: 11 }} stroke="#1e2d4d" />
                     <YAxis domain={[50, 100]} tick={{ fill: '#cbd5e1', fontSize: 11 }} stroke="#1e2d4d" />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="CV Acc (%)" fill="#06b6d4" radius={[4, 4, 0, 0]} barSize={18} />
-                    <Bar dataKey="Test Acc (%)" fill="#00d4aa" radius={[4, 4, 0, 0]} barSize={18} />
+                    <Bar dataKey="Test Acc (%)" fill="#00d4aa" radius={[4, 4, 0, 0]} barSize={24} />
+                    <Bar dataKey="Phish Recall (%)" fill="#06b6d4" radius={[4, 4, 0, 0]} barSize={24} />
+                    <Bar dataKey="PR-AUC (%)" fill="#8b5cf6" radius={[4, 4, 0, 0]} barSize={24} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -370,68 +266,151 @@ export default function DashboardPage({
             <div className="saas-card">
               <div className="card-heading">
                 <Cpu size={15} aria-hidden="true" />
-                <span>Model ROC-AUC Comparison</span>
+                <span>ROC-AUC, PR-AUC, F1 &amp; Precision Comparison</span>
               </div>
-              <div className="chart-card-box" role="img" aria-label="Bar chart comparing CV and Test ROC-AUC across models">
+              <div
+                className="chart-card-box"
+                role="img"
+                aria-label="Comparison of ROC-AUC, PR-AUC, Phishing F1, and Precision between 55-feature Combined and 23-feature Fallback models"
+              >
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={aucChartData} margin={{ top: 10, right: 16, left: -4, bottom: 5 }}>
+                  <BarChart data={discriminationChartData} margin={{ top: 10, right: 16, left: -4, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.14)" />
                     <XAxis dataKey="name" interval={0} tick={{ fill: '#e2e8f0', fontSize: 11 }} stroke="#1e2d4d" />
-                    <YAxis domain={[0.85, 1]} tick={{ fill: '#cbd5e1', fontSize: 11 }} stroke="#1e2d4d" />
+                    <YAxis domain={[0.6, 1]} tick={{ fill: '#cbd5e1', fontSize: 11 }} stroke="#1e2d4d" />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="CV AUC" fill="#8b5cf6" radius={[4, 4, 0, 0]} barSize={18} />
-                    <Bar dataKey="Test AUC" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={18} />
+                    <Bar dataKey="ROC-AUC" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={20} />
+                    <Bar dataKey="PR-AUC" fill="#8b5cf6" radius={[4, 4, 0, 0]} barSize={20} />
+                    <Bar dataKey="Phish F1" fill="#00d4aa" radius={[4, 4, 0, 0]} barSize={20} />
+                    <Bar dataKey="Phish Prec" fill="#06b6d4" radius={[4, 4, 0, 0]} barSize={20} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
           </section>
 
-          {/* Training Time & Dataset Information */}
-          <section className="grid-2" style={{ marginBottom: '22px' }}>
+          {/* COMPLETE PRODUCTION EVALUATION TABLE */}
+          <section className="saas-card" style={{ marginBottom: '22px' }}>
+            <div className="card-heading">
+              <Database size={15} aria-hidden="true" />
+              <span>Production Model Evaluation Metrics (n = {combinedDataset?.test_samples?.toLocaleString() || '9,445'} Held-Out Domain-Disjoint Test)</span>
+            </div>
+            <div className="data-table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Role &amp; Model</th>
+                    <th>Features</th>
+                    <th>Threshold</th>
+                    <th>Test Acc</th>
+                    <th>ROC-AUC</th>
+                    <th>PR-AUC</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                    <th>FPR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {productionModels.map((pm) => (
+                    <tr key={pm.role} className={pm.role === 'primary_combined' ? 'best-row' : ''}>
+                      <td>
+                        <div style={{ fontWeight: 700 }}>
+                          {pm.name}
+                          {pm.role === 'primary_combined' && (
+                            <span className="tag teal" style={{ marginLeft: '6px' }}>
+                              Primary
+                            </span>
+                          )}
+                          {pm.role === 'url_only_fallback' && (
+                            <span className="tag cyan" style={{ marginLeft: '6px' }}>
+                              Fallback
+                            </span>
+                          )}
+                        </div>
+                        <span className="tag mono" style={{ marginTop: '4px' }}>
+                          {pm.feature_set}
+                        </span>
+                      </td>
+                      <td className="mono">{pm.feature_count}</td>
+                      <td className="mono">{pm.threshold.toFixed(2)}</td>
+                      <td className="mono" style={{ color: 'var(--teal)' }}>
+                        {fmtPct(pm.accuracy)}
+                      </td>
+                      <td className="mono">{fmtNum(pm.roc_auc)}</td>
+                      <td className="mono">{fmtNum(pm.pr_auc)}</td>
+                      <td className="mono">{fmtNum(pm.precision)}</td>
+                      <td className="mono">{fmtPct(pm.recall)}</td>
+                      <td className="mono">{fmtNum(pm.f1_score)}</td>
+                      <td className="mono">{fmtPct(pm.fpr)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '12px' }}>
+              {fallbackProd
+                ? `${primaryProd?.name || 'PhishGuard Combined LightGBM'} (55 features) reaches ${fmtPct(primaryProd?.accuracy)} test accuracy (${fmtNum(primaryProd?.pr_auc)} PR-AUC, ${fmtPct(primaryProd?.fpr)} FPR) when static HTML DOM structure is available, while ${fallbackProd.name} (23 URL + domain lexical features) sustains ${fmtPct(fallbackProd.accuracy)} accuracy (${fmtNum(fallbackProd.pr_auc)} PR-AUC) whenever HTML inspection is blocked, times out, or encounters an incomplete SPA shell.`
+                : ''}
+            </p>
+          </section>
+
+          {/* PRODUCTION ROUTING & SCHEMA ARCHITECTURE */}
+          <section className="grid-2">
             <div className="saas-card">
               <div className="card-heading">
-                <Clock size={15} aria-hidden="true" />
-                <span>Model Training &amp; CV Time (Seconds)</span>
+                <GitBranch size={15} aria-hidden="true" />
+                <span>Three-Regime Live Inference Routing</span>
               </div>
-              <div className="chart-card-box" role="img" aria-label="Bar chart comparing training time in seconds across models">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={timeChartData} margin={{ top: 10, right: 16, left: -8, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.14)" />
-                    <XAxis dataKey="name" interval={0} tick={{ fill: '#e2e8f0', fontSize: 11 }} stroke="#1e2d4d" />
-                    <YAxis tick={{ fill: '#cbd5e1', fontSize: 11 }} stroke="#1e2d4d" />
-                    <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
-                    <Bar dataKey="Train Time (s)" fill="#f59e0b" radius={[4, 4, 0, 0]} barSize={24} />
-                  </BarChart>
-                </ResponsiveContainer>
+              <div className="encoding-list">
+                <div className="encoding-row">
+                  <span className="encoding-code" style={{ color: 'var(--teal)' }}>
+                    Case A
+                  </span>
+                  <span>
+                    Meaningful static HTML extracted safely (non-JS BeautifulSoup) → routes to{' '}
+                    <strong>55-feature Combined LightGBM</strong> (threshold 0.50).
+                  </span>
+                </div>
+                <div className="encoding-row">
+                  <span className="encoding-code" style={{ color: 'var(--cyan)' }}>
+                    Case B
+                  </span>
+                  <span>
+                    HTTP error, timeout, SSRF guard block, non-HTML MIME, or <span className="mono">include_html=false</span> →
+                    routes cleanly to <strong>23-feature URL-Only Fallback LightGBM</strong> (threshold 0.65).
+                  </span>
+                </div>
+                <div className="encoding-row">
+                  <span className="encoding-code" style={{ color: 'var(--warn)' }}>
+                    Case C
+                  </span>
+                  <span>
+                    Empty or client-rendered SPA shell detected → routes to <strong>23-feature Fallback LightGBM</strong>{' '}
+                    and flags explicit Incomplete DOM Uncertainty.
+                  </span>
+                </div>
               </div>
             </div>
 
             <div className="saas-card">
               <div className="card-heading">
-                <Database size={15} aria-hidden="true" />
-                <span>Legacy Benchmark Schema (url11)</span>
+                <Layers size={15} aria-hidden="true" />
+                <span>Production Feature Allocation (55 Total / 23 Fallback)</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13.5px' }}>
                 <div>
                   <span style={{ color: 'var(--muted)' }}>Dataset Source:</span>{' '}
-                  <strong>{legacyUci?.name || 'UCI Phishing Websites Dataset (url11)'}</strong>
+                  <strong>{combinedDataset?.name || 'Combined CompPhish + Ariyadasa Clean Dataset'}</strong>
                 </div>
                 <div>
-                  <span style={{ color: 'var(--muted)' }}>Split Breakdown:</span>{' '}
-                  <span>
-                    {(legacyUci?.train_samples ?? 8844).toLocaleString()} train /{' '}
-                    {(legacyUci?.test_samples ?? 2211).toLocaleString()} test ({bestLegacyModel?.name || 'Random Forest'} held-out test {fmtPct(bestLegacyModel?.test_acc)})
-                  </span>
-                </div>
-                <div>
-                  <span style={{ color: 'var(--muted)' }}>Rollback Variable:</span>{' '}
-                  <span className="mono">PHISHGUARD_PIPELINE_MODE=url11</span> (11 ternary features)
+                  <span style={{ color: 'var(--muted)' }}>Feature Breakdown:</span>{' '}
+                  <span>20 URL lexical + 3 domain lexical (23 shared with Fallback) + 23 HTML structure + 9 webpage content</span>
                 </div>
                 <div>
                   <div style={{ color: 'var(--muted)', marginBottom: '8px' }}>
-                    Active Production Combined Schema ({modelsData?.feature_names?.length ?? 55}):
+                    23 URL &amp; Domain Lexical Features + 32 HTML &amp; Content Features ({modelsData?.feature_names?.length ?? 55}):
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {(modelsData?.feature_names || []).slice(0, 23).map((f) => (
@@ -447,68 +426,6 @@ export default function DashboardPage({
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
-
-          {/* Complete Legacy Performance Table */}
-          <section className="saas-card">
-            <div className="card-heading">
-              <Layers size={15} aria-hidden="true" />
-              <span>Legacy UCI 11-Feature Held-Out Evaluation Table (n = {legacyUci?.test_samples ?? 2211})</span>
-            </div>
-            <div className="data-table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Model</th>
-                    <th>Weight</th>
-                    <th>CV Acc</th>
-                    <th>CV AUC</th>
-                    <th>Test Acc</th>
-                    <th>Test AUC</th>
-                    <th>Brier</th>
-                    <th>Precision</th>
-                    <th>Recall</th>
-                    <th>F1</th>
-                    <th>Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {models.map((m) => (
-                    <tr key={m.name} className={m.is_best ? 'best-row' : ''}>
-                      <td style={{ fontWeight: 600 }}>
-                        {m.name}
-                        {m.is_best && (
-                          <span className="tag teal" style={{ marginLeft: '6px' }}>
-                            Best
-                          </span>
-                        )}
-                        {m.is_stack && (
-                          <span className="tag cyan" style={{ marginLeft: '6px' }}>
-                            Stack
-                          </span>
-                        )}
-                      </td>
-                      <td>
-                        <span className="tag">{m.weight || '—'}</span>
-                      </td>
-                      <td className="mono">{fmtPct(m.cv_acc)}</td>
-                      <td className="mono">{fmtNum(m.cv_auc)}</td>
-                      <td className="mono" style={{ color: 'var(--teal)' }}>
-                        {fmtPct(m.test_acc)}
-                      </td>
-                      <td className="mono">{fmtNum(m.test_auc)}</td>
-                      <td className="mono">{fmtNum(m.brier_score)}</td>
-                      <td className="mono">{fmtNum(m.precision)}</td>
-                      <td className="mono">{fmtNum(m.recall)}</td>
-                      <td className="mono">{fmtNum(m.f1_score)}</td>
-                      <td className="mono" style={{ color: 'var(--text-secondary)' }}>
-                        {typeof m.train_time === 'number' ? `${m.train_time.toFixed(2)}s` : '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </section>
         </>

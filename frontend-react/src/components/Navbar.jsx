@@ -78,7 +78,7 @@ export default function Navbar({ health, healthLoading, healthError, onRetryHeal
             title={
               healthError
                 ? `${healthError} Click to retry.`
-                : `Connected to Flask backend (${health?.models_loaded ?? 0} models loaded)`
+                : 'Connected to Flask backend (55f Combined + 23f Fallback LightGBM Router)'
             }
           >
             <span className="api-dot" aria-hidden="true" />
